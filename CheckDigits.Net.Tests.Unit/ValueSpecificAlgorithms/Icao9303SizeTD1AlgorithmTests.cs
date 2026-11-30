@@ -650,20 +650,19 @@ public class Icao9303SizeTD1AlgorithmTests
    }
 
    [Theory]
-   [InlineData("D23145890<", "!<<<<<<<<<<<<<<")]         // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "0?<<<<<<<<<<<<<")]         // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "00]<<<<<<<<<<<<")]         // ] - symbol preceeding lowercase letter block
-   [InlineData("D23145890<", "000a<<<<<<<<<<<")]         // a - lowercase letter
-   [InlineData("D23145890<", "0000~<<<<<<<<<<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "00000\u2153<<<<<<<<<")]    // Unicode fraction 1/3    
-   [InlineData("D23145890<", "000000\u0BE6<<<<<<<<")]    // Unicode Tamil digit 0    
-   [InlineData("D23145890<", "0000000\u00D6<<<<<<<")]    // Unicode uppercase O with umlaut    
-   [InlineData("D23145890<", "00000000\u00F6<<<<<<")]    // Unicode lowercase o with umlaut    
-   [InlineData("D23145890<", "000000000!<<<<<")]         // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "0000000000?<<<<")]         // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "00000000000]<<<")]         // ] - symbol preceeding lowercase letter block
-   [InlineData("D23145890<", "000000000000z<<")]         // z - lowercase letter
-   [InlineData("D23145890<", "0000000000000~<")]         // ~ - symbol following lowercase letter block
+   [InlineData("D23145890<", "!0<<<<<<<<<<<<<")]         // ! - symbol preceeding digit block
+   [InlineData("D23145890<", "0?0<<<<<<<<<<<<")]         // ? - symbol preceeding uppercase letter block
+   [InlineData("D23145890<", "00]0<<<<<<<<<<<")]         // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "000a0<<<<<<<<<<")]         // a - lowercase letter
+   [InlineData("D23145890<", "0000~0<<<<<<<<<")]         // ~ - symbol following lowercase letter block
+   [InlineData("D23145890<", "00000\u21530<<<<<<<<")]    // Unicode fraction 1/3    
+   [InlineData("D23145890<", "000000\u0BE60<<<<<<<")]    // Unicode Tamil digit 0    
+   [InlineData("D23145890<", "0000000\u00D60<<<<<<")]    // Unicode uppercase O with umlaut    
+   [InlineData("D23145890<", "00000000\u00F60<<<<<")]    // Unicode lowercase o with umlaut    
+   [InlineData("D23145890<", "000000000!0<<<<")]         // ! - symbol preceeding digit block
+   [InlineData("D23145890<", "0000000000?0<<<")]         // ? - symbol preceeding uppercase letter block
+   [InlineData("D23145890<", "00000000000]0<<")]         // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "000000000000z0<")]         // z - lowercase letter
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenExtendedDocumentNumberContainsInvalidCharacter(
       String documentNumber,
       String optionalData)
@@ -708,10 +707,10 @@ public class Icao9303SizeTD1AlgorithmTests
    [InlineData("12041\u0BE69")]        // Unicode Tamil digit 0
    [InlineData("12041\u00D69")]        // Unicode uppercase O with umlaut
    [InlineData("12041\u00F69")]        // Unicode lowercase o with umlaut
-   public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryContainsInvalidCharacter(String dateOfBirth)
+   public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryContainsInvalidCharacter(String dateOfExpiry)
    {
       // Arrange.
-      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfBirth: dateOfBirth);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfExpiry: dateOfExpiry);
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
@@ -738,20 +737,19 @@ public class Icao9303SizeTD1AlgorithmTests
    }
 
    [Theory]
-   [InlineData("D23145890<", "!<<<<<<<<<<<<<<")]         // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "0?<<<<<<<<<<<<<")]         // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "00A<<<<<<<<<<<<")]         // A - uppercase letter
+   [InlineData("D23145890<", "0!<<<<<<<<<<<<<")]         // ! - symbol preceeding digit block
+   [InlineData("D23145890<", "00?<<<<<<<<<<<<")]         // ? - symbol preceeding uppercase letter block
    [InlineData("D23145890<", "000]<<<<<<<<<<<")]         // ] - symbol preceeding lowercase letter block
    [InlineData("D23145890<", "0000a<<<<<<<<<<")]         // a - lowercase letter
    [InlineData("D23145890<", "00000~<<<<<<<<<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "000000\u2153<<<<<<<<")]    // Unicode fraction 1/3
-   [InlineData("D23145890<", "0000000\u0BE6<<<<<<<")]    // Unicode Tamil digit 0
-   [InlineData("D23145890<", "00000000\u00D6<<<<<<")]    // Unicode uppercase O with umlaut
-   [InlineData("D23145890<", "000000000\u00F6<<<<<")]    // Unicode lowercase o with umlaut
+   [InlineData("D23145890<", "000000\u2153<<<<<<<<")]    // Unicode fraction 1/3    
+   [InlineData("D23145890<", "0000000\u0BE6<<<<<<<")]    // Unicode Tamil digit 0    
+   [InlineData("D23145890<", "00000000\u00D6<<<<<<")]    // Unicode uppercase O with umlaut    
+   [InlineData("D23145890<", "000000000\u00F6<<<<<")]    // Unicode lowercase o with umlaut    
    [InlineData("D23145890<", "0000000000!<<<<")]         // ! - symbol preceeding digit block
    [InlineData("D23145890<", "00000000000?<<<")]         // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "000000000000A<<")]         // A - uppercase letter
-   [InlineData("D23145890<", "0000000000000]<")]         // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "000000000000]<<")]         // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "0000000000000z<")]         // z - lowercase letter
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenExtendedDocumentNumberCheckDigitIsInvalidCharacter(
       String documentNumber,
       String optionalData)
@@ -796,10 +794,10 @@ public class Icao9303SizeTD1AlgorithmTests
    [InlineData("120415\u0BE6")]        // Unicode Tamil digit 0
    [InlineData("120415\u00D6")]        // Unicode uppercase O with umlaut
    [InlineData("120415\u00F6")]        // Unicode lowercase o with umlaut
-   public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryCheckDigitIsInvalidCharacter(String dateOfBirth)
+   public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryCheckDigitIsInvalidCharacter(String dateOfExpiry)
    {
       // Arrange.
-      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfBirth: dateOfBirth);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfExpiry: dateOfExpiry);
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
