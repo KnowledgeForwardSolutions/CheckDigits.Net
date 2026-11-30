@@ -63,6 +63,19 @@ public class Icao9303SizeTD2AlgorithmTests
       => _sut.Validate(String.Empty).Should().BeFalse();
 
    [Theory]
+   [InlineData(_lineSeparatorNone)]
+   [InlineData(_lineSeparatorCrlf)]
+   [InlineData(_lineSeparatorLf)]
+   public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenValueIsTooLong(String lineSeparator)
+   {
+      // Arrange.
+      var value = GetTestValue(lineSeparator: lineSeparator) + "X";
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]
    [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<",   _lineSeparatorNone)]    // Name -1 char and default line separator = total length 71
    [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<", _lineSeparatorCrlf)]    // Name + 1 char and CRLF separator = total length 75
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenValueIsInvalidLength(
