@@ -48,12 +48,11 @@ public sealed class Icao9303SizeTD2Algorithm : ICheckDigitAlgorithm
 
    private const Int32 _numFields = 3;
    private const Int32 _lineLength = 36;
+   private const Int32 _separatorPosition = _lineLength;
 
    private const Int32 _nullSeparatorLength = _lineLength * 2;
    private const Int32 _crLfSeparatorLength = _nullSeparatorLength + 2;    // + "\r\n"
    private const Int32 _lfSeparatorLength = _nullSeparatorLength + 1;      // + "\n"
-
-   private const Int32 _separatorPosition = _lineLength;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Icao9303SizeTD2AlgorithmDescription;

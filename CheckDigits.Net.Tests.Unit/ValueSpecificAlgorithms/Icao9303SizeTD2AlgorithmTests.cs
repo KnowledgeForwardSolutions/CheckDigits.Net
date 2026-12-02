@@ -407,7 +407,7 @@ public class Icao9303SizeTD2AlgorithmTests
    [Theory]
    [InlineData("D2314589A7")]       // Document number D231458907 with single char transcription error (0 -> A) with delta 10
    [InlineData("N2314589A7")]       // Document number D231458907 with single char transcription error (D -> N) with delta 10
-   [InlineData("L89890C236")]       // Document number L898902C36 with two char transposition error (2C -> C2) with delta 10
+   [InlineData("L89890C236")]       // Document number L898902C36 with two char transposition error (2C -> C2)
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnTrue_WhenDocumentNumberContainsUndetectableError(String documentNumber)
    {
       // Arrange.

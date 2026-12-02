@@ -14,6 +14,11 @@ public class Icao9303SizeTD3AlgorithmTests
    private const String _lineSeparatorCrlf = "\r\n";
    private const String _lineSeparatorLf = "\n";
 
+   private const String _emptyPassportNumber = "0000000000";
+   private const String _emptyDateOfBirth = "0000000";
+   private const String _emptyDateOfExpiry = "0000000";
+   private const String _emptyPersonalNumber = "<<<<<<<<<<<<<<<";
+
    private static String GetTestValue(
       String documentCode = "P<",
       String issuingState = "UTO",
@@ -29,6 +34,133 @@ public class Icao9303SizeTD3AlgorithmTests
    => $"{documentCode}{issuingState}{name}" +
       lineSeparator +
       $"{passportNumber}{nationality}{dateOfBirth}{sex}{dateOfExpiry}{personalNumber}{compositeCheckDigit}";
+
+   private static String GetTestValueWithCalculatedCompositeCheckDigit(
+      String passportNumber = _emptyPassportNumber,
+      String dateOfBirth = _emptyDateOfBirth,
+      String dateOfExpiry = _emptyDateOfExpiry,
+      String personalNumber = _emptyPersonalNumber)
+   {
+      var compositeCheckDigit = GetCompositeCheckDigit(
+         passportNumber,
+         dateOfBirth,
+         dateOfExpiry,
+         personalNumber);
+
+      return GetTestValue(
+         passportNumber: passportNumber,
+         dateOfBirth: dateOfBirth,
+         dateOfExpiry: dateOfExpiry,
+         personalNumber: personalNumber,
+         compositeCheckDigit: compositeCheckDigit);
+   }
+
+   /// <summary>
+   ///   Get the check digit for a single field, even if the field contains an
+   ///   invalid character.
+   /// </summary>
+   /// <remarks>
+   ///   Use this method when testing invalid characters in a field. By
+   ///   calculating the field check digit for the input data, we can be sure
+   ///   that the invalid character error is caught and not accidentally 
+   ///   catching the error with the field check digit.
+   /// </remarks>
+   private static String GetFieldCheckDigit(String str)
+   {
+      var sum = 0;
+      var weight = 7;
+      
+      foreach(var ch in str)
+      {
+         var num = ch.MapIcao9303Character();
+         sum += num * weight;
+         weight = weight.Icao9303NextWeight();
+      }
+
+      var checkDigit = Math.Abs(sum % 10);      // ABS needed because mod of negative number is negative (ex. -77 % 1 = -7)
+
+      return checkDigit.ToString();
+   }
+
+   /// <summary>
+   ///   Get a composite check digit that would be valid for the supplied
+   ///   values, even if one of the fields contains an individual check digit
+   ///   error.
+   /// </summary>
+   /// <remarks>
+   ///   Use this method when testing individual field errors. By supplying a 
+   ///   composite check digit that is valid for the input data we can be sure
+   ///   that we're testing the field level error and not accidentally catching
+   ///   the error with the composite check digit.
+   /// </remarks>
+   private static String GetCompositeCheckDigit(
+      String passportNumber,
+      String dateOfBirth,
+      String dateOfExpiry,
+      String personalNumber)
+   {
+      var sum = 0;
+      var weight = 7;
+
+      SummarizeField(passportNumber);
+      SummarizeField(dateOfBirth);
+      SummarizeField(dateOfExpiry);
+      SummarizeField(personalNumber);
+
+      var compositeCheckDigit = Math.Abs(sum % 10);   // ABS needed because mod of negative number is negative (ex. -77 % 1 = -7)
+
+      return compositeCheckDigit.ToString();
+
+      void SummarizeField(String str)
+      {
+         foreach(var ch in str)
+         {
+            var num = ch.MapIcao9303Character();
+            sum += num * weight;
+            weight = weight.Icao9303NextWeight();
+         }
+      }
+   }
+
+   [Theory]
+   [InlineData("a0000", "7")]
+   [InlineData("00a0020", "1")]
+   public void SanityCheck_GetFieldCheckDigit_ShouldCalculateCorrectFieldLevelCheckDigit(
+      String str,
+      String expected)
+      => GetFieldCheckDigit(str).Should().Be(expected);
+
+   [Theory]
+   [InlineData("L898902C36", "7408122", "1204159", "ZE184226B<<<<<1", "0")]
+   [InlineData("1000000007", "0000000", "0000000", "<<<<<<<<<<<<<<<", "6")]
+   [InlineData("0000000000", "1000007", "0000000", "<<<<<<<<<<<<<<<", "4")]
+   [InlineData("0000000000", "0000000", "1000007", "<<<<<<<<<<<<<<<", "8")]
+   [InlineData("0000000000", "0000000", "0000000", "100000000000007", "4")]
+   [InlineData("0000000000", "0000000", "0000000", "<<<<<<<<<<<<<<<", "0")]
+   [InlineData("<<<<<<<<<<", "<<<<<<<", "<<<<<<<", "<<<<<<<<<<<<<<<", "0")]
+   public void SanityCheck_GetTestValueWithCalculatedCompositeCheckDigit_ShouldCalculateCorrectCompositeCheckDigit(
+      String passportNumber,
+      String dateOfBirth,
+      String dateOfExpiry,
+      String personalNumber,
+      String compositeCheckDigit)
+   {
+      // Arrange.
+      var calculated = GetTestValueWithCalculatedCompositeCheckDigit(
+         passportNumber: passportNumber,
+         dateOfBirth: dateOfBirth,
+         dateOfExpiry: dateOfExpiry,
+         personalNumber: personalNumber);
+      var expected = GetTestValue(
+         passportNumber: passportNumber,
+         dateOfBirth: dateOfBirth,
+         dateOfExpiry: dateOfExpiry,
+         personalNumber: personalNumber,
+         compositeCheckDigit: compositeCheckDigit);
+
+      // Act/assert.
+      calculated.Should().Be(expected);
+   }
 
    #region AlgorithmDescription Property Tests
    // ==========================================================================
@@ -179,74 +311,6 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   // Check digits are accurate, if equivalent uppercase character
-   [InlineData("00a0000000", "0")]
-   [InlineData("00b0000001", "8")]
-   [InlineData("00c0000002", "6")]
-   [InlineData("00d0000003", "4")]
-   [InlineData("00e0000004", "2")]
-   [InlineData("00f0000005", "0")]
-   [InlineData("00g0000006", "8")]
-   [InlineData("00h0000007", "6")]
-   [InlineData("00i0000008", "4")]
-   [InlineData("00j0000009", "2")]
-   [InlineData("00k0000000", "0")]
-   [InlineData("00l0000001", "8")]
-   [InlineData("00m0000002", "6")]
-   [InlineData("00n0000003", "4")]
-   [InlineData("00o0000004", "2")]
-   [InlineData("00p0000005", "0")]
-   [InlineData("00q0000006", "8")]
-   [InlineData("00r0000007", "6")]
-   [InlineData("00s0000008", "4")]
-   [InlineData("00t0000009", "2")]
-   [InlineData("00u0000000", "0")]
-   [InlineData("00v0000001", "8")]
-   [InlineData("00w0000002", "6")]
-   [InlineData("00x0000003", "4")]
-   [InlineData("00y0000004", "2")]
-   [InlineData("00z0000005", "0")]
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenLowerCaseAlphabeticCharacterEncountered(
-      String passportNumber,
-      String compositeCheckDigit)
-   {
-      // Arrange.
-      var value = GetTestValue(
-         lineSeparator: _lineSeparatorCrlf,
-         passportNumber: passportNumber,
-         dateOfBirth: "0000000",
-         dateOfExpiry: "0000000",
-         personalNumber: "<<<<<<<<<<<<<<<",
-         compositeCheckDigit: compositeCheckDigit);
-
-      // Act/assert.
-      _sut.Validate(value).Should().BeFalse();
-   }
-
-   [Theory]
-   // Check digits would be correct if alpha characters allowed
-   [InlineData("00A0000", "0000000", "0")]
-   [InlineData("00a0000", "0000000", "0")]
-   [InlineData("0000000", "00A0000", "0")]
-   [InlineData("0000000", "00a0000", "0")]
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_NumericFieldContainsAlphabeticCharacter(
-      String dateOfBirth,
-      String dateOfExpiry,
-      String compositeCheckDigit)
-   {
-      // Arrange.
-      var value = GetTestValue(
-         passportNumber: "0000000000",
-         dateOfBirth: dateOfBirth,
-         dateOfExpiry: dateOfExpiry,
-         personalNumber: "<<<<<<<<<<<<<<<",
-         compositeCheckDigit: compositeCheckDigit);
-
-      // Act/assert.
-      _sut.Validate(value).Should().BeFalse();
-   }
-
-   [Theory]
    // Passport number field
    [InlineData("1000000007", "0000000", "0000000", "<<<<<<<<<<<<<<<", "6")]
    [InlineData("0100000003", "0000000", "0000000", "<<<<<<<<<<<<<<<", "4")]
@@ -332,59 +396,115 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData("L8989A2C36", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Passport number L898902C36 with single char transcription error (0 -> A) with delta 10
-   [InlineData("L89890C236", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Passport number L898902C36 with two char transposition error (2C -> C2) with delta 10
-   [InlineData("0000000000", "8812728", "0000000", "<<<<<<<<<<<<<<<", "0")]    // Date of birth 8812278 with two char transposition error (27 -> 72) with delta 5
-   [InlineData("0000000000", "0000000", "8812728", "<<<<<<<<<<<<<<<", "2")]    // Date of expiry 8812278 with two char transposition error (27 -> 72) with delta 5
-   [InlineData("0000000000", "0000000", "0000000", "123456789A12345", "0")]    // Personal number 123456789012345 with single char transcription error (0 -> A) with delta 10
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenValueContainsUndetectableError(
-      String passportNumber,
-      String dateOfBirth,
-      String dateOfExpiry,
-      String personalNumber,
-      String compositeCheckDigit)
+   [InlineData("L8989A2C36")]       // Passport number L898902C36 with single char transcription error (0 -> A) with delta 10
+   [InlineData("L898902M36")]       // Passport number L898902C36 with single char transcription error (C -> M) with delta 10
+   [InlineData("L89890C236")]       // Passport number L898902C36 with two char transposition error (2C -> C2)
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenPassportNumberContainsUndetectableError(String passportNumber)
    {
       // Arrange.
-      var value = GetTestValue(
-         passportNumber: passportNumber,
-         dateOfBirth: dateOfBirth,
-         dateOfExpiry: dateOfExpiry,
-         personalNumber: personalNumber,
-         compositeCheckDigit: compositeCheckDigit);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(passportNumber: passportNumber);
 
       // Act/assert.
       _sut.Validate(value).Should().BeTrue();
    }
 
    [Theory]
-   [InlineData("L898902D36", "7408122", "1204159", "ZE184226B<<<<<1", "3")]    // Passport number L898902C36 with single char transcription error (C -> D)
-   [InlineData("L898902C36", "7438122", "1204159", "ZE184226B<<<<<1", "1")]    // Date of birth 7408122 with single digit transcription error (0 -> 3)
-   [InlineData("L898902C36", "7408122", "1201459", "ZE184226B<<<<<1", "9")]    // Date of expiry 1204159 with two digit transposition error (41 -> 14)
-   [InlineData("L898902C36", "7408122", "1204159", "ZE184226B<<<<<1", "7")]    // Personal number ZE184226B<<<<<1 with two char transposition error (ZE -> EZ)
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenValueContainsDetectableError(
-      String passportNumber,
-      String dateOfBirth,
-      String dateOfExpiry,
-      String personalNumber,
-      String compositeCheckDigit)
+   [InlineData("8812728")]          // Date of birth 8812278 with two char transposition error (27 -> 72) with delta 5
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenDateOfBirthContainsUndetectableError(String dateOfBirth)
    {
       // Arrange.
-      var value = GetTestValue(
-         passportNumber: passportNumber,
-         dateOfBirth: dateOfBirth,
-         dateOfExpiry: dateOfExpiry,
-         personalNumber: personalNumber,
-         compositeCheckDigit: compositeCheckDigit);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfBirth: dateOfBirth);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeTrue();
+   }
+
+   [Theory]
+   [InlineData("8812728")]          // Date of expiry 8812278 with two char transposition error (27 -> 72) with delta 5
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenDateOfExpiryContainsUndetectableError(String dateOfExpiry)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfExpiry: dateOfExpiry);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeTrue();
+   }
+
+   [Theory]
+   [InlineData("123456789A12345")]  // Personal number 123456789012345 with single char transcription error (0 -> A) with delta 10
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenPersonalNumberContainsUndetectableError(String personalNumber)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(personalNumber: personalNumber);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeTrue();
+   }
+
+   [Theory]
+   [InlineData("L898902D36")]       // Passport number L898902C36 with single char transcription error (C -> D)
+   [InlineData("L8989B2C36")]       // Passport number L898902C36 with single char transcription error (0 -> B)
+   [InlineData("L988902C36")]       // Passport number L898902C36 with two character transcription error (89 -> 98)
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPassportNumberContainsDetectableError(String passportNumber)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(passportNumber: passportNumber);
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
    }
 
-   [Fact]
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenFieldCheckDigitsAreValidButCompositeCheckDigitIsNotValid()
+   [Theory]
+   [InlineData("7409122")]          // Date of birth 7408122 with single digit transcription error (8 -> 9)
+   [InlineData("7408212")]          // Date of birth 7408122 with two digit transposition error (12 -> 21)
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenDateOfBirthContainsDetectableError(String dateOfBirth)
    {
       // Arrange.
-      var value = GetTestValue(compositeCheckDigit: "7");   // Composite check digit should be '0' for the default test value
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfBirth: dateOfBirth);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]
+   [InlineData("1203159")]          // Date of expiry 1204159 with single digit transcription error (4 -> 3)
+   [InlineData("1201459")]          // Date of expiry 1204159 with two digit transposition error (41 -> 14)
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryContainsDetectableError(String dateOfExpiry)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfExpiry: dateOfExpiry);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]
+   [InlineData("ZF184226B<<<<<1")]  // Personal number ZE184226B<<<<<1 with one char transcription error (E -> F)
+   [InlineData("ZE183226B<<<<<1")]  // Personal number ZE184226B<<<<<1 with one char transcription error (4 -> 3)
+   [InlineData("EZ184226B<<<<<1")]  // Personal number ZE184226B<<<<<1 with two char transposition error (ZE -> EZ)
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPersonalNumberContainsDetectableError(String personalNumber)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(personalNumber: personalNumber);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]
+   [InlineData("1")]
+   [InlineData("2")]
+   [InlineData("3")]
+   [InlineData("4")]
+   [InlineData("5")]
+   [InlineData("6")]
+   [InlineData("7")]
+   [InlineData("8")]
+   [InlineData("9")]
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenFieldCheckDigitsAreValidButCompositeCheckDigitIsNotValid(String compositeCheckDigit)
+   {
+      // Arrange.
+      var value = GetTestValue(compositeCheckDigit: compositeCheckDigit);  // Composite check digit should be 0 based on other field values
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
@@ -453,96 +573,185 @@ public class Icao9303SizeTD3AlgorithmTests
       _sut.Validate(value).Should().BeFalse();
    }
 
-   [Theory]
-   [InlineData("`898902C36", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Passport number L898902C36 with L replaced with character 20 positions later in ASCII table
-   [InlineData("l898902C36", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Passport number L898902C36 with L replaced with lowercase l
-   [InlineData("L898902C36", "74A8122", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth 7408122 with 0 replaced with character A
-   [InlineData("L898902C36", "74a8122", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth 7408122 with 0 replaced with character a
-   [InlineData("L898902C36", "74&8122", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth 7408122 with 0 replaced with character 10 positions before in ASCII table
-   [InlineData("L898902C36", "7408122", "12A4159", "ZE184226B<<<<<1", "0")]    // Date of expiry 1204159 with 0 replaced with character A
-   [InlineData("L898902C36", "7408122", "12a4159", "ZE184226B<<<<<1", "0")]    // Date of expiry 1204159 with 0 replaced with character a
-   [InlineData("L898902C36", "7408122", "12:4159", "ZE184226B<<<<<1", "0")]    // Date of expiry 1204159 with 0 replaced with character 10 positions later in ASCII table
-   [InlineData("L898902C36", "7408122", "1204159", "ZE18>226B<<<<<1", "0")]    // Personal number ZE184226B<<<<<1 with 4 replaced with character 10 positions later in ASCII table
-   [InlineData("L898902C36", "7408122", "1204159", "ZE184226b<<<<<1", "0")]    // Personal number ZE184226B<<<<<1 with B replaced with lowercase b
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenFieldContainsInvalidCharacter(
-      String passportNumber,
-      String dateOfBirth,
-      String dateOfExpiry,
-      String personalNumber,
-      String compositeCheckDigit)
+   [Theory]                               // NOTE: values do not include field check digit
+   [InlineData("!898902C3")]              // ! - symbol preceeding digit block
+   [InlineData("L?98902C3")]              // ? - symbol preceeding uppercase letter block
+   [InlineData("L8]8902C3")]              // ] - symbol preceeding lowercase letter block
+   [InlineData("L89a902C3")]              // a - lowercase letter
+   [InlineData("L898~02C3")]              // ~ - symbol following lowercase letter block
+   [InlineData("L8989\u21532C3")]         // Unicode fraction 1/3
+   [InlineData("L89890\u0BE6C3")]         // Unicode Tamil digit 0
+   [InlineData("L898902\u00D63")]         // Unicode uppercase O with umlaut
+   [InlineData("L898902C\u00F6")]         // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPassportNumberContainsInvalidCharacter(String passportNumber)
    {
       // Arrange.
-      var value = GetTestValue(
-         passportNumber: passportNumber,
-         dateOfBirth: dateOfBirth,
-         dateOfExpiry: dateOfExpiry,
-         personalNumber: personalNumber,
-         compositeCheckDigit: compositeCheckDigit);
+      passportNumber += GetFieldCheckDigit(passportNumber);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(passportNumber: passportNumber);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]                            // NOTE: values do not include field check digit
+   [InlineData("!40812")]              // ! - symbol preceeding digit block
+   [InlineData("7?0812")]              // ? - symbol preceeding uppercase letter block
+   [InlineData("74A812")]              // A - uppercase letter
+   [InlineData("740]12")]              // ] - symbol preceeding lowercase letter block
+   [InlineData("7408a2")]              // a - lowercase letter
+   [InlineData("74081~")]              // ~ - symbol following lowercase letter block
+   [InlineData("74081\u2153")]         // Unicode fraction 1/3
+   [InlineData("74081\u0BE6")]         // Unicode Tamil digit 0
+   [InlineData("74081\u00D6")]         // Unicode uppercase O with umlaut
+   [InlineData("74081\u00F6")]         // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenDateOfBirthContainsInvalidCharacter(String dateOfBirth)
+   {
+      // Arrange.
+      dateOfBirth += GetFieldCheckDigit(dateOfBirth);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfBirth: dateOfBirth);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]                            // NOTE: values do not include field check digit
+   [InlineData("!20415")]              // ! - symbol preceeding digit block
+   [InlineData("1?0415")]              // ? - symbol preceeding uppercase letter block
+   [InlineData("12A415")]              // A - uppercase letter
+   [InlineData("120]15")]              // ] - symbol preceeding lowercase letter block
+   [InlineData("1204a5")]              // a - lowercase letter
+   [InlineData("12041~")]              // ~ - symbol following lowercase letter block
+   [InlineData("12041\u2153")]         // Unicode fraction 1/3
+   [InlineData("12041\u0BE6")]         // Unicode Tamil digit 0
+   [InlineData("12041\u00D6")]         // Unicode uppercase O with umlaut
+   [InlineData("12041\u00F6")]         // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryContainsInvalidCharacter(String dateOfExpiry)
+   {
+      // Arrange.
+      dateOfExpiry += GetFieldCheckDigit(dateOfExpiry);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfExpiry: dateOfExpiry);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]                               // NOTE: values do not include field check digit
+   [InlineData("!E184226BCDE01")]         // ! - symbol preceeding digit block        
+   [InlineData("Z?184226BCDE01")]         // ? - symbol preceeding uppercase letter block        
+   [InlineData("ZE]84226BCDE01")]         // ] - symbol preceeding lowercase letter block  
+   [InlineData("ZE1a4226BCDE01")]         // a - lowercase letter             
+   [InlineData("ZE18~226BCDE01")]         // ~ - symbol following lowercase letter block   
+   [InlineData("ZE184\u215326BCDE01")]    // Unicode fraction 1/3            
+   [InlineData("ZE1842\u0BE66BCDE01")]    // Unicode Tamil digit 0        
+   [InlineData("ZE18422\u00D6BCDE01")]    // Unicode uppercase O with umlaut        
+   [InlineData("ZE184226\u00F6CDE01")]    // Unicode lowercase o with umlaut        
+   [InlineData("ZE184226B!DE01")]         // ! - symbol preceeding digit block                   
+   [InlineData("ZE184226BC?E01")]         // ? - symbol preceeding uppercase letter block            
+   [InlineData("ZE184226BCD]01")]         // ] - symbol preceeding lowercase letter block        
+   [InlineData("ZE184226BCDEa1")]         // a - lowercase letter                   
+   [InlineData("ZE184226BCDE0~")]         // ~ - symbol following lowercase letter block         
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPersonalNumberContainsInvalidCharacter(String personalNumber)
+   {
+      // Arrange.
+      personalNumber += GetFieldCheckDigit(personalNumber);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(personalNumber: personalNumber);
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
    }
 
    [Theory]
-   [InlineData("L898902C3A", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Document number check digit is invalid character
-   [InlineData("L898902C3&", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Document number check digit is invalid character
-   [InlineData("L898902C3<", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Document number check digit is invalid character
-   [InlineData("L898902C3[", "7408122", "1204159", "ZE184226B<<<<<1", "0")]    // Document number check digit is invalid character
-   [InlineData("L898902C36", "740812A", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth check digit is invalid character
-   [InlineData("L898902C36", "740812&", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth check digit is invalid character
-   [InlineData("L898902C36", "740812<", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth check digit is invalid character
-   [InlineData("L898902C36", "740812[", "1204159", "ZE184226B<<<<<1", "0")]    // Date of birth check digit is invalid character
-   [InlineData("L898902C36", "7408122", "120415A", "ZE184226B<<<<<1", "0")]    // Date of expiry check digit is invalid character
-   [InlineData("L898902C36", "7408122", "120415&", "ZE184226B<<<<<1", "0")]    // Date of expiry check digit is invalid character
-   [InlineData("L898902C36", "7408122", "120415<", "ZE184226B<<<<<1", "0")]    // Date of expiry check digit is invalid character
-   [InlineData("L898902C36", "7408122", "120415[", "ZE184226B<<<<<1", "0")]    // Date of expiry check digit is invalid character
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenRequiredFieldCheckDigitContainsNonDigitCharacter(
-      String passportNumber,
-      String dateOfBirth,
-      String dateOfExpiry,
-      String personalNumber,
-      String compositeCheckDigit)
+   [InlineData("L898902C3!")]             // ! - symbol preceeding digit block
+   [InlineData("L898902C3?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("L898902C3A")]             // A - uppercase letter
+   [InlineData("L898902C3]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("L898902C3a")]             // a - lowercase letter
+   [InlineData("L898902C3~")]             // ~ - symbol following lowercase letter block
+   [InlineData("L898902C3\u2153")]        // Unicode fraction 1/3
+   [InlineData("L898902C3\u0BE6")]        // Unicode Tamil digit 0
+   [InlineData("L898902C3\u00D6")]        // Unicode uppercase O with umlaut
+   [InlineData("L898902C3\u00F6")]        // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPassportNumberCheckDigitIsInvalidCharacter(String passportNumber)
    {
       // Arrange.
-      var value = GetTestValue(
-         passportNumber: passportNumber,
-         dateOfBirth: dateOfBirth,
-         dateOfExpiry: dateOfExpiry,
-         personalNumber: personalNumber,
-         compositeCheckDigit: compositeCheckDigit);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(passportNumber: passportNumber);
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
    }
 
    [Theory]
-   [InlineData("L898902C36", "7408122", "1204159", "ZE184226B<<<<<A", "0")]    // Personal number check digit is invalid character
-   [InlineData("L898902C36", "7408122", "1204159", "ZE184226B<<<<<:", "0")]    // Personal number check digit is invalid character
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenOptionalFieldCheckDigitContainsInvalidCharacter(
-      String passportNumber,
-      String dateOfBirth,
-      String dateOfExpiry,
-      String personalNumber,
-      String compositeCheckDigit)
+   [InlineData("740812!")]             // ! - symbol preceeding digit block
+   [InlineData("740812?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("740812A")]             // A - uppercase letter
+   [InlineData("740812]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("740812a")]             // a - lowercase letter
+   [InlineData("740812~")]             // ~ - symbol following lowercase letter block
+   [InlineData("740812\u2153")]        // Unicode fraction 1/3
+   [InlineData("740812\u0BE6")]        // Unicode Tamil digit 0
+   [InlineData("740812\u00D6")]        // Unicode uppercase O with umlaut
+   [InlineData("740812\u00F6")]        // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenDateOfBirthCheckDigitIsInvalidCharacter(String dateOfBirth)
    {
       // Arrange.
-      var value = GetTestValue(
-         passportNumber: passportNumber,
-         dateOfBirth: dateOfBirth,
-         dateOfExpiry: dateOfExpiry,
-         personalNumber: personalNumber,
-         compositeCheckDigit: compositeCheckDigit);
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfBirth: dateOfBirth);
 
       // Act/assert.
       _sut.Validate(value).Should().BeFalse();
    }
 
    [Theory]
-   [InlineData("A")]
-   [InlineData("a")]
-   [InlineData("&")]
-   [InlineData(":")]
-   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenCompositeCheckDigitContainsNonDigitCharacter(String compositeCheckDigit)
+   [InlineData("120415!")]             // ! - symbol preceeding digit block
+   [InlineData("120415?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("120415A")]             // A - uppercase letter
+   [InlineData("120415]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("120415a")]             // a - lowercase letter
+   [InlineData("120415~")]             // ~ - symbol following lowercase letter block
+   [InlineData("120415\u2153")]        // Unicode fraction 1/3
+   [InlineData("120415\u0BE6")]        // Unicode Tamil digit 0
+   [InlineData("120415\u00D6")]        // Unicode uppercase O with umlaut
+   [InlineData("120415\u00F6")]        // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenDateOfExpiryCheckDigitIsInvalidCharacter(String dateOfExpiry)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(dateOfExpiry: dateOfExpiry);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]
+   [InlineData("ZE184226B<<<<<!")]             // ! - symbol preceeding digit block
+   [InlineData("ZE184226B<<<<<?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("ZE184226B<<<<<A")]             // A - uppercase letter
+   [InlineData("ZE184226B<<<<<]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("ZE184226B<<<<<a")]             // a - lowercase letter
+   [InlineData("ZE184226B<<<<<~")]             // ~ - symbol following lowercase letter block
+   [InlineData("ZE184226B<<<<<\u2153")]        // Unicode fraction 1/3
+   [InlineData("ZE184226B<<<<<\u0BE6")]        // Unicode Tamil digit 0
+   [InlineData("ZE184226B<<<<<\u00D6")]        // Unicode uppercase O with umlaut
+   [InlineData("ZE184226B<<<<<\u00F6")]        // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPersonalNumberCheckDigitIsInvalidCharacter(String personalNumber)
+   {
+      // Arrange.
+      var value = GetTestValueWithCalculatedCompositeCheckDigit(personalNumber: personalNumber);
+
+      // Act/assert.
+      _sut.Validate(value).Should().BeFalse();
+   }
+
+   [Theory]
+   [InlineData("!")]             // ! - symbol preceeding digit block
+   [InlineData("?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("A")]             // A - uppercase letter
+   [InlineData("]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("a")]             // a - lowercase letter
+   [InlineData("~")]             // ~ - symbol following lowercase letter block
+   [InlineData("\u2153")]        // Unicode fraction 1/3
+   [InlineData("\u0BE6")]        // Unicode Tamil digit 0
+   [InlineData("\u00D6")]        // Unicode uppercase O with umlaut
+   [InlineData("\u00F6")]        // Unicode lowercase o with umlaut
+   public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenCompositeCheckDigitIsInvalidCharacter(String compositeCheckDigit)
    {
       // Arrange.
       var value = GetTestValue(compositeCheckDigit: compositeCheckDigit);
