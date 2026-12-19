@@ -418,20 +418,22 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, "!000000000")]
-   [InlineData(MrzFormat.A, "0=00000000")]
    [InlineData(MrzFormat.A, "00a0000000")]      // Check digit is accurate if equivalent uppercase character
-   [InlineData(MrzFormat.A, "000]000000")]
-   [InlineData(MrzFormat.A, "0000~00000")]
+   [InlineData(MrzFormat.A, "!000000000")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.A, "0?00000000")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.A, "00]0000000")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.A, "000a000000")]      // a - lowercase letter
+   [InlineData(MrzFormat.A, "0000~00000")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.A, "00000\u21530000")] // Unicode fraction 1/3
    [InlineData(MrzFormat.A, "000000\u0BE6000")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.A, "0000000\u00D600")] // Unicode uppercase O with umlaut
    [InlineData(MrzFormat.A, "00000000\u00F60")] // Unicode lowercase o with umlaut
-   [InlineData(MrzFormat.B, "!000000000")]
-   [InlineData(MrzFormat.B, "0=00000000")]
    [InlineData(MrzFormat.B, "00a0000000")]      // Check digit is accurate if equivalent uppercase character
-   [InlineData(MrzFormat.B, "000]000000")]
-   [InlineData(MrzFormat.B, "0000~00000")]
+   [InlineData(MrzFormat.B, "!000000000")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.B, "0?00000000")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.B, "00]0000000")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.B, "000a000000")]      // a - lowercase letter
+   [InlineData(MrzFormat.B, "0000~00000")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.B, "00000\u21530000")] // Unicode fraction 1/3
    [InlineData(MrzFormat.B, "000000\u0BE6000")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.B, "0000000\u00D600")] // Unicode uppercase O with umlaut
@@ -451,20 +453,22 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, "!000000")]
-   [InlineData(MrzFormat.A, "0=00000")]
-   [InlineData(MrzFormat.A, "00A0000")]      // Check digit would be correct if alpha characters allowed
-   [InlineData(MrzFormat.A, "000]000")]
-   [InlineData(MrzFormat.A, "0000~00")]
+   [InlineData(MrzFormat.A, "!000000")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.A, "0?00000")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.A, "00A0000")]      // A - uppercase letter
+   [InlineData(MrzFormat.A, "000]000")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.A, "0000a00")]      // a - lowercase letter
+   [InlineData(MrzFormat.A, "00000!0")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.A, "00000\u21530")] // Unicode fraction 1/3
    [InlineData(MrzFormat.A, "00000\u0BE60")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.A, "00000\u00D60")] // Unicode uppercase O with umlaut
    [InlineData(MrzFormat.A, "00000\u00F60")] // Unicode lowercase o with umlaut
-   [InlineData(MrzFormat.B, "!000000")]
-   [InlineData(MrzFormat.B, "0=00000")]
-   [InlineData(MrzFormat.B, "00A0000")]      // Check digit would be correct if alpha characters allowed
-   [InlineData(MrzFormat.B, "000]000")]
-   [InlineData(MrzFormat.B, "0000~00")]
+   [InlineData(MrzFormat.B, "!000000")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.B, "0?00000")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.B, "00A0000")]      // A - uppercase letter
+   [InlineData(MrzFormat.B, "000]000")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.B, "0000a00")]      // a - lowercase letter
+   [InlineData(MrzFormat.B, "00000!0")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.B, "00000\u21530")] // Unicode fraction 1/3
    [InlineData(MrzFormat.B, "00000\u0BE60")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.B, "00000\u00D60")] // Unicode uppercase O with umlaut
@@ -484,20 +488,22 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, "!000000")]
-   [InlineData(MrzFormat.A, "0=00000")]
-   [InlineData(MrzFormat.A, "00A0000")]      // Check digit would be correct if alpha characters allowed
-   [InlineData(MrzFormat.A, "000]000")]
-   [InlineData(MrzFormat.A, "0000~00")]
+   [InlineData(MrzFormat.A, "!000000")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.A, "0?00000")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.A, "00A0000")]      // A - uppercase letter
+   [InlineData(MrzFormat.A, "000]000")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.A, "0000a00")]      // a - lowercase letter
+   [InlineData(MrzFormat.A, "00000!0")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.A, "00000\u21530")] // Unicode fraction 1/3
    [InlineData(MrzFormat.A, "00000\u0BE60")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.A, "00000\u00D60")] // Unicode uppercase O with umlaut
    [InlineData(MrzFormat.A, "00000\u00F60")] // Unicode lowercase o with umlaut
-   [InlineData(MrzFormat.B, "!000000")]
-   [InlineData(MrzFormat.B, "0=00000")]
-   [InlineData(MrzFormat.B, "00A0000")]      // Check digit would be correct if alpha characters allowed
-   [InlineData(MrzFormat.B, "000]000")]
-   [InlineData(MrzFormat.B, "0000~00")]
+   [InlineData(MrzFormat.B, "!000000")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.B, "0?00000")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.B, "00A0000")]      // A - uppercase letter
+   [InlineData(MrzFormat.B, "000]000")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.B, "0000a00")]      // a - lowercase letter
+   [InlineData(MrzFormat.B, "00000!0")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.B, "00000\u21530")] // Unicode fraction 1/3
    [InlineData(MrzFormat.B, "00000\u0BE60")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.B, "00000\u00D60")] // Unicode uppercase O with umlaut
@@ -517,22 +523,22 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, "000000000!")]
-   [InlineData(MrzFormat.A, "000000000=")]
-   [InlineData(MrzFormat.A, "000000000A")]
-   [InlineData(MrzFormat.A, "000000000]")]
-   [InlineData(MrzFormat.A, "000000000z")]
-   [InlineData(MrzFormat.A, "000000000~")]
+   [InlineData(MrzFormat.A, "000000000!")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.A, "000000000?")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.A, "000000000A")]      // A - uppercase letter
+   [InlineData(MrzFormat.A, "000000000]")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.A, "000000000a")]      // a - lowercase letter
+   [InlineData(MrzFormat.A, "000000000~")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.A, "000000000\u2153")] // Unicode fraction 1/3
    [InlineData(MrzFormat.A, "000000000\u0BE6")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.A, "000000000\u00D6")] // Unicode uppercase O with umlaut
    [InlineData(MrzFormat.A, "000000000\u00F6")] // Unicode lowercase o with umlaut
-   [InlineData(MrzFormat.B, "000000000!")]
-   [InlineData(MrzFormat.B, "000000000=")]
-   [InlineData(MrzFormat.B, "000000000A")]
-   [InlineData(MrzFormat.B, "000000000]")]
-   [InlineData(MrzFormat.B, "000000000z")]
-   [InlineData(MrzFormat.B, "000000000~")]
+   [InlineData(MrzFormat.B, "000000000!")]      // ! - symbol preceding digit block
+   [InlineData(MrzFormat.B, "000000000?")]      // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.B, "000000000A")]      // A - uppercase letter
+   [InlineData(MrzFormat.B, "000000000]")]      // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.B, "000000000a")]      // a - lowercase letter
+   [InlineData(MrzFormat.B, "000000000~")]      // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.B, "000000000\u2153")] // Unicode fraction 1/3
    [InlineData(MrzFormat.B, "000000000\u0BE6")] // Unicode Tamil digit 0
    [InlineData(MrzFormat.B, "000000000\u00D6")] // Unicode uppercase O with umlaut
@@ -552,22 +558,22 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, "000000!")]
-   [InlineData(MrzFormat.A, "000000=")]
-   [InlineData(MrzFormat.A, "000000A")]
-   [InlineData(MrzFormat.A, "000000]")]
-   [InlineData(MrzFormat.A, "000000z")]
-   [InlineData(MrzFormat.A, "000000~")]
+   [InlineData(MrzFormat.A, "000000!")]         // ! - symbol preceding digit block
+   [InlineData(MrzFormat.A, "000000?")]         // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.A, "000000A")]         // A - uppercase letter
+   [InlineData(MrzFormat.A, "000000]")]         // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.A, "000000a")]         // a - lowercase letter
+   [InlineData(MrzFormat.A, "000000~")]         // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.A, "000000\u2153")]    // Unicode fraction 1/3
    [InlineData(MrzFormat.A, "000000\u0BE6")]    // Unicode Tamil digit 0
    [InlineData(MrzFormat.A, "000000\u00D6")]    // Unicode uppercase O with umlaut
    [InlineData(MrzFormat.A, "000000\u00F6")]    // Unicode lowercase o with umlaut
-   [InlineData(MrzFormat.B, "000000!")]
-   [InlineData(MrzFormat.B, "000000=")]
-   [InlineData(MrzFormat.B, "000000A")]
-   [InlineData(MrzFormat.B, "000000]")]
-   [InlineData(MrzFormat.B, "000000z")]
-   [InlineData(MrzFormat.B, "000000~")]
+   [InlineData(MrzFormat.B, "000000!")]         // ! - symbol preceding digit block
+   [InlineData(MrzFormat.B, "000000?")]         // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.B, "000000A")]         // A - uppercase letter
+   [InlineData(MrzFormat.B, "000000]")]         // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.B, "000000a")]         // a - lowercase letter
+   [InlineData(MrzFormat.B, "000000~")]         // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.B, "000000\u2153")]    // Unicode fraction 1/3
    [InlineData(MrzFormat.B, "000000\u0BE6")]    // Unicode Tamil digit 0
    [InlineData(MrzFormat.B, "000000\u00D6")]    // Unicode uppercase O with umlaut
@@ -587,22 +593,22 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, "000000!")]
-   [InlineData(MrzFormat.A, "000000=")]
-   [InlineData(MrzFormat.A, "000000A")]
-   [InlineData(MrzFormat.A, "000000]")]
-   [InlineData(MrzFormat.A, "000000z")]
-   [InlineData(MrzFormat.A, "000000~")]
+   [InlineData(MrzFormat.A, "000000!")]         // ! - symbol preceding digit block
+   [InlineData(MrzFormat.A, "000000?")]         // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.A, "000000A")]         // A - uppercase letter
+   [InlineData(MrzFormat.A, "000000]")]         // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.A, "000000a")]         // a - lowercase letter
+   [InlineData(MrzFormat.A, "000000~")]         // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.A, "000000\u2153")]    // Unicode fraction 1/3
    [InlineData(MrzFormat.A, "000000\u0BE6")]    // Unicode Tamil digit 0
    [InlineData(MrzFormat.A, "000000\u00D6")]    // Unicode uppercase O with umlaut
    [InlineData(MrzFormat.A, "000000\u00F6")]    // Unicode lowercase o with umlaut
-   [InlineData(MrzFormat.B, "000000!")]
-   [InlineData(MrzFormat.B, "000000=")]
-   [InlineData(MrzFormat.B, "000000A")]
-   [InlineData(MrzFormat.B, "000000]")]
-   [InlineData(MrzFormat.B, "000000z")]
-   [InlineData(MrzFormat.B, "000000~")]
+   [InlineData(MrzFormat.B, "000000!")]         // ! - symbol preceding digit block
+   [InlineData(MrzFormat.B, "000000?")]         // ? - symbol preceding uppercase letter block
+   [InlineData(MrzFormat.B, "000000A")]         // A - uppercase letter
+   [InlineData(MrzFormat.B, "000000]")]         // ] - symbol preceding lowercase letter block
+   [InlineData(MrzFormat.B, "000000a")]         // a - lowercase letter
+   [InlineData(MrzFormat.B, "000000~")]         // ~ - symbol following lowercase letter block
    [InlineData(MrzFormat.B, "000000\u2153")]    // Unicode fraction 1/3
    [InlineData(MrzFormat.B, "000000\u0BE6")]    // Unicode Tamil digit 0
    [InlineData(MrzFormat.B, "000000\u00D6")]    // Unicode uppercase O with umlaut

@@ -288,21 +288,25 @@ public class Icao9303AlgorithmTests
    [InlineData("74)8122")]             // 7408122 with 0 replaced with character 10 positions before in ASCII table
    [InlineData("74:8122")]             // 7408122 with 0 replaced with character 10 positions later in ASCII table
    [InlineData("`898902C36")]          // L898902C36 with L replaced with character 20 positions later in ASCII table
-   [InlineData("74a8122")]
-   [InlineData("74\u21538122")]        // Unicode fraction 1/3
-   [InlineData("74\u0BE68122")]        // Unicode Tamil digit 0
-   [InlineData("74\u00D68122")]        // Unicode uppercase O with umlaut
+   [InlineData("!408122")]             // ! - symbol preceding digit block
+   [InlineData("7?08122")]             // ? - symbol preceding uppercase letter block
+   [InlineData("74]8122")]             // ] - symbol preceding lowercase letter block
+   [InlineData("740a122")]             // a - lowercase letter
+   [InlineData("7408~22")]             // ~ - symbol following lowercase letter block
+   [InlineData("74081\u21532")]        // Unicode fraction 1/3
+   [InlineData("\u0BE6408122")]        // Unicode Tamil digit 0
+   [InlineData("7\u00D608122")]        // Unicode uppercase O with umlaut
    [InlineData("74\u00F68122")]        // Unicode lowercase o with umlaut
    public void Icao9303Algorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 
    [Theory]
-   [InlineData("740812)")]   
-   [InlineData("740812:")]   
-   [InlineData("740812'")]   
-   [InlineData("740812A")]   
-   [InlineData("740812a")]   
-   [InlineData("740812'")]   
+   [InlineData("740812!")]             // ! - symbol preceding digit block   
+   [InlineData("740812?")]             // ? - symbol preceding uppercase letter block   
+   [InlineData("740812A")]             // A - uppercase letter   
+   [InlineData("740812]")]             // ] - symbol preceding lowercase letter block   
+   [InlineData("740812a")]             // a - lowercase letter   
+   [InlineData("740812~")]             // ~ - symbol following lowercase letter block   
    [InlineData("740812\u21537")]       // Unicode fraction 1/3   
    [InlineData("740812\u0BE67")]       // Unicode Tamil digit 0   
    [InlineData("740812\u00D67")]       // Unicode uppercase O with umlaut   

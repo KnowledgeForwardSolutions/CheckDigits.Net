@@ -598,10 +598,10 @@ public class Icao9303SizeTD2AlgorithmTests
    [InlineData("D23145890<", "00]0<<<")]         // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "000a0<<")]         // a - lowercase letter
    [InlineData("D23145890<", "0000~0<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "\u21530<<<<<")]    // ! - symbol preceding digit block
-   [InlineData("D23145890<", "0\u0BE60<<<<")]    // ? - symbol preceding uppercase letter block
-   [InlineData("D23145890<", "00\u00D60<<<")]    // ] - symbol preceding lowercase letter block
-   [InlineData("D23145890<", "000\u00F60<<")]    // a - lowercase letter
+   [InlineData("D23145890<", "\u21530<<<<<")]    // Unicode fraction 1/3
+   [InlineData("D23145890<", "0\u0BE60<<<<")]    // Unicode Tamil digit 0
+   [InlineData("D23145890<", "00\u00D60<<<")]    // Unicode uppercase O with umlaut
+   [InlineData("D23145890<", "000\u00F60<<")]    // Unicode lowercase o with umlaut
    [InlineData("D23145890<", "0000!0<")]         // ! - symbol preceding digit block
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenExtendedDocumentNumberContainsInvalidCharacter(
       String documentNumber,
@@ -682,10 +682,10 @@ public class Icao9303SizeTD2AlgorithmTests
    [InlineData("D23145890<", "000]<<<")]         // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "0000a<<")]         // a - lowercase letter
    [InlineData("D23145890<", "00000~<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "0\u2153<<<<<")]    // ! - symbol preceding digit block
-   [InlineData("D23145890<", "00\u0BE6<<<<")]    // ? - symbol preceding uppercase letter block
-   [InlineData("D23145890<", "000\u00D6<<<")]    // ] - symbol preceding lowercase letter block
-   [InlineData("D23145890<", "0000\u00F6<<")]    // a - lowercase letter
+   [InlineData("D23145890<", "0\u2153<<<<<")]    // Unicode fraction 1/3
+   [InlineData("D23145890<", "00\u0BE6<<<<")]    // Unicode Tamil digit 0
+   [InlineData("D23145890<", "000\u00D6<<<")]    // Unicode uppercase O with umlaut
+   [InlineData("D23145890<", "0000\u00F6<<")]    // Unicode lowercase o with umlaut
    [InlineData("D23145890<", "00000!<")]         // ! - symbol preceding digit block
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenExtendedDocumentNumberCheckDigitIsInvalidCharacter(
       String documentNumber,
