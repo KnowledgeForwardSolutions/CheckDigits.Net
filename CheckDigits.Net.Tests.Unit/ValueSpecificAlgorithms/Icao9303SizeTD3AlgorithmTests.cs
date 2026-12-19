@@ -574,9 +574,9 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]                               // NOTE: values do not include field check digit
-   [InlineData("!898902C3")]              // ! - symbol preceeding digit block
-   [InlineData("L?98902C3")]              // ? - symbol preceeding uppercase letter block
-   [InlineData("L8]8902C3")]              // ] - symbol preceeding lowercase letter block
+   [InlineData("!898902C3")]              // ! - symbol preceding digit block
+   [InlineData("L?98902C3")]              // ? - symbol preceding uppercase letter block
+   [InlineData("L8]8902C3")]              // ] - symbol preceding lowercase letter block
    [InlineData("L89a902C3")]              // a - lowercase letter
    [InlineData("L898~02C3")]              // ~ - symbol following lowercase letter block
    [InlineData("L8989\u21532C3")]         // Unicode fraction 1/3
@@ -594,10 +594,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]                            // NOTE: values do not include field check digit
-   [InlineData("!40812")]              // ! - symbol preceeding digit block
-   [InlineData("7?0812")]              // ? - symbol preceeding uppercase letter block
+   [InlineData("!40812")]              // ! - symbol preceding digit block
+   [InlineData("7?0812")]              // ? - symbol preceding uppercase letter block
    [InlineData("74A812")]              // A - uppercase letter
-   [InlineData("740]12")]              // ] - symbol preceeding lowercase letter block
+   [InlineData("740]12")]              // ] - symbol preceding lowercase letter block
    [InlineData("7408a2")]              // a - lowercase letter
    [InlineData("74081~")]              // ~ - symbol following lowercase letter block
    [InlineData("74081\u2153")]         // Unicode fraction 1/3
@@ -615,10 +615,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]                            // NOTE: values do not include field check digit
-   [InlineData("!20415")]              // ! - symbol preceeding digit block
-   [InlineData("1?0415")]              // ? - symbol preceeding uppercase letter block
+   [InlineData("!20415")]              // ! - symbol preceding digit block
+   [InlineData("1?0415")]              // ? - symbol preceding uppercase letter block
    [InlineData("12A415")]              // A - uppercase letter
-   [InlineData("120]15")]              // ] - symbol preceeding lowercase letter block
+   [InlineData("120]15")]              // ] - symbol preceding lowercase letter block
    [InlineData("1204a5")]              // a - lowercase letter
    [InlineData("12041~")]              // ~ - symbol following lowercase letter block
    [InlineData("12041\u2153")]         // Unicode fraction 1/3
@@ -636,18 +636,18 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]                               // NOTE: values do not include field check digit
-   [InlineData("!E184226BCDE01")]         // ! - symbol preceeding digit block        
-   [InlineData("Z?184226BCDE01")]         // ? - symbol preceeding uppercase letter block        
-   [InlineData("ZE]84226BCDE01")]         // ] - symbol preceeding lowercase letter block  
+   [InlineData("!E184226BCDE01")]         // ! - symbol preceding digit block        
+   [InlineData("Z?184226BCDE01")]         // ? - symbol preceding uppercase letter block        
+   [InlineData("ZE]84226BCDE01")]         // ] - symbol preceding lowercase letter block  
    [InlineData("ZE1a4226BCDE01")]         // a - lowercase letter             
    [InlineData("ZE18~226BCDE01")]         // ~ - symbol following lowercase letter block   
    [InlineData("ZE184\u215326BCDE01")]    // Unicode fraction 1/3            
    [InlineData("ZE1842\u0BE66BCDE01")]    // Unicode Tamil digit 0        
    [InlineData("ZE18422\u00D6BCDE01")]    // Unicode uppercase O with umlaut        
    [InlineData("ZE184226\u00F6CDE01")]    // Unicode lowercase o with umlaut        
-   [InlineData("ZE184226B!DE01")]         // ! - symbol preceeding digit block                   
-   [InlineData("ZE184226BC?E01")]         // ? - symbol preceeding uppercase letter block            
-   [InlineData("ZE184226BCD]01")]         // ] - symbol preceeding lowercase letter block        
+   [InlineData("ZE184226B!DE01")]         // ! - symbol preceding digit block                   
+   [InlineData("ZE184226BC?E01")]         // ? - symbol preceding uppercase letter block            
+   [InlineData("ZE184226BCD]01")]         // ] - symbol preceding lowercase letter block        
    [InlineData("ZE184226BCDEa1")]         // a - lowercase letter                   
    [InlineData("ZE184226BCDE0~")]         // ~ - symbol following lowercase letter block         
    public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPersonalNumberContainsInvalidCharacter(String personalNumber)
@@ -661,10 +661,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData("L898902C3!")]             // ! - symbol preceeding digit block
-   [InlineData("L898902C3?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("L898902C3!")]             // ! - symbol preceding digit block
+   [InlineData("L898902C3?")]             // ? - symbol preceding uppercase letter block
    [InlineData("L898902C3A")]             // A - uppercase letter
-   [InlineData("L898902C3]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("L898902C3]")]             // ] - symbol preceding lowercase letter block
    [InlineData("L898902C3a")]             // a - lowercase letter
    [InlineData("L898902C3~")]             // ~ - symbol following lowercase letter block
    [InlineData("L898902C3\u2153")]        // Unicode fraction 1/3
@@ -681,10 +681,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData("740812!")]             // ! - symbol preceeding digit block
-   [InlineData("740812?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("740812!")]             // ! - symbol preceding digit block
+   [InlineData("740812?")]             // ? - symbol preceding uppercase letter block
    [InlineData("740812A")]             // A - uppercase letter
-   [InlineData("740812]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("740812]")]             // ] - symbol preceding lowercase letter block
    [InlineData("740812a")]             // a - lowercase letter
    [InlineData("740812~")]             // ~ - symbol following lowercase letter block
    [InlineData("740812\u2153")]        // Unicode fraction 1/3
@@ -701,10 +701,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData("120415!")]             // ! - symbol preceeding digit block
-   [InlineData("120415?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("120415!")]             // ! - symbol preceding digit block
+   [InlineData("120415?")]             // ? - symbol preceding uppercase letter block
    [InlineData("120415A")]             // A - uppercase letter
-   [InlineData("120415]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("120415]")]             // ] - symbol preceding lowercase letter block
    [InlineData("120415a")]             // a - lowercase letter
    [InlineData("120415~")]             // ~ - symbol following lowercase letter block
    [InlineData("120415\u2153")]        // Unicode fraction 1/3
@@ -721,10 +721,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData("ZE184226B<<<<<!")]             // ! - symbol preceeding digit block
-   [InlineData("ZE184226B<<<<<?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("ZE184226B<<<<<!")]             // ! - symbol preceding digit block
+   [InlineData("ZE184226B<<<<<?")]             // ? - symbol preceding uppercase letter block
    [InlineData("ZE184226B<<<<<A")]             // A - uppercase letter
-   [InlineData("ZE184226B<<<<<]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("ZE184226B<<<<<]")]             // ] - symbol preceding lowercase letter block
    [InlineData("ZE184226B<<<<<a")]             // a - lowercase letter
    [InlineData("ZE184226B<<<<<~")]             // ~ - symbol following lowercase letter block
    [InlineData("ZE184226B<<<<<\u2153")]        // Unicode fraction 1/3
@@ -741,10 +741,10 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData("!")]             // ! - symbol preceeding digit block
-   [InlineData("?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("!")]             // ! - symbol preceding digit block
+   [InlineData("?")]             // ? - symbol preceding uppercase letter block
    [InlineData("A")]             // A - uppercase letter
-   [InlineData("]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("]")]             // ] - symbol preceding lowercase letter block
    [InlineData("a")]             // a - lowercase letter
    [InlineData("~")]             // ~ - symbol following lowercase letter block
    [InlineData("\u2153")]        // Unicode fraction 1/3

@@ -574,9 +574,9 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("!231458907")]             // ! - symbol preceeding digit block
-   [InlineData("D?31458907")]             // ? - symbol preceeding uppercase letter block
-   [InlineData("D2]1458907")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("!231458907")]             // ! - symbol preceding digit block
+   [InlineData("D?31458907")]             // ? - symbol preceding uppercase letter block
+   [InlineData("D2]1458907")]             // ] - symbol preceding lowercase letter block
    [InlineData("D23a458907")]             // a - lowercase letter
    [InlineData("D231~58907")]             // ~ - symbol following lowercase letter block
    [InlineData("D2314\u21538907")]        // Unicode fraction 1/3
@@ -593,16 +593,16 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("D23145890<", "!0<<<<<")]         // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "0?0<<<<")]         // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "00]0<<<")]         // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "!0<<<<<")]         // ! - symbol preceding digit block
+   [InlineData("D23145890<", "0?0<<<<")]         // ? - symbol preceding uppercase letter block
+   [InlineData("D23145890<", "00]0<<<")]         // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "000a0<<")]         // a - lowercase letter
    [InlineData("D23145890<", "0000~0<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "\u21530<<<<<")]    // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "0\u0BE60<<<<")]    // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "00\u00D60<<<")]    // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "\u21530<<<<<")]    // ! - symbol preceding digit block
+   [InlineData("D23145890<", "0\u0BE60<<<<")]    // ? - symbol preceding uppercase letter block
+   [InlineData("D23145890<", "00\u00D60<<<")]    // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "000\u00F60<<")]    // a - lowercase letter
-   [InlineData("D23145890<", "0000!0<")]         // ! - symbol preceeding digit block
+   [InlineData("D23145890<", "0000!0<")]         // ! - symbol preceding digit block
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenExtendedDocumentNumberContainsInvalidCharacter(
       String documentNumber,
       String optionalData)
@@ -617,10 +617,10 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("!408122")]             // ! - symbol preceeding digit block
-   [InlineData("7?08122")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("!408122")]             // ! - symbol preceding digit block
+   [InlineData("7?08122")]             // ? - symbol preceding uppercase letter block
    [InlineData("74A8122")]             // A - uppercase letter
-   [InlineData("740]122")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("740]122")]             // ] - symbol preceding lowercase letter block
    [InlineData("7408a22")]             // a - lowercase letter
    [InlineData("74081~2")]             // ~ - symbol following lowercase letter block
    [InlineData("74081\u21532")]        // Unicode fraction 1/3
@@ -637,10 +637,10 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("!204159")]             // ! - symbol preceeding digit block
-   [InlineData("1?04159")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("!204159")]             // ! - symbol preceding digit block
+   [InlineData("1?04159")]             // ? - symbol preceding uppercase letter block
    [InlineData("12A4159")]             // A - uppercase letter
-   [InlineData("120]159")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("120]159")]             // ] - symbol preceding lowercase letter block
    [InlineData("1204a59")]             // a - lowercase letter
    [InlineData("12041~9")]             // ~ - symbol following lowercase letter block
    [InlineData("12041\u21539")]        // Unicode fraction 1/3
@@ -657,10 +657,10 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("D23145890!")]             // ! - symbol preceeding digit block
-   [InlineData("D23145890?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("D23145890!")]             // ! - symbol preceding digit block
+   [InlineData("D23145890?")]             // ? - symbol preceding uppercase letter block
    [InlineData("D23145890A")]             // A - uppercase letter
-   [InlineData("D23145890]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890]")]             // ] - symbol preceding lowercase letter block
    [InlineData("D23145890a")]             // a - lowercase letter
    [InlineData("D23145890~")]             // ~ - symbol following lowercase letter block
    [InlineData("D23145890\u2153")]        // Unicode fraction 1/3
@@ -677,16 +677,16 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("D23145890<", "0!<<<<<")]         // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "00?<<<<")]         // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "000]<<<")]         // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "0!<<<<<")]         // ! - symbol preceding digit block
+   [InlineData("D23145890<", "00?<<<<")]         // ? - symbol preceding uppercase letter block
+   [InlineData("D23145890<", "000]<<<")]         // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "0000a<<")]         // a - lowercase letter
    [InlineData("D23145890<", "00000~<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "0\u2153<<<<<")]    // ! - symbol preceeding digit block
-   [InlineData("D23145890<", "00\u0BE6<<<<")]    // ? - symbol preceeding uppercase letter block
-   [InlineData("D23145890<", "000\u00D6<<<")]    // ] - symbol preceeding lowercase letter block
+   [InlineData("D23145890<", "0\u2153<<<<<")]    // ! - symbol preceding digit block
+   [InlineData("D23145890<", "00\u0BE6<<<<")]    // ? - symbol preceding uppercase letter block
+   [InlineData("D23145890<", "000\u00D6<<<")]    // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "0000\u00F6<<")]    // a - lowercase letter
-   [InlineData("D23145890<", "00000!<")]         // ! - symbol preceeding digit block
+   [InlineData("D23145890<", "00000!<")]         // ! - symbol preceding digit block
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenExtendedDocumentNumberCheckDigitIsInvalidCharacter(
       String documentNumber,
       String optionalData)
@@ -701,10 +701,10 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("740812!")]             // ! - symbol preceeding digit block
-   [InlineData("740812?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("740812!")]             // ! - symbol preceding digit block
+   [InlineData("740812?")]             // ? - symbol preceding uppercase letter block
    [InlineData("740812A")]             // A - uppercase letter
-   [InlineData("740812]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("740812]")]             // ] - symbol preceding lowercase letter block
    [InlineData("740812a")]             // a - lowercase letter
    [InlineData("740812~")]             // ~ - symbol following lowercase letter block
    [InlineData("740812\u2153")]        // Unicode fraction 1/3
@@ -721,10 +721,10 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("120415!")]             // ! - symbol preceeding digit block
-   [InlineData("120415?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("120415!")]             // ! - symbol preceding digit block
+   [InlineData("120415?")]             // ? - symbol preceding uppercase letter block
    [InlineData("120415A")]             // A - uppercase letter
-   [InlineData("120415]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("120415]")]             // ] - symbol preceding lowercase letter block
    [InlineData("120415a")]             // a - lowercase letter
    [InlineData("120415~")]             // ~ - symbol following lowercase letter block
    [InlineData("120415\u2153")]        // Unicode fraction 1/3
@@ -741,10 +741,10 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("!")]             // ! - symbol preceeding digit block
-   [InlineData("?")]             // ? - symbol preceeding uppercase letter block
+   [InlineData("!")]             // ! - symbol preceding digit block
+   [InlineData("?")]             // ? - symbol preceding uppercase letter block
    [InlineData("A")]             // A - uppercase letter
-   [InlineData("]")]             // ] - symbol preceeding lowercase letter block
+   [InlineData("]")]             // ] - symbol preceding lowercase letter block
    [InlineData("a")]             // a - lowercase letter
    [InlineData("~")]             // ~ - symbol following lowercase letter block
    [InlineData("\u2153")]        // Unicode fraction 1/3

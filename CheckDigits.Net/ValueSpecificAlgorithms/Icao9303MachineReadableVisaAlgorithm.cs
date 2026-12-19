@@ -9,6 +9,33 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 /// </summary>
 /// <remarks>
 ///   <para>
+///      Machine Readable Travel Visas support two formats, MRV-A and MRV-B. 
+///      MRV-A uses two lines of 44 characters while MRV-B uses two lines of 36
+///      characters. 
+///      <see cref="Icao9303MachineReadableVisaAlgorithm.Validate(String)"/> can
+///      validate either format and will validate the length of the input string 
+///      and the (optional) separator characters if the length indicates that 
+///      they should be present.
+///   </para>
+///   <para>
+///      For MRV-A, if the input is 88 characters long, then it is assumed that 
+///      no line separator characters are present. If the input is 89 characters 
+///      long, then Validate will confirm that a single LF ('\n') character is 
+///      used to separate the lines. If the input is 90 characters in length, 
+///      then Validate will confirm that CRLF characters ('\r' + '\n') are used 
+///      to separate the lines. Other lengths and separator characters are not 
+///      allowed.
+///   </para>
+///   <para>
+///      For MRV-B, if the input is 72 characters long, then it is assumed that 
+///      no line separator characters are present. If the input is 73 characters 
+///      long, then Validate will confirm that a single LF ('\n') character is 
+///      used to separate the lines. If the input is 74 characters in length, 
+///      then Validate will confirm that CRLF characters ('\r' + '\n') are used 
+///      to separate the lines. Other lengths and separator characters are not 
+///      allowed.
+///   </para>
+///   <para>
 ///      Validates the following fields in the MRZ:
 ///      <list type="bullet">
 ///         <item>Document number, line 2, characters 1-9, check digit in character 10</item>
@@ -45,14 +72,14 @@ public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
    private const Int32 _formatBLineLength = 36;
 
    // Format A valid lengths for the three supported line separator options.
-   private const Int32 _formatANullLength = _formatALineLength * 2;
-   private const Int32 _formatACrlfLength = _formatANullLength + 2;
-   private const Int32 _formatALfLength = _formatANullLength + 1;
+   private const Int32 _formatANullValidLength = _formatALineLength * 2;
+   private const Int32 _formatACrlfValidLength = _formatANullValidLength + 2;
+   private const Int32 _formatALfValidLength = _formatANullValidLength + 1;
 
    // Format B valid lengths for the three supported line separator options.
-   private const Int32 _formatBNullLength = _formatBLineLength * 2;
-   private const Int32 _formatBCrlfLength = _formatBNullLength + 2;
-   private const Int32 _formatBLfLength = _formatBNullLength + 1;
+   private const Int32 _formatBNullValidLength = _formatBLineLength * 2;
+   private const Int32 _formatBCrlfValidLength = _formatBNullValidLength + 2;
+   private const Int32 _formatBLfValidLength = _formatBNullValidLength + 1;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Icao9303MachineReadableVisaAlgorithmDescription;
@@ -122,12 +149,12 @@ public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
    {
       (lineLength, lineSeparatorLength) = value.Length switch
       {
-         _formatANullLength => (_formatALineLength, 0),
-         _formatACrlfLength => (_formatALineLength, 2),
-         _formatALfLength => (_formatALineLength, 1),
-         _formatBNullLength => (_formatBLineLength, 0),
-         _formatBCrlfLength => (_formatBLineLength, 2),
-         _formatBLfLength => (_formatBLineLength, 1),
+         _formatANullValidLength => (_formatALineLength, 0),
+         _formatACrlfValidLength => (_formatALineLength, 2),
+         _formatALfValidLength => (_formatALineLength, 1),
+         _formatBNullValidLength => (_formatBLineLength, 0),
+         _formatBCrlfValidLength => (_formatBLineLength, 2),
+         _formatBLfValidLength => (_formatBLineLength, 1),
          _ => (-1, 0)
       };
 

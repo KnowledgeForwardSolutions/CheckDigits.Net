@@ -9,14 +9,27 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 /// </summary>
 /// <remarks>
 ///   <para>
-///      Validates the following fields in the MRZ:
-///   <list type="bullet">
-///      <item>Document number, line 2, characters 1-9, check digit in character 10</item>
-///      <item>Optional document number extension, line 2, characters 29-35, check digit in final non-filler character</item>
-///      <item>Date of birth, line 2, characters 14-19, check digit in character 20</item>
-///      <item>Date of expiry, line 2, characters 22-27, check digit in character 28</item>
-///      <item>Composite check digit for all of the above fields and their check digits</item>
-///   </list>
+///      The MRZ of a Size TD2 document consists of two lines of 36 characters.
+///      <see cref="Icao9303SizeTD2Algorithm.Validate(String)"/> will validate
+///      the length of the input string and the (optional) separator characters
+///      if the length indicates that they should be present. If the input is 72
+///      characters long, then it is assumed that no line separator characters 
+///      are present. If the input is 73 characters long then Validate will 
+///      confirm that a single LF ('\n') character is used to separate the 
+///      lines. If the input is 74 characters in length, then Validate will 
+///      confirm that CRLF characters ('\r' + '\n') are used to separate the 
+///      lines. Other lengths and separator characters are not allowed.
+///   </para>
+///   <para>
+///      Validates the following fields in the machine-readable zone (all of 
+///      which are found in the second line of the MRZ):
+///      <list type="bullet">
+///         <item>Document number, line 2, characters 1-9, check digit in character 10</item>
+///         <item>Optional document number extension, line 2, characters 29-35, check digit in final non-filler character</item>
+///         <item>Date of birth, line 2, characters 14-19, check digit in character 20</item>
+///         <item>Date of expiry, line 2, characters 22-27, check digit in character 28</item>
+///         <item>Composite check digit for all of the above fields and their check digits</item>
+///      </list>
 ///   </para>
 ///   <para>
 ///      Valid characters are decimal digits ('0'-'9'), uppercase alphabetic 
@@ -50,9 +63,10 @@ public sealed class Icao9303SizeTD2Algorithm : ICheckDigitAlgorithm
    private const Int32 _lineLength = 36;
    private const Int32 _separatorPosition = _lineLength;
 
-   private const Int32 _nullSeparatorLength = _lineLength * 2;
-   private const Int32 _crLfSeparatorLength = _nullSeparatorLength + 2;    // + "\r\n"
-   private const Int32 _lfSeparatorLength = _nullSeparatorLength + 1;      // + "\n"
+   // Valid lengths for different separators.
+   private const Int32 _nullSeparatorValidLength = _lineLength * 2;                 // Two lines of 36 characters with no separator character
+   private const Int32 _crLfSeparatorValidLength = _nullSeparatorValidLength + 2;   // Two lines of 36 characters with "\r\n"
+   private const Int32 _lfSeparatorValidLength = _nullSeparatorValidLength + 1;     // Two lines of 36 characters with "\n"
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Icao9303SizeTD2AlgorithmDescription;
@@ -171,9 +185,9 @@ public sealed class Icao9303SizeTD2Algorithm : ICheckDigitAlgorithm
    {
       lineSeparatorLength = value.Length switch
       {
-         _nullSeparatorLength => 0,
-         _crLfSeparatorLength => ValidateCrlfSeparator(value) ? 2 : -1,
-         _lfSeparatorLength => ValidateLfSeparator(value) ? 1 : -1,
+         _nullSeparatorValidLength => 0,
+         _crLfSeparatorValidLength => ValidateCrlfSeparator(value) ? 2 : -1,
+         _lfSeparatorValidLength => ValidateLfSeparator(value) ? 1 : -1,
          _ => -1
       };
 
