@@ -4,22 +4,23 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
 ///   International Standard Audiovisual Number (ISAN) algorithm. Variation of
-///   ISO/IEC 7064 MOD 37,36 algorithm adapted for use with ISAN values formatted
-///   as human readable strings.
+///   ISO/IEC 7064 MOD 37,36 algorithm adapted for use with ISAN values 
+///   formatted as human-readable strings.
 /// </summary>
 /// <remarks>
 ///   <para>
-///   Valid characters are hexadecimal characters (0-9, A-F).
+///      Valid characters are hexadecimal characters (0-9, A-F).
 ///   </para>
 ///   <para>
-///   Check character(s) calculated by the algorithm is an alphanumeric character (0-9, A-Z).
+///      Check character(s) calculated by the algorithm is an alphanumeric 
+///      character (0-9, A-Z).
 ///   </para>
 ///   <para>
-///   Will detect all single character transcription errors, all or nearly all 
-///   two character transposition errors, all or nearly all jump transposition 
-///   errors, all or nearly all circular shift errors and a high proportion of 
-///   double character transcription errors (two separate single character 
-///   transcription errors in the same value).
+///      Will detect all single character transcription errors, nearly all two
+///      character transposition errors, jump transposition errors, and circular 
+///      shift errors and a high proportion of double character transcription 
+///      errors (two separate single character transcription errors in the same 
+///      value).
 ///   </para>
 /// </remarks>
 public class IsanAlgorithm : ICheckDigitAlgorithm
@@ -30,8 +31,8 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
    private const Int32 _validateExpectedLength = 26;
    private const Int32 _validateFirstCheckCharIndex = 16;
 
-   private const Int32 _validateFormattedExpectedRootLength = 26;
-   private const Int32 _validateFormattedExpectedVersionLength = 38;
+   private const Int32 _validateFormattedExpectedRootOnlyLength = 26;
+   private const Int32 _validateFormattedExpectedRootPlusVersionLength = 38;
 
    // Mask characters:
    // a - alphabetic character
@@ -60,17 +61,18 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       Char ch;
       Int32 num;
       var product = _modulus;
-      for (var index = 0; index < value.Length - 1; index++)
+      var processLength = value.Length - 1;
+      for (var index = 0; index < processLength; index++)
       {
          ch = value[index];
-         if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+         if (ch.IsAsciiDigit())
          {
-            num = ch.ToIntegerDigit();
+            num = ch.MapAsciiDigit();
          }
-         else if ((ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseF)      // Hexadecimal chars only, unless check character position
-                 || (ch >= Chars.UpperCaseG && ch <= Chars.UpperCaseZ && index == _validateFirstCheckCharIndex))
+         else if ((ch is >= Chars.UpperCaseA and <= Chars.UpperCaseF)      // Hexadecimal chars only, unless check character position
+                  || (ch is >= Chars.UpperCaseG and <= Chars.UpperCaseZ && index == _validateFirstCheckCharIndex))
          {
-            num = ch - Chars.UpperCaseA + 10;
+            num = ch.MapAsciiUppercaseAlpha() + 10;
          }
          else
          {
@@ -102,13 +104,13 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       }
 
       ch = value[^1];
-      if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+      if (ch.IsAsciiDigit())
       {
-         num = ch.ToIntegerDigit();
+         num = ch.MapAsciiDigit();
       }
-      else if (ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseZ)
+      else if (ch.IsAsciiLetterUpper())
       {
-         num = ch - Chars.UpperCaseA + 10;
+         num = ch.MapAsciiUppercaseAlpha() + 10;
       }
       else
       {
@@ -140,7 +142,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
    public Boolean ValidateFormatted(String value)
    {
       if (String.IsNullOrEmpty(value)
-         || (value.Length != _validateFormattedExpectedRootLength && value.Length != _validateFormattedExpectedVersionLength))
+         || (value.Length != _validateFormattedExpectedRootOnlyLength && value.Length != _validateFormattedExpectedRootPlusVersionLength))
       {
          return false;
       }
@@ -148,20 +150,21 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       Char ch;
       Int32 num;
       var product = _modulus;
-      for (var index = 0; index < value.Length - 1; index++)
+      var processLength = value.Length - 1;
+      for (var index = 0; index < processLength; index++)
       {
          ch = value[index];
          var maskChar = _mask[index];
          switch (maskChar)
          {
             case 'h':
-               if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+               if (ch.IsAsciiDigit())
                {
-                  num = ch.ToIntegerDigit();
+                  num = ch.MapAsciiDigit();
                }
-               else if (ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseF)
+               else if (ch is >= Chars.UpperCaseA and <= Chars.UpperCaseF)
                {
-                  num = ch - Chars.UpperCaseA + 10;
+                  num = ch.MapAsciiUppercaseAlpha() + 10;
                }
                else
                {
@@ -180,13 +183,13 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
                break;
 
             case '#':
-               if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+               if (ch.IsAsciiDigit())
                {
-                  num = ch.ToIntegerDigit();
+                  num = ch.MapAsciiDigit();
                }
-               else if (ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseZ)
+               else if (ch.IsAsciiLetterUpper())
                {
-                  num = ch - Chars.UpperCaseA + 10;
+                  num = ch.MapAsciiUppercaseAlpha() + 10;
                }
                else
                {
@@ -209,13 +212,13 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       }
 
       ch = value[^1];
-      if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+      if (ch.IsAsciiDigit())
       {
-         num = ch.ToIntegerDigit();
+         num = ch.MapAsciiDigit();
       }
-      else if (ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseZ)
+      else if (ch.IsAsciiLetterUpper())
       {
-         num = ch - Chars.UpperCaseA + 10;
+         num = ch.MapAsciiUppercaseAlpha() + 10;
       }
       else
       {

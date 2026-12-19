@@ -45,7 +45,7 @@ public class IsanAlgorithmTests
    [Theory]
    [InlineData("0000ABCD1234FEDC700000008")]          // Valid MOD 37,36 value but incorrect length for unformatted ISAN
    [InlineData("0000ABCD1234FEDC7000000000W")]        // "
-   public void IsanAlgorithm_Validate_ShouldReturnFalse_WhenInputIsNot17CharactersInLength(String value)
+   public void IsanAlgorithm_Validate_ShouldReturnFalse_WhenInputIsNot26CharactersInLength(String value)
       => _sut.Validate(value).Should().BeFalse();
 
    [Theory]
@@ -105,23 +105,61 @@ public class IsanAlgorithmTests
 
    [Theory]
    [InlineData("123456789ABCDEFGN000000005")]         // Valid MOD 37,36 value but not ISAN - G is out of range
-   [InlineData("11112222333344447ABCDEFGHB")]         // Valid MOD 37,36 value but not ISAN - G,H are out of range
-   [InlineData("123456789ABCDEF+N000000005")]
-   [InlineData("123456789ABCDEF:N000000005")]
-   [InlineData("123456789ABCDEF^N000000005")]
-   [InlineData("11112222333344447ABCDEFA+B")]
-   [InlineData("11112222333344447ABCDEFA:B")]
-   [InlineData("11112222333344447ABCDEFA^B")]
+
+   // Invalid char in root/episode segment
+   [InlineData("!0000000C36D002BK00000000E")]         // ! - symbol preceding digit block
+   [InlineData("0?000000C36D002BK00000000E")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00]00000C36D002BK00000000E")]         // ] - symbol preceding lowercase letter block
+   [InlineData("000a0000C36D002BK00000000E")]         // a - lowercase letter
+   [InlineData("0000~000C36D002BK00000000E")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000\u215300C36D002BK00000000E")]    // Unicode fraction 1/3
+   [InlineData("000000\u0BE60C36D002BK00000000E")]    // Unicode Tamil digit 0
+   [InlineData("0000000\u00D6C36D002BK00000000E")]    // Unicode uppercase O with umlaut
+   [InlineData("00000000\u00F636D002BK00000000E")]    // Unicode lowercase o with umlaut
+   [InlineData("00000000C!6D002BK00000000E")]         // ! - symbol preceding digit block
+   [InlineData("00000000C3?D002BK00000000E")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00000000C36]002BK00000000E")]         // ] - symbol preceding lowercase letter block
+   [InlineData("00000000C36Da02BK00000000E")]         // a - lowercase letter
+   [InlineData("00000000C36D0~2BK00000000E")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000000C36D00\u2153BK00000000E")]    // Unicode fraction 1/3
+   [InlineData("00000000C36D002\u0BE6K00000000E")]    // Unicode Tamil digit 0
+
+   // Invalid char in version segment
+   [InlineData("00000000C36D002BK\u00D60000000E")]    // Unicode uppercase O with umlaut
+   [InlineData("00000000C36D002BK0\u00F6000000E")]    // Unicode lowercase o with umlaut
+
+   [InlineData("00000000C36D002BK00!00000E")]         // ! - symbol preceding digit block
+   [InlineData("00000000C36D002BK000?0000E")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00000000C36D002BK0000]000E")]         // ] - symbol preceding lowercase letter block
+   [InlineData("00000000C36D002BK00000a00E")]         // a - lowercase letter
+   [InlineData("00000000C36D002BK000000~0E")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000000C36D002BK0000000\u2153E")]    // Unicode fraction 1/3
+
    public void IsanAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 
    [Theory]
-   [InlineData("00000000C36D002B+00000000E")]
-   [InlineData("00000000C36D002B:00000000E")]
-   [InlineData("00000000C36D002B^00000000E")]
-   [InlineData("00000000C36D002BK00000000+")]
-   [InlineData("00000000C36D002BK00000000:")]
-   [InlineData("00000000C36D002BK00000000^")]
+   // Root/episode segment check character
+   [InlineData("00000000C37D002B!00000000E")]         // ! - symbol preceding digit block
+   [InlineData("00000000C37D002B?00000000E")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00000000C37D002B]00000000E")]         // ] - symbol preceding lowercase letter block
+   [InlineData("00000000C37D002Ba00000000E")]         // a - lowercase letter
+   [InlineData("00000000C37D002B~00000000E")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000000C37D002B\u215300000000E")]    // Unicode fraction 1/3
+   [InlineData("00000000C37D002B\u0BE600000000E")]    // Unicode Tamil digit 0
+   [InlineData("00000000C37D002B\u00D600000000E")]    // Unicode uppercase O with umlaut
+   [InlineData("00000000C37D002B\u00F600000000E")]    // Unicode lowercase o with umlaut
+
+   // Version segment check character
+   [InlineData("00000000C37D002BK00000000!")]         // ! - symbol preceding digit block
+   [InlineData("00000000C37D002BK00000000?")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00000000C37D002BK00000000]")]         // ] - symbol preceding lowercase letter block
+   [InlineData("00000000C37D002BK00000000a")]         // a - lowercase letter
+   [InlineData("00000000C37D002BK00000000~")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000000C37D002BK00000000\u2153")]    // Unicode fraction 1/3
+   [InlineData("00000000C37D002BK00000000\u0BE6")]    // Unicode Tamil digit 0
+   [InlineData("00000000C37D002BK00000000\u00D6")]    // Unicode uppercase O with umlaut
+   [InlineData("00000000C37D002BK00000000\u00F6")]    // Unicode lowercase o with umlaut
    public void IsanAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCheckCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 
@@ -255,14 +293,56 @@ public class IsanAlgorithmTests
       => _sut.ValidateFormatted(value).Should().BeFalse();
 
    [Theory]
-   [InlineData("ISAN 1234-5678-9ABC-DEFG-N-0000-0000-5")]   // Valid MOD 37,36 value but not ISAN - G is out of range
-   [InlineData("ISAN 1111-2222-3333-4444-7-ABCD-EFGH-B")]   // Valid MOD 37,36 value but not ISAN - G,H are out of range
-   [InlineData("ISAN 1234-5678-9ABC-DEF+-N-0000-0000-5")]
-   [InlineData("ISAN 1234-5678-9ABC-DEF:-N-0000-0000-5")]
-   [InlineData("ISAN 1234-5678-9ABC-DEF^-N-0000-0000-5")]
-   [InlineData("ISAN 1111-2222-3333-4444-7-ABCD-EFA+-B")]
-   [InlineData("ISAN 1111-2222-3333-4444-7-ABCD-EFA:-B")]
-   [InlineData("ISAN 1111-2222-3333-4444-7-ABCD-EFA^-B")]
+   [InlineData("ISAN 1234-5678-9ABC-DEFG-N-0000-0000-5")]      // Valid MOD 37,36 value but not ISAN - G is out of range
+   [InlineData("ISAN 1111-2222-3333-4444-7-ABCD-EFGH-B")]      // Valid MOD 37,36 value but not ISAN - G,H are out of range
+
+   // Invalid char in root/episode segment without version segment 
+   [InlineData("ISAN !000-0000-C36D-002B-K")]                  // ! - symbol preceding digit block
+   [InlineData("ISAN 0?00-0000-C36D-002B-K")]                  // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 00]0-0000-C36D-002B-K")]                  // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 000a-0000-C36D-002B-K")]                  // a - lowercase letter
+   [InlineData("ISAN 0000-~000-C36D-002B-K")]                  // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0\u215300-C36D-002B-K")]             // Unicode fraction 1/3
+   [InlineData("ISAN 0000-00\u0BE60-C36D-002B-K")]             // Unicode Tamil digit 0
+   [InlineData("ISAN 0000-000\u00D6-C36D-002B-K")]             // Unicode uppercase O with umlaut
+   [InlineData("ISAN 0000-0000-\u00F636D-002B-K")]             // Unicode lowercase o with umlaut
+   [InlineData("ISAN 0000-0000-C!6D-002B-K")]                  // ! - symbol preceding digit block
+   [InlineData("ISAN 0000-0000-C3?D-002B-K")]                  // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 0000-0000-C36]-002B-K")]                  // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 0000-0000-C36D-a02B-K")]                  // a - lowercase letter
+   [InlineData("ISAN 0000-0000-C36D-0~2B-K")]                  // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0000-C36D-00\u2153B-K")]             // Unicode fraction 1/3
+   [InlineData("ISAN 0000-0000-C36D-002\u0BE6-K")]             // Unicode Tamil digit 0
+
+   // Invalid char in root/episode segment
+   [InlineData("ISAN !000-0000-C36D-002B-K-0000-0000-E")]      // ! - symbol preceding digit block
+   [InlineData("ISAN 0?00-0000-C36D-002B-K-0000-0000-E")]      // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 00]0-0000-C36D-002B-K-0000-0000-E")]      // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 000a-0000-C36D-002B-K-0000-0000-E")]      // a - lowercase letter
+   [InlineData("ISAN 0000-~000-C36D-002B-K-0000-0000-E")]      // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0\u215300-C36D-002B-K-0000-0000-E")] // Unicode fraction 1/3
+   [InlineData("ISAN 0000-00\u0BE60-C36D-002B-K-0000-0000-E")] // Unicode Tamil digit 0
+   [InlineData("ISAN 0000-000\u00D6-C36D-002B-K-0000-0000-E")] // Unicode uppercase O with umlaut
+   [InlineData("ISAN 0000-0000-\u00F636D-002B-K-0000-0000-E")] // Unicode lowercase o with umlaut
+   [InlineData("ISAN 0000-0000-C!6D-002B-K-0000-0000-E")]      // ! - symbol preceding digit block
+   [InlineData("ISAN 0000-0000-C3?D-002B-K-0000-0000-E")]      // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 0000-0000-C36]-002B-K-0000-0000-E")]      // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 0000-0000-C36D-a02B-K-0000-0000-E")]      // a - lowercase letter
+   [InlineData("ISAN 0000-0000-C36D-0~2B-K-0000-0000-E")]      // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0000-C36D-00\u2153B-K-0000-0000-E")] // Unicode fraction 1/3
+   [InlineData("ISAN 0000-0000-C36D-002\u0BE6-K-0000-0000-E")] // Unicode Tamil digit 0
+
+   // Invalid char in version segment
+   [InlineData("ISAN 0000-0000-C36D-002B-K-\u00D6000-0000-E")] // Unicode uppercase O with umlaut
+   [InlineData("ISAN 0000-0000-C36D-002B-K-0\u00F600-0000-E")] // Unicode lowercase o with umlaut
+   [InlineData("ISAN 0000-0000-C36D-002B-K-00!0-0000-E")]      // ! - symbol preceding digit block
+   [InlineData("ISAN 0000-0000-C36D-002B-K-000?-0000-E")]      // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 0000-0000-C36D-002B-K-0000-]000-E")]      // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 0000-0000-C36D-002B-K-0000-0a00-E")]      // a - lowercase letter
+   [InlineData("ISAN 0000-0000-C36D-002B-K-0000-00~0-E")]      // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0000-C36D-002B-K-0000-000\u2153-E")] // Unicode fraction 1/3
+
+
    public void IsanAlgorithm_ValidateFormatted_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.ValidateFormatted(value).Should().BeFalse();
 
@@ -273,6 +353,39 @@ public class IsanAlgorithmTests
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-0000-+")]
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-0000-:")]
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-0000-^")]
+
+   // Invalid char in root/episode segment without version segment 
+   [InlineData("ISAN 0000-0000-C37D-002B-!")]                  // ! - symbol preceding digit block
+   [InlineData("ISAN 0000-0000-C37D-002B-?")]                  // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-]")]                  // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-a")]                  // a - lowercase letter
+   [InlineData("ISAN 0000-0000-C37D-002B-~")]                  // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-\u2153")]             // Unicode fraction 1/3
+   [InlineData("ISAN 0000-0000-C37D-002B-\u0BE6")]             // Unicode Tamil digit 0
+   [InlineData("ISAN 0000-0000-C37D-002B-\u00D6")]             // Unicode uppercase O with umlaut
+   [InlineData("ISAN 0000-0000-C37D-002B-\u00F6")]             // Unicode lowercase o with umlaut
+
+   // Root/episode segment check character
+   [InlineData("ISAN 0000-0000-C37D-002B-!-0000-0000-E")]      // ! - symbol preceding digit block
+   [InlineData("ISAN 0000-0000-C37D-002B-?-0000-0000-E")]      // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-]-0000-0000-E")]      // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-a-0000-0000-E")]      // a - lowercase letter
+   [InlineData("ISAN 0000-0000-C37D-002B-~-0000-0000-E")]      // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-\u2153-0000-0000-E")] // Unicode fraction 1/3
+   [InlineData("ISAN 0000-0000-C37D-002B-\u0BE6-0000-0000-E")] // Unicode Tamil digit 0
+   [InlineData("ISAN 0000-0000-C37D-002B-\u00D6-0000-0000-E")] // Unicode uppercase O with umlaut
+   [InlineData("ISAN 0000-0000-C37D-002B-\u00F6-0000-0000-E")] // Unicode lowercase o with umlaut
+
+   // Version segment check character
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-!")]      // ! - symbol preceding digit block
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-?")]      // ? - symbol preceding uppercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-]")]      // ] - symbol preceding lowercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-a")]      // a - lowercase letter
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-~")]      // ~ - symbol following lowercase letter block
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-\u2153")] // Unicode fraction 1/3
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-\u0BE6")] // Unicode Tamil digit 0
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-\u00D6")] // Unicode uppercase O with umlaut
+   [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-\u00F6")] // Unicode lowercase o with umlaut
    public void IsanAlgorithm_ValidateFormatted_ShouldReturnFalse_WhenInputContainsInvalidCheckCharacter(String value)
       => _sut.ValidateFormatted(value).Should().BeFalse();
 
