@@ -5,10 +5,6 @@ namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 public class IsanAlgorithmTests
 {
    private readonly IsanAlgorithm _sut = new();
-   private readonly ITestOutputHelper _outputHelper;
-
-   public IsanAlgorithmTests(ITestOutputHelper outputHelper) => _outputHelper = outputHelper;
-
 
    #region AlgorithmDescription Property Tests
    // ==========================================================================
@@ -162,6 +158,13 @@ public class IsanAlgorithmTests
    [InlineData("00000000C37D002BK00000000\u00F6")]    // Unicode lowercase o with umlaut
    public void IsanAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCheckCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("D02C42E954183EE2Q1291C8AEO")]
+   [InlineData("C594660A8B2E5D22X6DDA3272E")]
+   [InlineData("E9530C32BC0EE83B269867B20F")]
+   public void IsanAlgorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.Validate(value).Should().BeTrue();
 
    #endregion
 
@@ -388,6 +391,16 @@ public class IsanAlgorithmTests
    [InlineData("ISAN 0000-0000-C37D-002B-K-0000-0000-\u00F6")] // Unicode lowercase o with umlaut
    public void IsanAlgorithm_ValidateFormatted_ShouldReturnFalse_WhenInputContainsInvalidCheckCharacter(String value)
       => _sut.ValidateFormatted(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("ISAN D02C-42E9-5418-3EE2-Q")]
+   [InlineData("ISAN C594-660A-8B2E-5D22-X")]
+   [InlineData("ISAN E953-0C32-BC0E-E83B-2")]
+   [InlineData("ISAN D02C-42E9-5418-3EE2-Q-1291-C8AE-O")]
+   [InlineData("ISAN C594-660A-8B2E-5D22-X-6DDA-3272-E")]
+   [InlineData("ISAN E953-0C32-BC0E-E83B-2-6986-7B20-F")]
+   public void IsanAlgorithm_ValidateFormatted_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.ValidateFormatted(value).Should().BeTrue();
 
    #endregion
 }

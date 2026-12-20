@@ -8,20 +8,20 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 /// </summary>
 /// <remarks>
 ///   <para>
-///   Valid characters are alphanumeric characters (0-9, A-Z).
+///      Valid characters are alphanumeric characters (0-9, A-Z).
 ///   </para>
 ///   <para>
-///   Check digit calculated by the algorithm is a decimal digit (0-9).
+///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///   Assumes that the check digit (if present) is the right-most digit in the
-///   input value.
+///      Assumes that the check digit (if present) is the right-most digit in 
+///      the input value.
 ///   </para>
 ///   <para>
-///   Will detect all single-digit transcription errors and most two digit 
-///   transpositions of adjacent digits (except 09 <-> 90). Will not detect 
-///   transpositions of two letters. Will detect most twin errors 
-///   (i.e. 11 <-> 44) except 22 <-> 55,  33 <-> 66 and 44 <-> 77.
+///      Will detect all single-digit transcription errors and most two digit 
+///      transpositions of adjacent digits (except 09 <-> 90). Will not detect 
+///      transpositions of two letters. Will detect most twin errors 
+///      (i.e. 11 <-> 44) except 22 <-> 55,  33 <-> 66 and 44 <-> 77.
 ///   </para>
 /// </remarks>
 public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
@@ -29,24 +29,9 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
    private const Int32 _calculateLength = 11;
    private const Int32 _validateLength = 12;
    private static readonly Int32[] _oddLookupTable =
-      Chars.Range(Chars.DigitZero, Chars.UpperCaseZ)
-      .Select(x => Chars.MapAlphanumericCharacter(x))
-      .Select(x => x switch
-      {
-         -1 => -1,
-         _ => (x / 10) + LuhnDoubledValue(x % 10)
-      }).ToArray();
+      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapOddPositionLetter);
    private static readonly Int32[] _evenLookupTable =
-      Chars.Range(Chars.DigitZero, Chars.UpperCaseZ)
-      .Select(x => Chars.MapAlphanumericCharacter(x))
-      .Select(x => x switch
-      {
-         -1 => -1,
-         _ => LuhnDoubledValue(x / 10) + (x % 10)
-      }).ToArray();
-
-   private static Int32 LuhnDoubledValue(Int32 value)
-      => value > 4 ? (value * 2) - 9 : value * 2;
+      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapEvenPositionLetter);
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.IsinAlgorithmDescription;
@@ -68,15 +53,15 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
       for (var index = value.Length - 1; index >= 0; index--)
       {
          var ch = value[index];
-         if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+         if (ch.IsAsciiDigit())
          {
-            var digit = ch.ToIntegerDigit();
-            sum += oddPosition ? _oddLookupTable[digit] : digit;
+            var digit = ch.MapAsciiDigit();
+            sum += oddPosition ? LuhnDoubledValue(digit) : digit;
             oddPosition = !oddPosition;
          }
-         else if (ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseZ)
+         else if (ch.IsAsciiLetterUpper())
          {
-            var offset = ch - Chars.DigitZero;
+            var offset = ch.MapAsciiUppercaseAlpha();
             var num = oddPosition ? _oddLookupTable[offset] : _evenLookupTable[offset];
             sum += num;
          }
@@ -86,7 +71,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
          }
       }
       var mod = 10 - (sum % 10);
-      checkDigit = mod == 10 ? Chars.DigitZero : mod.ToDigitChar();
+      checkDigit = mod == 10 ? Chars.DigitZero : mod.ToAsciiDigit();
 
       return true;
    }
@@ -101,18 +86,19 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
 
       var sum = 0;
       var oddPosition = true;
+      Char ch;
       for (var index = value.Length - 2; index >= 0; index--)
       {
-         var ch = value[index];
-         if (ch >= Chars.DigitZero && ch <= Chars.DigitNine)
+         ch = value[index];
+         if (ch.IsAsciiDigit())
          {
-            var digit = ch.ToIntegerDigit();
-            sum += oddPosition ? _oddLookupTable[digit] : digit;
+            var digit = ch.MapAsciiDigit();
+            sum += oddPosition ? LuhnDoubledValue(digit) : digit;
             oddPosition = !oddPosition;
          }
-         else if (ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseZ)
+         else if (ch.IsAsciiLetterUpper())
          {
-            var offset = ch - Chars.DigitZero;
+            var offset = ch.MapAsciiUppercaseAlpha();
             var num = oddPosition ? _oddLookupTable[offset] : _evenLookupTable[offset];
             sum += num;
          }
@@ -123,6 +109,36 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
       }
       var checkDigit = (10 - (sum % 10)) % 10;
 
-      return value[^1].ToIntegerDigit() == checkDigit;
+      ch = value[^1];
+      if (!ch.IsAsciiDigit())
+      {
+         return false;
+      }
+
+      return ch.MapAsciiDigit() == checkDigit;
+   }
+
+   [MethodImpl(MethodImplOptions.AggressiveInlining)]
+   private static Int32 LuhnDoubledValue(Int32 value)
+      => value > 4 ? (value * 2) - 9 : value * 2;
+
+   private static Int32 MapOddPositionLetter(Char ch)
+   {
+      // Map letters A-Z to 10-35.
+      var x = ch.MapAsciiUppercaseAlpha() + 10;
+
+      // Sum individual digits, with the rightmost digit processed as an odd
+      // position Luhn digit.
+      return (x / 10) + LuhnDoubledValue(x % 10);
+   }
+
+   private static Int32 MapEvenPositionLetter(Char ch)
+   {
+      // Map letters A-Z to 10-35.
+      var x = ch.MapAsciiUppercaseAlpha() + 10;
+
+      // Sum individual digits, with the leftmost digit processed as an odd
+      // position Luhn digit.
+      return LuhnDoubledValue(x / 10) + (x % 10);
    }
 }
