@@ -15,11 +15,11 @@ public class OptimizeBenchmarks
    [Arguments("MSKU9070323")]
    public void Original(String value) => _ = _algorithm.Validate(value);
 
-   [Benchmark()]
-   [Arguments("CSQU3054383")]
-   [Arguments("TOLU4734787")]
-   [Arguments("MSKU9070323")]
-   public void Version2(String value) => _ = _algorithm.Validate2(value);
+   //[Benchmark()]
+   //[Arguments("CSQU3054383")]
+   //[Arguments("TOLU4734787")]
+   //[Arguments("MSKU9070323")]
+   //public void Version2(String value) => _ = _algorithm.Validate2(value);
 
    //[Benchmark(Baseline = true)]
    //[Arguments("140")]
