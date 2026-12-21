@@ -56,7 +56,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
          if (ch.IsAsciiDigit())
          {
             var digit = ch.MapAsciiDigit();
-            sum += oddPosition ? LuhnDoubledValue(digit) : digit;
+            sum += oddPosition ? digit.LuhnDoubledOddPositionInteger() : digit;
             oddPosition = !oddPosition;
          }
          else if (ch.IsAsciiLetterUpper())
@@ -93,7 +93,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
          if (ch.IsAsciiDigit())
          {
             var digit = ch.MapAsciiDigit();
-            sum += oddPosition ? LuhnDoubledValue(digit) : digit;
+            sum += oddPosition ? digit.LuhnDoubledOddPositionInteger() : digit;
             oddPosition = !oddPosition;
          }
          else if (ch.IsAsciiLetterUpper())
@@ -118,10 +118,6 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
       return ch.MapAsciiDigit() == checkDigit;
    }
 
-   [MethodImpl(MethodImplOptions.AggressiveInlining)]
-   private static Int32 LuhnDoubledValue(Int32 value)
-      => value > 4 ? (value * 2) - 9 : value * 2;
-
    private static Int32 MapOddPositionLetter(Char ch)
    {
       // Map letters A-Z to 10-35.
@@ -129,7 +125,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
 
       // Sum individual digits, with the rightmost digit processed as an odd
       // position Luhn digit.
-      return (x / 10) + LuhnDoubledValue(x % 10);
+      return x.TensDigit() + x.OnesDigit().LuhnDoubledOddPositionInteger();
    }
 
    private static Int32 MapEvenPositionLetter(Char ch)
@@ -139,6 +135,6 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
 
       // Sum individual digits, with the leftmost digit processed as an odd
       // position Luhn digit.
-      return LuhnDoubledValue(x / 10) + (x % 10);
+      return x.TensDigit().LuhnDoubledOddPositionInteger() + x.OnesDigit();
    }
 }

@@ -69,7 +69,8 @@ public sealed class NhsAlgorithm : ICheckDigitAlgorithm
       var s = 0;
       var t = 0;
       Char ch;
-      for (var index = 0; index < value.Length - 1; index++)
+      var processLength = value.Length - 1;
+      for (var index = 0; index < processLength; index++)
       {
          ch = value[index];
          if (!ch.IsAsciiDigit())

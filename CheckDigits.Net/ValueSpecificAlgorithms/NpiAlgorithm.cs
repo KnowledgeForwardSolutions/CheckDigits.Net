@@ -47,20 +47,28 @@ public sealed class NpiAlgorithm : ICheckDigitAlgorithm
 
       var sum = _prefix;         // Initializing to prefix (24) has the same effect as prefixing the value with "80840"
       var oddPosition = true;
+      Char ch;
       for (var index = value.Length - 2; index >= 0; index--)
       {
-         var digit = value[index].ToIntegerDigit();
-         if (digit < 0 || digit > 9)
+         ch = value[index];
+         if (!ch.IsAsciiDigit())
          {
             return false;
          }
+         var digit = ch.MapAsciiDigit();
          sum += oddPosition
-            ? digit > 4 ? (digit * 2) - 9 : digit * 2
+            ? digit.LuhnDoubledOddPositionInteger()
             : digit;
          oddPosition = !oddPosition;
       }
       var checkDigit = (10 - (sum % 10)) % 10;
 
-      return value[^1].ToIntegerDigit() == checkDigit;
+      ch = value[^1];
+      if (!ch.IsAsciiDigit())
+      {
+         return false;
+      }
+
+      return ch.MapAsciiDigit() == checkDigit;
    }
 }

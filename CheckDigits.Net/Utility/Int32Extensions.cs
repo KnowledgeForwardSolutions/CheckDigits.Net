@@ -1,4 +1,6 @@
-﻿namespace CheckDigits.Net.Utility;
+﻿// Ignore Spelling: Luhn
+
+namespace CheckDigits.Net.Utility;
 
 /// <summary>
 ///   Provides extension methods for System.Int32 (int) values.
@@ -34,6 +36,31 @@ internal static class Int32Extensions
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public Int32 Icao9303NextWeight()
          => num == 1 ? 7 : num / 2;     // Integer division, 7 -> 3, 3 -> 1; 1 -> 7
+
+      /// <summary>
+      ///   Process Luhn algorithm odd position digit by doubling and 
+      ///   summing individual digits of the result.
+      /// </summary>
+      /// <remarks>
+      ///   <para>
+      ///      For odd positions in Luhn algorithm, the digit is doubled. If 
+      ///      the doubled value is ≥ 10, sum its individual digits.
+      ///   </para>
+      ///   <para>
+      ///      Examples: 1 → 2 (stays 2); 5 → 10 → 1+0 = 1; 
+      ///      8 → 16 → 1+6 = 7; 9 → 18 → 1+8 = 9.
+      ///   </para>
+      ///   <para>
+      ///      Input values should be a single digit (0-9). Results for 
+      ///      values outside this range are undefined.
+      ///   </para>
+      /// </remarks>
+      /// <returns>
+      ///   The Luhn-processed digit value (0-9).
+      /// </returns>
+      [MethodImpl(MethodImplOptions.AggressiveInlining)]
+      public Int32 LuhnDoubledOddPositionInteger()
+         => num > 4 ? (num * 2) - 9 : num * 2;
 
       /// <summary>
       ///   Extract the 1's digit of a number that is &gt;= 0.

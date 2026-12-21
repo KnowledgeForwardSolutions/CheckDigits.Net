@@ -61,7 +61,7 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          }
          var digit = ch.MapAsciiDigit();
          sum += oddPosition
-            ? digit > 4 ? (digit * 2) - 9 : digit * 2
+            ? digit.LuhnDoubledOddPositionInteger()
             : digit;
          oddPosition = !oddPosition;
       }

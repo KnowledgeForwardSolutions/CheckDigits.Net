@@ -1,4 +1,6 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Utility;
+﻿// Ignore Spelling: Luhn
+
+namespace CheckDigits.Net.Tests.Unit.Utility;
 
 public class Int32ExtensionsTests
 {
@@ -10,10 +12,32 @@ public class Int32ExtensionsTests
    [InlineData(7, 3)]
    [InlineData(3, 1)]
    [InlineData(1, 7)]
-   public void IntExtensions_Icao9303NextWeight_ShouldREturnExpecedValue_WhenValueIsValid(
+   public void Int32Extensions_Icao9303NextWeight_ShouldReturnExpectedValue_WhenValueIsValid(
       Int32 current,
       Int32 expected)
       => current.Icao9303NextWeight().Should().Be(expected);
+
+   #endregion
+
+   #region LuhnDoubledOddPositionInteger Tests
+   // ==========================================================================
+   // ==========================================================================
+
+   [Theory]
+   [InlineData(0, 0)]
+   [InlineData(1, 2)]
+   [InlineData(2, 4)]
+   [InlineData(3, 6)]
+   [InlineData(4, 8)]
+   [InlineData(5, 1)]
+   [InlineData(6, 3)]
+   [InlineData(7, 5)]
+   [InlineData(8, 7)]
+   [InlineData(9, 9)]
+   public void Int32Extensions_LuhnDoubledOddPositionInteger_ShouldReturnExpectedValue_WhenInputIsBetween0And9(
+      Int32 num,
+      Int32 expected)
+      => num.LuhnDoubledOddPositionInteger().Should().Be(expected);
 
    #endregion
 
