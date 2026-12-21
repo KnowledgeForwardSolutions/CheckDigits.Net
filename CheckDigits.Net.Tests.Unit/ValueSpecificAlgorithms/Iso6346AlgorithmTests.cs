@@ -202,15 +202,28 @@ public class Iso6346AlgorithmTests
    }
 
    [Theory]
-   [InlineData("CSQU3!5438")]
-   [InlineData("CSQU3.5438")]
-   [InlineData("CSQU3:5438")]
-   [InlineData("CSQU3^5438")]
+   [InlineData("!SQU305438")]          // ! - symbol preceding digit block
+   [InlineData("C?QU305438")]          // ? - symbol preceding uppercase letter block
+   [InlineData("CS}U305438")]          // ] - symbol preceding lowercase letter block
+   [InlineData("CSQa305438")]          // a - lowercase letter
+   [InlineData("CSQU~05438")]          // ~ - symbol following lowercase letter block
+   [InlineData("CSQU3\u21535438")]     // Unicode fraction 1/3
+   [InlineData("CSQU30\u0BE6438")]     // Unicode Tamil digit 0
+   [InlineData("CSQU305\u00D638")]     // Unicode uppercase O with umlaut
+   [InlineData("CSQU3054\u00F68")]     // Unicode lowercase o with umlaut
+   [InlineData("CSQU30543!")]          // ! - symbol preceding digit block
    public void Iso6346Algorithm_TryCalculateCheckDigit_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
    {
       _sut.TryCalculateCheckDigit(value, out var checkDigit).Should().BeFalse();
       checkDigit.Should().Be('\0');
    }
+
+   [Theory]
+   [InlineData("CSQU305438")]
+   [InlineData("TOLU473478")]
+   [InlineData("MSKU907032")]
+   public void Iso6346Algorithm_TryCalculateCheckDigit_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.TryCalculateCheckDigit(value, out _).Should().BeTrue();
 
    #endregion
 
@@ -314,12 +327,39 @@ public class Iso6346AlgorithmTests
       => _sut.Validate("A0000000000").Should().BeTrue();
 
    [Theory]
-   [InlineData("CSQU3!54383")]
-   [InlineData("CSQU3.54383")]
-   [InlineData("CSQU3:54383")]
-   [InlineData("CSQU3^54383")]
+   [InlineData("!SQU3054383")]         // ! - symbol preceding digit block
+   [InlineData("C?QU3054383")]         // ? - symbol preceding uppercase letter block
+   [InlineData("CS}U3054383")]         // ] - symbol preceding lowercase letter block
+   [InlineData("CSQa3054383")]         // a - lowercase letter
+   [InlineData("CSQU~054383")]         // ~ - symbol following lowercase letter block
+   [InlineData("CSQU3\u215354383")]    // Unicode fraction 1/3
+   [InlineData("CSQU30\u0BE64383")]    // Unicode Tamil digit 0
+   [InlineData("CSQU305\u00D6383")]    // Unicode uppercase O with umlaut
+   [InlineData("CSQU3054\u00F683")]    // Unicode lowercase o with umlaut
+   [InlineData("CSQU30543!3")]         // ! - symbol preceding digit block
    public void Iso6346Algorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("CSQU305438!")]         // ! - symbol preceding digit block
+   [InlineData("CSQU305438?")]         // ? - symbol preceding uppercase letter block
+   [InlineData("CSQU305438A")]         // A - uppercase letter
+   [InlineData("CSQU305438]")]         // ] - symbol preceding lowercase letter block
+   [InlineData("CSQU305438a")]         // a - lowercase letter
+   [InlineData("CSQU305438~")]         // ~ - symbol following lowercase letter block
+   [InlineData("CSQU305438\u2153")]    // Unicode fraction 1/3
+   [InlineData("CSQU305438\u0BE6")]    // Unicode Tamil digit 0
+   [InlineData("CSQU305438\u00D6")]    // Unicode uppercase O with umlaut
+   [InlineData("CSQU305438\u00F6")]    // Unicode lowercase o with umlaut
+   public void Iso6346Algorithm_Validate_ShouldReturnFalse_WhenCheckDigitIsInvalidCharacter(String value)
+      => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("CSQU3054383")]
+   [InlineData("TOLU4734787")]
+   [InlineData("MSKU9070323")]
+   public void Iso6346Algorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.Validate(value).Should().BeTrue();
 
    #endregion
 }

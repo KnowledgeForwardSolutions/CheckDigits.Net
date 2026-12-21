@@ -7,18 +7,18 @@ namespace CheckDigits.Net.Tests.Benchmarks;
 [MemoryDiagnoser]
 public class OptimizeBenchmarks
 {
-   private static readonly IsanAlgorithm _algorithm = new();
+   private static readonly Iso6346Algorithm _algorithm = new();
 
    [Benchmark(Baseline = true)]
-   [Arguments("D02C42E954183EE2Q1291C8AEO")]
-   [Arguments("C594660A8B2E5D22X6DDA3272E")]
-   [Arguments("E9530C32BC0EE83B269867B20F")]
+   [Arguments("CSQU3054383")]
+   [Arguments("TOLU4734787")]
+   [Arguments("MSKU9070323")]
    public void Original(String value) => _ = _algorithm.Validate(value);
 
    [Benchmark()]
-   [Arguments("D02C42E954183EE2Q1291C8AEO")]
-   [Arguments("C594660A8B2E5D22X6DDA3272E")]
-   [Arguments("E9530C32BC0EE83B269867B20F")]
+   [Arguments("CSQU3054383")]
+   [Arguments("TOLU4734787")]
+   [Arguments("MSKU9070323")]
    public void Version2(String value) => _ = _algorithm.Validate2(value);
 
    //[Benchmark(Baseline = true)]

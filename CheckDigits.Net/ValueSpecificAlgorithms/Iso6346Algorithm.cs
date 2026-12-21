@@ -5,24 +5,20 @@
 /// </summary>
 /// <remarks>
 ///   <para>
-///   Valid characters are alphanumeric characters (0-9, A-Z)
+///      Valid characters are alphanumeric characters (0-9, A-Z)
 ///   </para>
 ///   <para>
-///   Check digit calculated by the algorithm is a decimal digit (0-9).
+///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///   Assumes that the check digit (if present) is the right-most digit in the
-///   input value.
+///      Assumes that the check digit (if present) is the right-most digit in 
+///      the input value.
 ///   </para>
 /// </remarks>
 public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
 {
    private const Int32 _calculateLength = 10;
    private const Int32 _validateLength = 11;
-   private static readonly Int32[] _charValues = Chars.Range(Chars.DigitZero, Chars.UpperCaseZ)
-         .Select(x => MapCharacter(x))
-         .ToArray();
-   private static readonly Int32[] _weights = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Iso6346AlgorithmDescription;
@@ -41,13 +37,14 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
    /// <returns>
    ///   The integer value associated with <paramref name="ch"/>.
    /// </returns>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapCharacter(Char ch) => ch switch
    {
-      var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
+      >= Chars.DigitZero and <= Chars.DigitNine => ch.ToIntegerDigit(),
       Chars.UpperCaseA => 10,
-      var b when ch >= Chars.UpperCaseB && ch <= Chars.UpperCaseK => b - Chars.UpperCaseB + 12,
-      var l when ch >= Chars.UpperCaseL && ch <= Chars.UpperCaseU => l - Chars.UpperCaseL + 23,
-      var v when ch >= Chars.UpperCaseV && ch <= Chars.UpperCaseZ => v - Chars.UpperCaseV + 34,
+      >= Chars.UpperCaseB and <= Chars.UpperCaseK => ch - Chars.UpperCaseB + 12,
+      >= Chars.UpperCaseL and <= Chars.UpperCaseU => ch - Chars.UpperCaseL + 23,
+      >= Chars.UpperCaseV and <= Chars.UpperCaseZ => ch - Chars.UpperCaseV + 34,
       _ => -1
    };
 
@@ -61,25 +58,30 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
       }
 
       var sum = 0;
-      Int32 num;
-      for (var index = 0; index < value.Length; index++)
+      var weight = 1;
+      var processLength = value.Length;
+      for (var index = 0; index < processLength; index++)
       {
+         Int32 num;
          var ch = value[index];
-         num = -1;
-         if (ch >= Chars.DigitZero && ch <= Chars.UpperCaseZ)
+         if (ch.IsAsciiDigit())
          {
-            var offset = ch - Chars.DigitZero;
-            num = _charValues[offset];
+            num = ch.MapAsciiDigit();
          }
-
-         if (num == -1)
+         else if (ch.IsAsciiLetterUpper())
+         {
+            var offset = ch.MapAsciiUppercaseAlpha();
+            num = _lettersMap[offset];
+         }
+         else
          {
             return false;
          }
-         sum += num * _weights[index];
+         sum += num * weight;
+         weight *= 2;
       }
       var modulo = sum % 11;
-      checkDigit = (modulo == 10 ? 0 : modulo).ToDigitChar();
+      checkDigit = (modulo == 10 ? 0 : modulo).ToAsciiDigit();
 
       return true;
    }
@@ -93,26 +95,51 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
       }
 
       var sum = 0;
-      Int32 num;
-      for (var index = 0; index < value.Length - 1; index++)
+      var weight = 1;
+      Char ch;
+      var processLength = value.Length - 1;
+      for (var index = 0; index < processLength; index++)
       {
-         var ch = value[index];
-         num = -1;
-         if (ch >= Chars.DigitZero && ch <= Chars.UpperCaseZ)
+         Int32 num;
+         ch = value[index];
+         if (ch.IsAsciiDigit())
          {
-            var offset = ch - Chars.DigitZero;
-            num = _charValues[offset];
+            num = ch.MapAsciiDigit();
          }
-
-         if (num == -1)
+         else if (ch.IsAsciiLetterUpper())
+         {
+            var offset = ch.MapAsciiUppercaseAlpha();
+            num = _lettersMap[offset];
+         }
+         else
          {
             return false;
          }
-         sum += num * _weights[index];
+         sum += num * weight;
+         weight *= 2;
       }
       var modulo = sum % 11;
       var checkDigit = modulo == 10 ? 0 : modulo;
 
-      return value[^1].ToIntegerDigit() == checkDigit;
+      ch = value[^1];
+      if (!ch.IsAsciiDigit())
+      {
+         return false;
+      }
+
+      return ch.MapAsciiDigit() == checkDigit;
    }
+
+   private static readonly Int32[] _lettersMap = 
+      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapLetter);
+
+   // ISO 6346 maps letters A-Z to 10-38 with multiples of 11 (11, 22 and 33)
+   // skipped. See https://en.wikipedia.org/wiki/ISO_6346
+   internal static Int32 MapLetter(Char ch) => ch switch
+   {
+      Chars.UpperCaseA => 10,
+      >= Chars.UpperCaseB and <= Chars.UpperCaseK => ch - Chars.UpperCaseB + 12,
+      >= Chars.UpperCaseL and <= Chars.UpperCaseU => ch - Chars.UpperCaseL + 23,
+      _ => ch - Chars.UpperCaseV + 34,
+   };
 }
