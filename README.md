@@ -2596,6 +2596,7 @@ Performance increases for:
 
 Classes/methods marked as Obsolete:
 
+CheckDigits.Net.Utility.Chars (entire class)
 CheckDigits.Net.Utility.ExtensionMethods (entire class)
 CheckDigits.Net.ValueSpecificAlgorithms.Icao9303Helpers (entire class)
 CheckDigits.Net.ValueSpecificAlgorithms.Iso6346Algorithm.MapCharacter method

@@ -7,19 +7,19 @@ namespace CheckDigits.Net.Tests.Benchmarks;
 [MemoryDiagnoser]
 public class OptimizeBenchmarks
 {
-   private static readonly NpiAlgorithm _algorithm = new();
+   private static readonly SedolAlgorithm _algorithm = new();
 
    [Benchmark(Baseline = true)]
-   [Arguments("1234567893")]
-   [Arguments("1245319599")]
-   [Arguments("1122337797")]
+   [Arguments("3134865")]
+   [Arguments("B0YQ5W0")]
+   [Arguments("BRDVMH9")]
    public void Original(String value) => _ = _algorithm.Validate(value);
 
-   [Benchmark()]
-   [Arguments("1234567893")]
-   [Arguments("1245319599")]
-   [Arguments("1122337797")]
-   public void Version2(String value) => _ = _algorithm.Validate2(value);
+   //[Benchmark()]
+   //[Arguments("3134865")]
+   //[Arguments("B0YQ5W0")]
+   //[Arguments("BRDVMH9")]
+   //public void Version2(String value) => _ = _algorithm.Validate2(value);
 
    //[Benchmark(Baseline = true)]
    //[Arguments("140")]

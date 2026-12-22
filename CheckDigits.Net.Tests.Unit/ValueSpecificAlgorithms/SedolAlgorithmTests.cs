@@ -122,17 +122,58 @@ public class SedolAlgorithmTests
       => _sut.Validate("K000000").Should().BeTrue();
 
    [Theory]
-   [InlineData("78!7100")]
-   [InlineData("78.7100")]
-   [InlineData("78:7100")]
-   [InlineData("78^7100")]
-   [InlineData("A000000")]
-   [InlineData("E000006")]
-   [InlineData("I000002")]
-   [InlineData("O000006")]
-   [InlineData("U000000")]
-   public void SedolAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsNonDigitCharacter(String value)
+   [InlineData("!0YQ5W0")]          // ! - symbol preceding digit block        
+   [InlineData("B?YQ5W0")]          // ? - symbol preceding uppercase letter block
+   [InlineData("B0AQ5W0")]          // A - uppercase vowel 
+   [InlineData("B0YE5W0")]          // E - uppercase vowel 
+   [InlineData("B0YQIW0")]          // I - uppercase vowel 
+   [InlineData("B0YQ5O0")]          // O - uppercase vowel 
+   [InlineData("U0YQ5W0")]          // U - uppercase vowel 
+   [InlineData("B]YQ5W0")]          // ] - symbol preceding lowercase letter block
+   [InlineData("B0aQ5W0")]          // a - lowercase vowel
+   [InlineData("B0Ye5W0")]          // e - lowercase vowel
+   [InlineData("B0YQiW0")]          // i - lowercase vowel
+   [InlineData("B0YQ5o0")]          // o - lowercase vowel
+   [InlineData("u0YQ5W0")]          // u - lowercase vowel
+   [InlineData("BzYQ5W0")]          // z - lowercase letter
+   [InlineData("B0~Q5W0")]          // ~ - symbol following lowercase letter block
+   [InlineData("B0Y\u21535W0")]     // Unicode fraction 1/3
+   [InlineData("B0YQ\u0BE6W0")]     // Unicode Tamil digit 0
+   [InlineData("B0YQ5\u00D60")]     // Unicode uppercase O with umlaut
+   [InlineData("\u00F60YQ5W0")]     // Unicode lowercase o with umlaut
+   public void SedolAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("B0YQ5W!")]          // ! - symbol preceding digit block
+   [InlineData("B0YQ5W?")]          // ? - symbol preceding uppercase letter block
+   [InlineData("B0YQ5WA")]          // A - uppercase vowel 
+   [InlineData("B0YQ5WE")]          // E - uppercase vowel 
+   [InlineData("B0YQ5WI")]          // I - uppercase vowel 
+   [InlineData("B0YQ5WO")]          // O - uppercase vowel 
+   [InlineData("B0YQ5WU")]          // U - uppercase vowel 
+   [InlineData("B0YQ5WZ")]          // Z - uppercase letter 
+   [InlineData("B0YQ5W]")]          // ] - symbol preceding lowercase letter block
+   [InlineData("B0YQ5Wa")]          // a - lowercase vowel
+   [InlineData("B0YQ5We")]          // e - lowercase vowel
+   [InlineData("B0YQ5Wi")]          // i - lowercase vowel
+   [InlineData("B0YQ5Wo")]          // o - lowercase vowel
+   [InlineData("B0YQ5Wu")]          // u - lowercase vowel
+   [InlineData("B0YQ5Wz")]          // z - lowercase letter
+   [InlineData("B0YQ5W~")]          // ~ - symbol following lowercase letter block
+   [InlineData("B0YQ5W\u2153")]     // Unicode fraction 1/3
+   [InlineData("B0YQ5W\u0BE6")]     // Unicode Tamil digit 0
+   [InlineData("B0YQ5W\u00D6")]     // Unicode uppercase O with umlaut
+   [InlineData("B0YQ5W\u00F6")]     // Unicode lowercase o with umlaut
+   public void SedolAlgorithm_Validate_ShouldReturnFalse_WhenCheckDigitIsInvalidCharacter(String value)
+      => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("3134865")]
+   [InlineData("B0YQ5W0")]
+   [InlineData("BRDVMH9")]
+   public void NpiAlgorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.Validate(value).Should().BeTrue();
 
    #endregion
 }

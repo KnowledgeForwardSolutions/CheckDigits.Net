@@ -94,6 +94,7 @@ public static class Chars
    /// <returns>
    ///   The integer value associated with <paramref name="ch"/>.
    /// </returns>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapAlphanumericCharacter(Char ch) => ch switch
    {
       var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
@@ -112,6 +113,7 @@ public static class Chars
    /// <returns>
    ///   The integer value associated with <paramref name="ch"/>.
    /// </returns>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapBetanumericCharacter(Char ch) => ch switch
    {
       var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
@@ -137,6 +139,7 @@ public static class Chars
    ///   the start and end values are normalized before generating the range of
    ///   characters.
    /// </remarks>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static IEnumerable<Char> Range(Char start, Char end)
    {
       if (end < start)
