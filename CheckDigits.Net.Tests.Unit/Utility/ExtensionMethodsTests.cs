@@ -1,5 +1,7 @@
 ﻿namespace CheckDigits.Net.Tests.Unit.Utility;
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 public class ExtensionMethodsTests
 {
    #region ToDigitChar Tests

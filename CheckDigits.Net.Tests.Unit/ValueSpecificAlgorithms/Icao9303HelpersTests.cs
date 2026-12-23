@@ -1,5 +1,7 @@
 ﻿namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 public class Icao9303HelpersTests
 {
    #region MapCharacter Tests
