@@ -23,7 +23,7 @@ public class DammQuasigroupOrder10 : IDammQuasigroup
 
    public Int32 Order => 10;
 
-   public Char GetCheckCharacter(Int32 interim) => interim.ToDigitChar();
+   public Char GetCheckCharacter(Int32 interim) => interim.ToAsciiDigit();
 
-   public Int32 MapCharacter(Char ch) => ch.ToIntegerDigit();
+   public Int32 MapCharacter(Char ch) => ch.MapAsciiDigit();
 }

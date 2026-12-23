@@ -2600,6 +2600,7 @@ CheckDigits.Net.Utility.Chars (entire class)
 CheckDigits.Net.Utility.ExtensionMethods (entire class)
 CheckDigits.Net.ValueSpecificAlgorithms.Icao9303Helpers (entire class)
 CheckDigits.Net.ValueSpecificAlgorithms.Iso6346Algorithm.MapCharacter method
+CheckDigits.Net.ValueSpecificAlgorithms.VinAlgorithm.MapCharacter method
 
 The above classes contain utility methods that are currently public but are not 
 intended to be part of the library API. In a future release they will be

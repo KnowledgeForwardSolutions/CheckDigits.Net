@@ -1,4 +1,6 @@
-﻿namespace CheckDigits.Net.ValueSpecificAlgorithms;
+﻿// Ignore Spelling: Vin
+
+namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
 ///   North American (US and Canada) Vehicle Identification Number (VIN) modulus
@@ -22,9 +24,10 @@
 public sealed class VinAlgorithm : ISingleCheckDigitAlgorithm
 {
    private static readonly Int32[] _weights = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
-   private static readonly Int32[] _lookupTable = Chars.Range(Chars.DigitZero, Chars.UpperCaseZ)
-      .Select(x => MapCharacter(x))
-      .ToArray();
+   private static readonly Int32[] _lookupTable =
+#pragma warning disable CS0618 // Type or member is obsolete
+      CharacterMap.CreateCharacterMap(Chars.DigitZero, Chars.UpperCaseZ, MapCharacter);
+#pragma warning restore CS0618 // Type or member is obsolete
    private const Int32 _expectedLength = 17;
    private const Int32 _checkDigitPosition = 8;
 
@@ -45,14 +48,15 @@ public sealed class VinAlgorithm : ISingleCheckDigitAlgorithm
    /// <returns>
    ///   The integer value associated with <paramref name="ch"/>.
    /// </returns>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapCharacter(Char ch) => ch switch
    {
-      var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
-      var a when ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseH => a - Chars.UpperCaseA + 1,
-      var j when ch >= Chars.UpperCaseJ && ch <= Chars.UpperCaseN => j - Chars.UpperCaseJ + 1,
+      >= Chars.DigitZero and <= Chars.DigitNine => ch.ToIntegerDigit(),
+      >= Chars.UpperCaseA and <= Chars.UpperCaseH => ch - Chars.UpperCaseA + 1,
+      >= Chars.UpperCaseJ and <= Chars.UpperCaseN => ch - Chars.UpperCaseJ + 1,
       Chars.UpperCaseP => 7,
       Chars.UpperCaseR => 9,
-      var s when ch >= Chars.UpperCaseS && ch <= Chars.UpperCaseZ => s - Chars.UpperCaseS + 2,
+      >= Chars.UpperCaseS and <= Chars.UpperCaseZ => ch - Chars.UpperCaseS + 2,
       _ => -1
    };
 
@@ -74,11 +78,9 @@ public sealed class VinAlgorithm : ISingleCheckDigitAlgorithm
          }
 
          var ch = value[index];
-         var num = -1;
-         if (ch >= Chars.DigitZero && ch <= Chars.UpperCaseZ)
-         {
-            num = _lookupTable[ch - Chars.DigitZero];
-         }
+         var num = (ch is >= Chars.DigitZero and <= Chars.UpperCaseZ) 
+            ? _lookupTable[ch - Chars.DigitZero]
+            : -1;
          if (num == -1)
          {
             return false;
@@ -86,7 +88,7 @@ public sealed class VinAlgorithm : ISingleCheckDigitAlgorithm
          sum += num * _weights[index];
       }
       var mod = sum % 11;
-      checkDigit = mod == 10 ? Chars.UpperCaseX : mod.ToDigitChar();
+      checkDigit = mod == 10 ? Chars.UpperCaseX : mod.ToAsciiDigit();
 
       return true;
    }
@@ -104,15 +106,13 @@ public sealed class VinAlgorithm : ISingleCheckDigitAlgorithm
       {
          if (index == _checkDigitPosition)
          {
-               continue;
+            continue;
          }
 
          var ch = value[index];
-         var num = -1;
-         if (ch >= Chars.DigitZero && ch <= Chars.UpperCaseZ)
-         {
-            num = _lookupTable[ch - Chars.DigitZero];
-         }
+         var num = (ch is >= Chars.DigitZero and <= Chars.UpperCaseZ) 
+            ? _lookupTable[ch - Chars.DigitZero]
+            : -1;
          if (num == -1)
          {
             return false;
@@ -120,7 +120,7 @@ public sealed class VinAlgorithm : ISingleCheckDigitAlgorithm
          sum += num * _weights[index];
       }
       var mod = sum % 11;
-      var checkDigit = mod == 10 ? Chars.UpperCaseX : mod.ToDigitChar();
+      var checkDigit = mod == 10 ? Chars.UpperCaseX : mod.ToAsciiDigit();
 
       return value[_checkDigitPosition] == checkDigit;
    }

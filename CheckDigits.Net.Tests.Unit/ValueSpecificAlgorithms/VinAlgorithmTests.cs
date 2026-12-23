@@ -1,4 +1,6 @@
-﻿namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
+﻿// Ignore Spelling: Vin
+
+namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
 public class VinAlgorithmTests
 {
@@ -78,7 +80,9 @@ public class VinAlgorithmTests
    public void VinAlgorithm_MapCharacter_ShouldReturnExpectedValue(
       Char ch,
       Int32 expected)
+#pragma warning disable CS0618 // Type or member is obsolete
       => VinAlgorithm.MapCharacter(ch).Should().Be(expected);
+#pragma warning restore CS0618 // Type or member is obsolete
 
    #endregion
 
@@ -182,23 +186,34 @@ public class VinAlgorithmTests
    }
 
    [Theory]
-   [InlineData("0/000000?00000000")]
-   [InlineData("0:000000?00000000")]
-   [InlineData("0;000000?00000000")]
-   [InlineData("0<000000?00000000")]
-   [InlineData("0=000000?00000000")]
-   [InlineData("0>000000?00000000")]
-   [InlineData("0?000000?00000000")]
-   [InlineData("0@000000?00000000")]
-   [InlineData("0I000000?00000000")]
-   [InlineData("0O000000?00000000")]
-   [InlineData("0Q000000?00000000")]
-   [InlineData("0[000000?00000000")]
+   [InlineData("!0000000?00000000")]         // ! - symbol preceding digit block
+   [InlineData("0?000000?00000000")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00I00000?00000000")]         // I - excluded uppercase letter
+   [InlineData("000O0000?00000000")]         // O - excluded uppercase letter
+   [InlineData("0000Q000?00000000")]         // Q - excluded uppercase letter
+   [InlineData("00000]00?00000000")]         // ] - symbol preceding lowercase letter block
+   [InlineData("000000a0?00000000")]         // a - lowercase letter
+   [InlineData("0000000~?00000000")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000000?\u21530000000")]    // Unicode fraction 1/3
+   [InlineData("00000000?0\u0BE6000000")]    // Unicode Tamil digit 0
+   [InlineData("00000000?00\u00D600000")]    // Unicode uppercase O with umlaut
+   [InlineData("00000000?000\u00F60000")]    // Unicode lowercase o with umlaut
+   [InlineData("00000000?0000!000")]         // ! - symbol preceding digit block
+   [InlineData("00000000?00000?00")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00000000?000000I0")]         // I - excluded uppercase letter
+   [InlineData("00000000?0000000O")]         // O - excluded uppercase letter
    public void VinAlgorithm_TryCalculateCheckDigit_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
    {
       _sut.TryCalculateCheckDigit(value, out var checkDigit).Should().BeFalse();
       checkDigit.Should().Be('\0');
    }
+
+   [Theory]
+   [InlineData("1M8GDM9A_KP042788")]
+   [InlineData("1G8ZG127_WZ157259")]
+   [InlineData("1HGEM212_2L047875")]
+   public void VinAlgorithm_TryCalculateCheckDigit_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.TryCalculateCheckDigit(value, out _).Should().BeTrue();
 
    #endregion
 
@@ -262,20 +277,45 @@ public class VinAlgorithmTests
       => _sut.Validate(value).Should().BeFalse();
 
    [Theory]
-   [InlineData("0/000000000000000")]
-   [InlineData("0:000000000000000")]
-   [InlineData("0;000000000000000")]
-   [InlineData("0<000000000000000")]
-   [InlineData("0=000000000000000")]
-   [InlineData("0>000000000000000")]
-   [InlineData("0?000000000000000")]
-   [InlineData("0@000000000000000")]
-   [InlineData("0I000000000000000")]
-   [InlineData("0O000000000000000")]
-   [InlineData("0Q000000000000000")]
-   [InlineData("0[000000000000000")]
+   [InlineData("!0000000000000000")]         // ! - symbol preceding digit block
+   [InlineData("0?000000000000000")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00I00000000000000")]         // I - excluded uppercase letter
+   [InlineData("000O0000000000000")]         // O - excluded uppercase letter
+   [InlineData("0000Q000000000000")]         // Q - excluded uppercase letter
+   [InlineData("00000]00000000000")]         // ] - symbol preceding lowercase letter block
+   [InlineData("000000a0000000000")]         // a - lowercase letter
+   [InlineData("0000000~000000000")]         // ~ - symbol following lowercase letter block
+   [InlineData("000000000\u21530000000")]    // Unicode fraction 1/3
+   [InlineData("0000000000\u0BE6000000")]    // Unicode Tamil digit 0
+   [InlineData("00000000000\u00D600000")]    // Unicode uppercase O with umlaut
+   [InlineData("000000000000\u00F60000")]    // Unicode lowercase o with umlaut
+   [InlineData("0000000000000!000")]         // ! - symbol preceding digit block
+   [InlineData("00000000000000?00")]         // ? - symbol preceding uppercase letter block
+   [InlineData("000000000000000I0")]         // I - excluded uppercase letter
+   [InlineData("0000000000000000O")]         // O - excluded uppercase letter
    public void VinAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("00000000!00000000")]         // ! - symbol preceding digit block
+   [InlineData("00000000?00000000")]         // ? - symbol preceding uppercase letter block
+   [InlineData("00000000A00000000")]         // A - uppercase letter
+   [InlineData("00000000]00000000")]         // ] - symbol preceding lowercase letter block
+   [InlineData("00000000a00000000")]         // a - lowercase letter
+   [InlineData("00000000~00000000")]         // ~ - symbol following lowercase letter block
+   [InlineData("00000000\u215300000000")]    // Unicode fraction 1/3
+   [InlineData("00000000\u0BE600000000")]    // Unicode Tamil digit 0
+   [InlineData("00000000\u00D600000000")]    // Unicode uppercase O with umlaut
+   [InlineData("00000000\u00F600000000")]    // Unicode lowercase o with umlaut
+   public void VinAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCheckDigit(String value)
+      => _sut.Validate(value).Should().BeFalse();
+
+   [Theory]
+   [InlineData("1M8GDM9AXKP042788")]
+   [InlineData("1G8ZG127XWZ157259")]
+   [InlineData("1HGEM21292L047875")]
+   public void VinAlgorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
+      => _sut.Validate(value).Should().BeTrue();
 
    #endregion
 }
