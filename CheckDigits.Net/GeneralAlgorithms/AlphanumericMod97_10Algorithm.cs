@@ -42,12 +42,16 @@ public class AlphanumericMod97_10Algorithm : IDoubleCheckDigitAlgorithm, IMasked
    // Character value: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
    // First digit:     1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3
    // Second digit:    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5
-   private static readonly Int32[] _letterFirstDigits = [.. Chars.Range(Chars.UpperCaseA, Chars.UpperCaseZ)
-      .Select(x => x - Chars.UpperCaseA + 10)
-      .Select(x => x / 10)];     // Extract 10's place
-   private static readonly Int32[] _letterSecondDigits = [.. Chars.Range(Chars.UpperCaseA, Chars.UpperCaseZ)
-      .Select(x => x - Chars.UpperCaseA + 10)
-      .Select(x => x % 10)];     // Extract 1's place
+   private static readonly Int32[] _letterFirstDigits = 
+      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapLetterTensDigit);
+   private static readonly Int32[] _letterSecondDigits = 
+      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapLetterOnesDigit);
+
+   private static Int32 MapLetterTensDigit(Char ch)
+      => (ch.MapAsciiUppercaseAlpha() + 10).TensDigit();
+
+   private static Int32 MapLetterOnesDigit(Char ch)
+      => (ch.MapAsciiUppercaseAlpha() + 10).OnesDigit();
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.AlphanumericMod97_10AlgorithmDescription;

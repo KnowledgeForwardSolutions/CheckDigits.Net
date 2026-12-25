@@ -23,9 +23,9 @@ public class DammQuasigroupOrder10 : IDammQuasigroup
 
    public Int32 Order => 10;
 
-   public Char GetCheckCharacter(Int32 interim) => interim.ToDigitChar();
+   public Char GetCheckCharacter(Int32 interim) => interim.ToAsciiDigit();
 
-   public Int32 MapCharacter(Char ch) => ch.ToIntegerDigit();
+   public Int32 MapCharacter(Char ch) => ch.MapAsciiDigit();
 }
 
 public static class DammQuasigroupOrder16
@@ -56,15 +56,15 @@ public static class DammQuasigroupOrder16
 
    public static Int32 MapCharacter(Char ch) => ch switch
    {
-      var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
-      var c when ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseF => c - Chars.UpperCaseA + 10,
+      >= Chars.DigitZero and <= Chars.DigitNine => ch.MapAsciiDigit(),
+      >= Chars.UpperCaseA and <= Chars.UpperCaseF => ch - Chars.UpperCaseA + 10,
       _ => -1
    };
 
    public static Char GetCheckCharacter(Int32 interim) => interim switch
    {
-      var d when interim >= 0 && interim <= 9 => d.ToDigitChar(),
-      var c when interim >= 10 && interim <= 15 => (Char)(c - 10 + Chars.UpperCaseA),
+      >= 0 and <= 9 => interim.ToAsciiDigit(),
+      >= 10 and <= 15 => (Char)(interim - 10 + Chars.UpperCaseA),
       _ => Chars.NUL
    };
 }

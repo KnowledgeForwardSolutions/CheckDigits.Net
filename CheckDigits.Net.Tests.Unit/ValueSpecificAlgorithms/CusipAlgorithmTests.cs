@@ -99,7 +99,9 @@ public class CusipAlgorithmTests
    public void CusipAlgorithm_MapCharacter_ShouldReturnExpectedValue(
       Char ch,
       Int32 expected)
+#pragma warning disable CS0618 // Type or member is obsolete
       => CusipAlgorithm.MapCharacter(ch).Should().Be(expected);
+#pragma warning restore CS0618 // Type or member is obsolete
 
    #endregion
 

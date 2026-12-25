@@ -31,7 +31,10 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 /// </remarks>
 public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
 {
-   private static readonly Int32[] _charMap = [.. Chars.Range(Chars.DigitZero, Chars.LowerCaseZ).Select(MapCharacter)];
+   private static readonly Int32[] _charMap =
+#pragma warning disable CS0618 // Type or member is obsolete
+      CharacterMap.CreateCharacterMap(Chars.DigitZero, Chars.LowerCaseZ, MapCharacter);
+#pragma warning restore CS0618 // Type or member is obsolete
    private const String _checkCharacters = "0123456789bcdfghjkmnpqrstvwxz";
    private const Int32 _validateMinLength = 2;
 
@@ -52,17 +55,18 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
    /// <returns>
    ///   The integer value associated with <paramref name="ch"/>.
    /// </returns>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapCharacter(Char ch) => ch switch
    {
-      var d when ch is >= Chars.DigitZero and <= Chars.DigitNine => d.MapAsciiDigit(),
-      var b when ch is >= Chars.LowerCaseB and <= Chars.LowerCaseD => b - Chars.LowerCaseB + 10,
-      var f when ch is >= Chars.LowerCaseF and <= Chars.LowerCaseH => f - Chars.LowerCaseF + 13,
+      >= Chars.DigitZero and <= Chars.DigitNine => ch.MapAsciiDigit(),
+      >= Chars.LowerCaseB and <= Chars.LowerCaseD => ch - Chars.LowerCaseB + 10,
+      >= Chars.LowerCaseF and <= Chars.LowerCaseH => ch - Chars.LowerCaseF + 13,
       Chars.LowerCaseJ => 16,
       Chars.LowerCaseK => 17,
       Chars.LowerCaseM => 18,
       Chars.LowerCaseN => 19,
-      var p when ch is >= Chars.LowerCaseP and <= Chars.LowerCaseT => p - Chars.LowerCaseP + 20,
-      var v when ch is >= Chars.LowerCaseV and <= Chars.LowerCaseX => v - Chars.LowerCaseV + 25,
+      >= Chars.LowerCaseP and <= Chars.LowerCaseT => ch - Chars.LowerCaseP + 20,
+      >= Chars.LowerCaseV and <= Chars.LowerCaseX => ch - Chars.LowerCaseV + 25,
       Chars.LowerCaseZ => 28,
       _ => 0
    };

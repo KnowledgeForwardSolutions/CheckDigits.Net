@@ -21,12 +21,28 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 public sealed class CusipAlgorithm : ICheckDigitAlgorithm
 {
    private const Int32 _cusipLength = 9;
-   private static readonly Int32[] _evenValues = [.. Chars.Range(Chars.HashMark, Chars.UpperCaseZ)
-      .Select(MapCharacter)
-      .Select(x => x == -1 ? x : (x * 2 / 10) + (x * 2 % 10))];
-   private static readonly Int32[] _oddValues = [.. Chars.Range(Chars.HashMark, Chars.UpperCaseZ)
-      .Select(MapCharacter)
-      .Select(x => x == -1 ? x : (x / 10) + (x % 10))];
+   private static readonly Int32[] _evenValues = 
+      CharacterMap.CreateCharacterMap(Chars.HashMark, Chars.UpperCaseZ, MapEvenPositionCharacter);
+   private static readonly Int32[] _oddValues = 
+      CharacterMap.CreateCharacterMap(Chars.HashMark, Chars.UpperCaseZ, MapOddPositionCharacter);
+
+   private static Int32 MapEvenPositionCharacter(Char ch)
+   {
+#pragma warning disable CS0618 // Type or member is obsolete
+      var x = MapCharacter(ch);
+#pragma warning restore CS0618 // Type or member is obsolete
+
+      return x == -1 ? x : (x * 2).SumIndividualDigits();
+   }
+
+   private static Int32 MapOddPositionCharacter(Char ch)
+   {
+#pragma warning disable CS0618 // Type or member is obsolete
+      var x = MapCharacter(ch);
+#pragma warning restore CS0618 // Type or member is obsolete
+
+      return x == -1 ? x : x.SumIndividualDigits();
+   }
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.CusipAlgorithmDescription;
@@ -45,10 +61,11 @@ public sealed class CusipAlgorithm : ICheckDigitAlgorithm
    /// <returns>
    ///   The integer value associated with <paramref name="ch"/>.
    /// </returns>
+   [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapCharacter(Char ch) => ch switch
    {
-      var d when ch is >= Chars.DigitZero and <= Chars.DigitNine => d.MapAsciiDigit(),
-      var c when ch is >= Chars.UpperCaseA and <= Chars.UpperCaseZ => c - Chars.UpperCaseA + 10,
+      >= Chars.DigitZero and <= Chars.DigitNine => ch.MapAsciiDigit(),
+      >= Chars.UpperCaseA and <= Chars.UpperCaseZ => ch.MapAsciiUppercaseAlpha() + 10,
       Chars.Asterisk => 36,
       Chars.AtSign => 37,
       Chars.HashMark => 38,
@@ -90,11 +107,7 @@ public sealed class CusipAlgorithm : ICheckDigitAlgorithm
       var checkDigit = (10 - (sum % 10)) % 10;
 
       ch = value[^1];
-      if (!ch.IsAsciiDigit())       // Check digit will always be an ASCII digit
-      {
-         return false;
-      }
 
-      return ch.MapAsciiDigit() == checkDigit;
+      return ch.IsAsciiDigit() && ch.MapAsciiDigit() == checkDigit;
    }
 }

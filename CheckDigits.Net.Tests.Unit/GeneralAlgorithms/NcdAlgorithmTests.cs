@@ -112,7 +112,9 @@ public class NcdAlgorithmTests
    public void NcdAlgorithm_MapCharacter_ShouldReturnExpectedValue(
       Char ch,
       Int32 expected)
+#pragma warning disable CS0618 // Type or member is obsolete
       => NcdAlgorithm.MapCharacter(ch).Should().Be(expected);
+#pragma warning restore CS0618 // Type or member is obsolete
 
    #endregion
 
