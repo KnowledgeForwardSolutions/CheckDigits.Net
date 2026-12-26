@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
 ///   ISO/IEC 7064 MOD 1271-36 check digit algorithm. Pure system algorithm with
@@ -9,40 +9,42 @@
 ///      Valid characters are alphanumeric characters (0-9, A-Z).
 ///   </para>
 ///   <para>
-///      Check characters calculated by the algorithm are alphanumeric 
+///      Check characters calculated by the algorithm are alphanumeric
 ///      characters (0-9, A-Z).
 ///   </para>
 ///   <para>
-///      Assumes that the check characters (if present) are the two right-most 
+///      Assumes that the check characters (if present) are the two right-most
 ///      characters in the input value.
 ///   </para>
 ///   <para>
 ///      Will detect all single character transcription errors, nearly 100% of
 ///      character transposition errors, jump transposition errors, and circular
-///      shift errors and a high proportion of double character transcription 
+///      shift errors and a high proportion of double character transcription
 ///      errors (two separate single character transcription errors in the same
 ///      value). This algorithm offers the highest protection available for
 ///      alphanumeric values.
 ///   </para>
 ///   <para>
-///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///      and can validate values that contain non-check digit characters (such 
-///      as spaces or dashes included for human readability) when used with an 
-///      <see cref="ICheckDigitMask"/>. Note that the trailing two check digit 
+///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///      and can validate values that contain non-check digit characters (such
+///      as spaces or dashes included for human readability) when used with an
+///      <see cref="ICheckDigitMask"/>. Note that the trailing two check digit
 ///      characters are never masked.
 ///   </para>
 /// </remarks>
+#pragma warning disable IDE1006 // Naming Styles
 public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
+#pragma warning restore IDE1006 // Naming Styles
 {
-   private const Int32 _modulus = 1271;
-   private const Int32 _radix = 36;
-   private const String _validCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-   private const Int32 _validateMinLength = 3;
+   private const Int32 Modulus = 1271;
+   private const Int32 Radix = 36;
+   private const String ValidCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+   private const Int32 ValidateMinLength = 3;
 
    // Reduce threshold is calculated to ensure that (sum + charValue) * radix will
    // not overflow a 32-bit integer.
-   private const Int32 _characterMaxValue = 35;
-   private const Int32 _reduceThreshold = (Int32.MaxValue / _radix) - (_characterMaxValue + 1);
+   private const Int32 CharacterMaxValue = 35;
+   private const Int32 ReduceThreshold = (Int32.MaxValue / Radix) - (CharacterMaxValue + 1);
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Iso7064Mod1271_36AlgorithmDescription;
@@ -71,24 +73,25 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
          {
             return false;
          }
+
          var num = ch.MapAsciiUppercaseAlphanumeric();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
       }
 
       // Per ISO/IEC 7064, two character algorithms perform one final pass with
       // effective character value of zero.
-      sum = sum * _radix % _modulus;
+      sum = (sum * Radix) % Modulus;
 
-      var checkSum = _modulus - sum + 1;
-      var quotient = checkSum / _radix;
-      var remainder = checkSum % _radix;
+      var checkSum = Modulus - sum + 1;
+      var quotient = checkSum / Radix;
+      var remainder = checkSum % Radix;
 
-      first = _validCharacters[quotient];
-      second = _validCharacters[remainder];
+      first = ValidCharacters[quotient];
+      second = ValidCharacters[remainder];
 
       return true;
    }
@@ -96,7 +99,7 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -113,11 +116,12 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
          {
             return false;
          }
+
          num = ch.MapAsciiUppercaseAlphanumeric();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
       }
 
@@ -127,10 +131,11 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
       {
          return false;
       }
+
       num = ch.MapAsciiUppercaseAlphanumeric();
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 
    /// <inheritdoc/>
@@ -140,11 +145,11 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
       }
-
 
       // Sum non-check digit characters.
       Char ch;
@@ -158,19 +163,23 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
          {
             continue;
          }
+
          ch = value[index];
          if (!ch.IsAsciiUppercaseAlphanumeric())
          {
             return false;
          }
+
          num = ch.MapAsciiUppercaseAlphanumeric();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
+
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
@@ -182,11 +191,12 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
       {
          return false;
       }
+
       num = ch.MapAsciiUppercaseAlphanumeric();
-      sum = (sum + num) * _radix;
-      if (sum >= _reduceThreshold)
+      sum = (sum + num) * Radix;
+      if (sum >= ReduceThreshold)
       {
-         sum %= _modulus;
+         sum %= Modulus;
       }
 
       ch = value[^1];
@@ -194,9 +204,10 @@ public sealed class Iso7064Mod1271_36Algorithm : IDoubleCheckDigitAlgorithm, IMa
       {
          return false;
       }
+
       num = ch.MapAsciiUppercaseAlphanumeric();
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 }

@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Verhoeff
+// Ignore Spelling: Verhoeff
 
 namespace CheckDigits.Net.Utility;
 
@@ -7,8 +7,8 @@ namespace CheckDigits.Net.Utility;
 /// </summary>
 public sealed class VerhoeffMultiplicationTable : ITwoDimensionalLookupTable
 {
-    private static readonly Int32[] _multiplicationTable =
-    [
+   private static readonly Int32[] _multiplicationTable =
+   [
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
       1, 2, 3, 4, 0, 6, 7, 8, 9, 5,
       2, 3, 4, 0, 1, 7, 8, 9, 5, 6,
@@ -19,20 +19,20 @@ public sealed class VerhoeffMultiplicationTable : ITwoDimensionalLookupTable
       7, 6, 5, 9, 8, 2, 1, 0, 4, 3,
       8, 7, 6, 5, 9, 3, 2, 1, 0, 4,
       9, 8, 7, 6, 5, 4, 3, 2, 1, 0
-    ];
+   ];
 
-    private static readonly Lazy<VerhoeffMultiplicationTable> _lazy
-       = new(() => new VerhoeffMultiplicationTable());
+   private static readonly Lazy<VerhoeffMultiplicationTable> _lazy
+      = new(() => new VerhoeffMultiplicationTable());
 
-    // Force singleton.
-    private VerhoeffMultiplicationTable() { }
+   // Force singleton.
+   private VerhoeffMultiplicationTable() { }
 
-    /// <summary>
-    ///   Reference to the single instance of the 
-    ///   <see cref="VerhoeffMultiplicationTable"/>
-    /// </summary>
-    public static VerhoeffMultiplicationTable Instance => _lazy.Value;
+   /// <summary>
+   ///   Gets a reference to the single instance of the
+   ///   <see cref="VerhoeffMultiplicationTable"/>.
+   /// </summary>
+   public static VerhoeffMultiplicationTable Instance => _lazy.Value;
 
-    /// <inheritdoc/>
-    public Int32 this[Int32 x, Int32 y] => _multiplicationTable[(x * 10) + y];
+   /// <inheritdoc/>
+   public Int32 this[Int32 x, Int32 y] => _multiplicationTable[(x * 10) + y];
 }

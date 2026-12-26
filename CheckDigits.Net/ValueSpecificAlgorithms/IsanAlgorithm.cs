@@ -1,10 +1,10 @@
-﻿// Ignore Spelling: Isan
+// Ignore Spelling: Isan
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
 ///   International Standard Audiovisual Number (ISAN) algorithm. Variation of
-///   ISO/IEC 7064 MOD 37,36 algorithm adapted for use with ISAN values 
+///   ISO/IEC 7064 MOD 37,36 algorithm adapted for use with ISAN values
 ///   formatted as human-readable strings.
 /// </summary>
 /// <remarks>
@@ -12,27 +12,24 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 ///      Valid characters are hexadecimal characters (0-9, A-F).
 ///   </para>
 ///   <para>
-///      Check character(s) calculated by the algorithm is an alphanumeric 
+///      Check character(s) calculated by the algorithm is an alphanumeric
 ///      character (0-9, A-Z).
 ///   </para>
 ///   <para>
 ///      Will detect all single character transcription errors, nearly all two
-///      character transposition errors, jump transposition errors, and circular 
-///      shift errors and a high proportion of double character transcription 
-///      errors (two separate single character transcription errors in the same 
+///      character transposition errors, jump transposition errors, and circular
+///      shift errors and a high proportion of double character transcription
+///      errors (two separate single character transcription errors in the same
 ///      value).
 ///   </para>
 /// </remarks>
 public class IsanAlgorithm : ICheckDigitAlgorithm
 {
-   private readonly Int32 _modulus = 36;
-   private readonly Int32 _modulusPlus1 = 37;
+   private const Int32 ValidateExpectedLength = 26;
+   private const Int32 ValidateFirstCheckCharIndex = 16;
 
-   private const Int32 _validateExpectedLength = 26;
-   private const Int32 _validateFirstCheckCharIndex = 16;
-
-   private const Int32 _validateFormattedExpectedRootOnlyLength = 26;
-   private const Int32 _validateFormattedExpectedRootPlusVersionLength = 38;
+   private const Int32 ValidateFormattedExpectedRootOnlyLength = 26;
+   private const Int32 ValidateFormattedExpectedRootPlusVersionLength = 38;
 
    // Mask characters:
    // a - alphabetic character
@@ -42,7 +39,10 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
    // # - check character
    // _ - wildcard character; ignored
    // Another character must match exactly
-   private const String _mask = "ISAN hhhh-hhhh-hhhh-hhhh-#-hhhh-hhhh-#";
+   private const String Mask = "ISAN hhhh-hhhh-hhhh-hhhh-#-hhhh-hhhh-#";
+
+   private readonly Int32 _modulus = 36;
+   private readonly Int32 _modulusPlus1 = 37;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.IsanAlgorithmDescription;
@@ -53,7 +53,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length != _validateExpectedLength)
+      if (String.IsNullOrEmpty(value) || value.Length != ValidateExpectedLength)
       {
          return false;
       }
@@ -69,8 +69,8 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
          {
             num = ch.MapAsciiDigit();
          }
-         else if ((ch is >= Chars.UpperCaseA and <= Chars.UpperCaseF)      // Hexadecimal chars only, unless check character position
-                  || (ch is >= Chars.UpperCaseG and <= Chars.UpperCaseZ && index == _validateFirstCheckCharIndex))
+         else if ((ch is >= Chars.UpperCaseA and <= Chars.UpperCaseF) // Hexadecimal chars only, unless check character position
+                  || (ch is >= Chars.UpperCaseG and <= Chars.UpperCaseZ && index == ValidateFirstCheckCharIndex))
          {
             num = ch.MapAsciiUppercaseAlpha() + 10;
          }
@@ -80,7 +80,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
          }
 
          // Root segment check character.
-         if (index == _validateFirstCheckCharIndex)
+         if (index == ValidateFirstCheckCharIndex)
          {
             var rootProduct = product + num;
             if (rootProduct % _modulus != 1)
@@ -95,6 +95,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
             {
                product -= _modulus;
             }
+
             product *= 2;
             if (product >= _modulusPlus1)
             {
@@ -116,6 +117,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       {
          return false;
       }
+
       product += num;
 
       return product % _modulus == 1;
@@ -126,7 +128,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
    ///   (or check digits).
    /// </summary>
    /// <param name="value">
-   ///   The value to validate. 
+   ///   The value to validate.
    /// </param>
    /// <returns>
    ///   <see langword="true"/> if the check digit(s) contained in
@@ -136,13 +138,13 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
    /// <remarks>
    ///   Validate will return <see langword="false"/> if <paramref name="value"/>
    ///   is mal-formed. Examples of mal-formed values are <see langword="null"/>,
-   ///   <see cref="String.Empty"/> or a string that is of invalid length for 
+   ///   <see cref="String.Empty"/> or a string that is of invalid length for
    ///   this algorithm.
    /// </remarks>
    public Boolean ValidateFormatted(String value)
    {
       if (String.IsNullOrEmpty(value)
-         || (value.Length != _validateFormattedExpectedRootOnlyLength && value.Length != _validateFormattedExpectedRootPlusVersionLength))
+         || (value.Length != ValidateFormattedExpectedRootOnlyLength && value.Length != ValidateFormattedExpectedRootPlusVersionLength))
       {
          return false;
       }
@@ -154,7 +156,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       for (var index = 0; index < processLength; index++)
       {
          ch = value[index];
-         var maskChar = _mask[index];
+         var maskChar = Mask[index];
          switch (maskChar)
          {
             case 'h':
@@ -170,16 +172,19 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
                {
                   return false;
                }
+
                product += num;
                if (product > _modulus)
                {
                   product -= _modulus;
                }
+
                product *= 2;
                if (product >= _modulusPlus1)
                {
                   product -= _modulusPlus1;
                }
+
                break;
 
             case '#':
@@ -195,11 +200,13 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
                {
                   return false;
                }
+
                var rootProduct = product + num;
                if (rootProduct % _modulus != 1)
                {
                   return false;
                }
+
                break;
 
             default:
@@ -207,6 +214,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
                {
                   return false;
                }
+
                break;
          }
       }
@@ -224,6 +232,7 @@ public class IsanAlgorithm : ICheckDigitAlgorithm
       {
          return false;
       }
+
       product += num;
 
       return product % _modulus == 1;

@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Cusip
+// Ignore Spelling: Cusip
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
@@ -8,41 +8,25 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 /// </summary>
 /// <remarks>
 ///   <para>
-///      Valid characters are alphanumeric characters (0-9, A-Z) and *, @, #
+///      Valid characters are alphanumeric characters (0-9, A-Z) and *, @, #.
 ///   </para>
 ///   <para>
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 /// </remarks>
 public sealed class CusipAlgorithm : ICheckDigitAlgorithm
 {
-   private const Int32 _cusipLength = 9;
-   private static readonly Int32[] _evenValues = 
+   private const Int32 CusipLength = 9;
+
+   private static readonly Int32[] _evenValues =
       CharacterMap.CreateCharacterMap(Chars.HashMark, Chars.UpperCaseZ, MapEvenPositionCharacter);
-   private static readonly Int32[] _oddValues = 
+
+   private static readonly Int32[] _oddValues =
       CharacterMap.CreateCharacterMap(Chars.HashMark, Chars.UpperCaseZ, MapOddPositionCharacter);
-
-   private static Int32 MapEvenPositionCharacter(Char ch)
-   {
-#pragma warning disable CS0618 // Type or member is obsolete
-      var x = MapCharacter(ch);
-#pragma warning restore CS0618 // Type or member is obsolete
-
-      return x == -1 ? x : (x * 2).SumIndividualDigits();
-   }
-
-   private static Int32 MapOddPositionCharacter(Char ch)
-   {
-#pragma warning disable CS0618 // Type or member is obsolete
-      var x = MapCharacter(ch);
-#pragma warning restore CS0618 // Type or member is obsolete
-
-      return x == -1 ? x : x.SumIndividualDigits();
-   }
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.CusipAlgorithmDescription;
@@ -51,8 +35,8 @@ public sealed class CusipAlgorithm : ICheckDigitAlgorithm
    public String AlgorithmName => Resources.CusipAlgorithmName;
 
    /// <summary>
-   ///   Map a character to its integer equivalent in the 
-   ///   <see cref="CusipAlgorithm"/>. Characters that are not valid for the 
+   ///   Map a character to its integer equivalent in the
+   ///   <see cref="CusipAlgorithm"/>. Characters that are not valid for the
    ///   CusipAlgorithm are mapped to -1.
    /// </summary>
    /// <param name="ch">
@@ -69,13 +53,13 @@ public sealed class CusipAlgorithm : ICheckDigitAlgorithm
       Chars.Asterisk => 36,
       Chars.AtSign => 37,
       Chars.HashMark => 38,
-      _ => -1                 // Invalid characters between '#' and 'Z' map to -1
+      _ => -1,                 // Invalid characters between '#' and 'Z' map to -1
    };
 
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length != _cusipLength)
+      if (String.IsNullOrEmpty(value) || value.Length != CusipLength)
       {
          return false;
       }
@@ -104,10 +88,29 @@ public sealed class CusipAlgorithm : ICheckDigitAlgorithm
 
          oddPosition = !oddPosition;
       }
+
       var checkDigit = (10 - (sum % 10)) % 10;
 
       ch = value[^1];
 
       return ch.IsAsciiDigit() && ch.MapAsciiDigit() == checkDigit;
+   }
+
+   private static Int32 MapEvenPositionCharacter(Char ch)
+   {
+#pragma warning disable CS0618 // Type or member is obsolete
+      var x = MapCharacter(ch);
+#pragma warning restore CS0618 // Type or member is obsolete
+
+      return x == -1 ? x : (x * 2).SumIndividualDigits();
+   }
+
+   private static Int32 MapOddPositionCharacter(Char ch)
+   {
+#pragma warning disable CS0618 // Type or member is obsolete
+      var x = MapCharacter(ch);
+#pragma warning restore CS0618 // Type or member is obsolete
+
+      return x == -1 ? x : x.SumIndividualDigits();
    }
 }

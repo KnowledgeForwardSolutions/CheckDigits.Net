@@ -1,4 +1,7 @@
-﻿// Ignore Spelling: Betanumeric
+// Ignore Spelling: Betanumeric
+
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+#pragma warning disable SA1600 // Elements should be documented
 
 namespace CheckDigits.Net.Utility;
 
@@ -82,7 +85,7 @@ public static class Chars
    public const Char LowerCaseY = 'y';
    public const Char LowerCaseZ = 'z';
 
-   private const String _upperCaseConsonants = "BCDFGHJKLMNPQRSTVWXYZ";
+   private const String UpperCaseConsonants = "BCDFGHJKLMNPQRSTVWXYZ";
 
    /// <summary>
    ///   Map a character to an integer value. '0'-'9' map to their integer
@@ -97,14 +100,14 @@ public static class Chars
    [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapAlphanumericCharacter(Char ch) => ch switch
    {
-      var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
-      var c when ch >= Chars.UpperCaseA && ch <= Chars.UpperCaseZ => c - Chars.UpperCaseA + 10,
-      _ => -1
+      >= DigitZero and <= DigitNine => ch.ToIntegerDigit(),
+      >= UpperCaseA and <= UpperCaseZ => ch - UpperCaseA + 10,
+      _ => -1,
    };
 
    /// <summary>
    ///   Map a character to an integer value. '0'-'9' map to their integer
-   ///   equivalents. Vowels ('A', 'E', 'I', 'O' and 'U') map to -1 while 
+   ///   equivalents. Vowels ('A', 'E', 'I', 'O' and 'U') map to -1 while
    ///   consonants ('B'-'Z') map to 11-35. All other characters map to -1.
    /// </summary>
    /// <param name="ch">
@@ -116,13 +119,13 @@ public static class Chars
    [Obsolete("Method will be removed in future releases to eliminate public exposure of methods not part of the library API")]
    public static Int32 MapBetanumericCharacter(Char ch) => ch switch
    {
-      var d when ch >= Chars.DigitZero && ch <= Chars.DigitNine => d.ToIntegerDigit(),
-      var c when _upperCaseConsonants.Contains(c) => c - Chars.UpperCaseA + 10,
-      _ => -1
+      >= DigitZero and <= DigitNine => ch.ToIntegerDigit(),
+      _ when UpperCaseConsonants.Contains(ch) => ch - UpperCaseA + 10,
+      _ => -1,
    };
 
    /// <summary>
-   ///   Get an enumerable collection of characters, ranging from 
+   ///   Get an enumerable collection of characters, ranging from
    ///   <paramref name="start"/> to <paramref name="end"/>, inclusive.
    /// </summary>
    /// <param name="start">
@@ -148,7 +151,7 @@ public static class Chars
       }
 
       var ch = start;
-      while(ch <= end)
+      while (ch <= end)
       {
          yield return ch;
          ch++;

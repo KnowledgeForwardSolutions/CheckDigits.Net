@@ -1,4 +1,7 @@
-﻿// Ignore Spelling: Damm Luhn Verhoeff
+// Ignore Spelling: Damm Luhn Verhoeff
+
+#pragma warning disable IDE1006 // Naming Styles
+#pragma warning disable SA1623 // Property summary documentation should match accessors
 
 namespace CheckDigits.Net;
 

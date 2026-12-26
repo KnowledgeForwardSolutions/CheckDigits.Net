@@ -1,9 +1,9 @@
-﻿// Ignore Spelling: Damm
+// Ignore Spelling: Damm
 
 namespace CheckDigits.Net.GeneralAlgorithms;
 
 /// <summary>
-///   Algorithm developed by H. Michael Damm that uses a quasigroup table 
+///   Algorithm developed by H. Michael Damm that uses a quasigroup table
 ///   instead of modulus operations.
 /// </summary>
 /// <remarks>
@@ -18,22 +18,23 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 ///   input value.
 ///   </para>
 ///   <para>
-///   Will detect all single-digit transcription errors and all two digit 
+///   Will detect all single-digit transcription errors and all two digit
 ///   transpositions of adjacent digits.
 ///   </para>
 ///   <para>
-///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///   and can validate values that contain non-check digit characters (such as 
-///   spaces or dashes for human readability) when used with an 
-///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///   and can validate values that contain non-check digit characters (such as
+///   spaces or dashes for human readability) when used with an
+///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///   character is never masked.
 ///   </para>
 /// </remarks>
 public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
 {
+   private const Int32 ValidateMinLength = 2;
+
    private static readonly DammQuasigroupTable _quasigroupTable =
       DammQuasigroupTable.Instance;
-   private const Int32 _validateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.DammAlgorithmDescription;
@@ -59,6 +60,7 @@ public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          {
             return false;
          }
+
          var current = ch.MapAsciiDigit();
          interim = _quasigroupTable[interim, current];
       }
@@ -70,7 +72,7 @@ public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -84,6 +86,7 @@ public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          {
             return false;
          }
+
          var current = ch.MapAsciiDigit();
          interim = _quasigroupTable[interim, current];
       }
@@ -98,6 +101,7 @@ public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -113,15 +117,18 @@ public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          {
             continue;
          }
+
          ch = value[index];
          if (!ch.IsAsciiDigit())
          {
             return false;
          }
+
          var current = ch.MapAsciiDigit();
          interim = _quasigroupTable[interim, current];
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
@@ -132,8 +139,9 @@ public sealed class DammAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
       {
          return false;
       }
+
       var checkDigit = ch.MapAsciiDigit();
-      
+
       interim = _quasigroupTable[interim, checkDigit];
       return interim == 0;
    }

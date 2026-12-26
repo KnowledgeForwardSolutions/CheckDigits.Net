@@ -1,34 +1,34 @@
-﻿// Ignore Spelling: Icao Mrz
+// Ignore Spelling: Icao Mrz
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
 public class Icao9303SizeTD1AlgorithmTests
 {
-   private readonly Icao9303SizeTD1Algorithm _sut = new();
-
    // Example MRZ from https://www.icao.int/publications/Documents/9303_p5_cons_en.pdf
-   private const String _mrzFirstLine = "I<UTOD231458907<<<<<<<<<<<<<<<";
-   private const String _mrzSecondLine = "7408122F1204159UTO<<<<<<<<<<<6";
-   private const String _mrzThirdLine = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<";
-   private const String _emptySeparator = "";
-   private const String _crlf = "\r\n";
-   private const String _lf = "\n";
+   // private const String _mrzFirstLine = "I<UTOD231458907<<<<<<<<<<<<<<<";
+   // private const String _mrzSecondLine = "7408122F1204159UTO<<<<<<<<<<<6";
+   // private const String _mrzThirdLine = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<";
+   // private const String _emptySeparator = "";
+   // private const String _crlf = "\r\n";
+   // private const String _lf = "\n";
 
-   private const String _lineSeparatorNone = "";
-   private const String _lineSeparatorCrlf = "\r\n";
-   private const String _lineSeparatorLf = "\n";
+   private const String LineSeparatorNone = "";
+   private const String LineSeparatorCrlf = "\r\n";
+   private const String LineSeparatorLf = "\n";
 
-   private const String _emptyDocumentNumber = "0000000000";
-   private const String _emptyOptionalData = "<<<<<<<<<<<<<<<";
-   private const String _emptyDateOfBirth = "0000000";
-   private const String _emptyDateOfExpiry = "0000000";
+   private const String EmptyDocumentNumber = "0000000000";
+   private const String EmptyOptionalData = "<<<<<<<<<<<<<<<";
+   private const String EmptyDateOfBirth = "0000000";
+   private const String EmptyDateOfExpiry = "0000000";
+
+   private readonly Icao9303SizeTD1Algorithm _sut = new();
 
    private static String GetTestValue(
       String documentCode = "I<",
       String issuingState = "UTO",
       String documentNumber = "D231458907",              // 9 alphanumeric characters + 1 check digit
       String optionalData = "<<<<<<<<<<<<<<<",           // possible extended document number
-      String lineSeparator = _lineSeparatorNone,
+      String lineSeparator = LineSeparatorNone,
       String dateOfBirth = "7408122",                    // 6 digit characters + 1 check digit
       String sex = "F",
       String dateOfExpiry = "1204159",                   // 6 digit characters + 1 check digit
@@ -48,10 +48,10 @@ public class Icao9303SizeTD1AlgorithmTests
          name;
 
    private static String GetTestValueWithCalculatedCompositeCheckDigit(
-      String documentNumber = _emptyDocumentNumber,
-      String optionalData = _emptyOptionalData,
-      String dateOfBirth = _emptyDateOfBirth,
-      String dateOfExpiry = _emptyDateOfExpiry)
+      String documentNumber = EmptyDocumentNumber,
+      String optionalData = EmptyOptionalData,
+      String dateOfBirth = EmptyDateOfBirth,
+      String dateOfExpiry = EmptyDateOfExpiry)
    {
       var compositeCheckDigit = GetCompositeCheckDigit(
          documentNumber,
@@ -73,7 +73,7 @@ public class Icao9303SizeTD1AlgorithmTests
    ///   error.
    /// </summary>
    /// <remarks>
-   ///   Use this method when testing individual field errors. By supplying a 
+   ///   Use this method when testing individual field errors. By supplying a
    ///   composite check digit that is valid for the input data we can be sure
    ///   that we're testing the field level error and not accidentally catching
    ///   the error with the composite check digit.
@@ -94,9 +94,9 @@ public class Icao9303SizeTD1AlgorithmTests
          // process the optional data up to the first filler character.
          SummarizeField(documentNumber[..^1]);
 
-         foreach(var ch in optionalData)
+         foreach (var ch in optionalData)
          {
-            // This assumes that optional data is well-formed. 
+            // This assumes that optional data is well-formed.
             if (ch == Chars.LeftAngleBracket)
             {
                break;
@@ -117,11 +117,13 @@ public class Icao9303SizeTD1AlgorithmTests
 
       var compositeCheckDigit = sum % 10;
 
+#pragma warning disable CA1305 // Specify IFormatProvider
       return compositeCheckDigit.ToString();
+#pragma warning restore CA1305
 
       void SummarizeField(String str)
       {
-         foreach(var ch in str)
+         foreach (var ch in str)
          {
             var num = ch.MapIcao9303Character();
             sum += num * weight;
@@ -136,7 +138,7 @@ public class Icao9303SizeTD1AlgorithmTests
    [InlineData("0000000000", "<<<<<<<<<<<<<<<", "0000000", "0000000", "0")]
    [InlineData("000000000<", "00000000000000<", "0000000", "0000000", "0")]   // Extended document number requires at least one trailing filler character
    [InlineData("<<<<<<<<<0", "<<<<<<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0")]
-   [InlineData("<<<<<<<<<<", "0<<<<<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0")]   // If using extended document number then must have at least one digit (the check digit) before first filler char 
+   [InlineData("<<<<<<<<<<", "0<<<<<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0")]   // If using extended document number then must have at least one digit (the check digit) before first filler char
    public void SanityCheck_GetTestValueWithCalculatedCompositeCheckDigit_ShouldCalculateCorrectCompositeCheckDigit(
       String documentNumber,
       String optionalData,
@@ -194,9 +196,9 @@ public class Icao9303SizeTD1AlgorithmTests
       => _sut.Validate(String.Empty).Should().BeFalse();
 
    [Theory]
-   [InlineData(_lineSeparatorNone)]
-   [InlineData(_lineSeparatorCrlf)]
-   [InlineData(_lineSeparatorLf)]
+   [InlineData(LineSeparatorNone)]
+   [InlineData(LineSeparatorCrlf)]
+   [InlineData(LineSeparatorLf)]
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenValueIsTooLong(String lineSeparator)
    {
       // Arrange.
@@ -207,10 +209,10 @@ public class Icao9303SizeTD1AlgorithmTests
    }
 
    [Theory]
-   [InlineData("<<<<<<<<<<<<<<", _lineSeparatorNone, "<<<<<<<<<<<", _lineSeparatorNone)]        // Optional data with 14 characters instead of 15 and empty line separator for total length of 59 instead of 60
-   [InlineData("<<<<<<<<<<<<<<<<", _lineSeparatorCrlf, "<<<<<<<<<<<", _lineSeparatorCrlf)]      // Optional data with 16 characters instead of 15 and CRLF line separator for total length of 65 instead of 64
-   [InlineData("<<<<<<<<<<<<<<", _lineSeparatorLf, "<<<<<<<<<<<", _lineSeparatorLf)]            // Optional data with 14 characters instead of 15 and LF line separator for total length of 61 instead of 62
-   [InlineData("<<<<<<<<<<<<<<<<", _lineSeparatorLf, "<<<<<<<<<<<", _lineSeparatorLf)]          // Optional data with 16 characters instead of 15 and LF line separator for total length of 63 instead of 62
+   [InlineData("<<<<<<<<<<<<<<", LineSeparatorNone, "<<<<<<<<<<<", LineSeparatorNone)]        // Optional data with 14 characters instead of 15 and empty line separator for total length of 59 instead of 60
+   [InlineData("<<<<<<<<<<<<<<<<", LineSeparatorCrlf, "<<<<<<<<<<<", LineSeparatorCrlf)]      // Optional data with 16 characters instead of 15 and CRLF line separator for total length of 65 instead of 64
+   [InlineData("<<<<<<<<<<<<<<", LineSeparatorLf, "<<<<<<<<<<<", LineSeparatorLf)]            // Optional data with 14 characters instead of 15 and LF line separator for total length of 61 instead of 62
+   [InlineData("<<<<<<<<<<<<<<<<", LineSeparatorLf, "<<<<<<<<<<<", LineSeparatorLf)]          // Optional data with 16 characters instead of 15 and LF line separator for total length of 63 instead of 62
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenValueIsInvalidLength(
       String optionalData,
       String lineSeparator,
@@ -229,12 +231,12 @@ public class Icao9303SizeTD1AlgorithmTests
    }
 
    [Theory]
-   // Test data for edge cases where separator validation cannot detect certain 
-   // issues due to length ambiguity. For example, when the first line is 
-   // shortened by exactly one character, a CRLF separator's LF character falls 
-   // at the position where an LF-only separator would be expected, making the 
+   // Test data for edge cases where separator validation cannot detect certain
+   // issues due to length ambiguity. For example, when the first line is
+   // shortened by exactly one character, a CRLF separator's LF character falls
+   // at the position where an LF-only separator would be expected, making the
    // error undetectable by length validation alone.
-   [InlineData("<<<<<<<<<<<<<<", _lineSeparatorCrlf, "<<<<<<<<<<<", _lineSeparatorLf)]       // Length indicates Lf only and Lf falls in correct position
+   [InlineData("<<<<<<<<<<<<<<", LineSeparatorCrlf, "<<<<<<<<<<<", LineSeparatorLf)]       // Length indicates Lf only and Lf falls in correct position
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnTrue_WhenUndetectableInvalidSeparator(
       String optionalData,
       String lineSeparator,
@@ -253,20 +255,20 @@ public class Icao9303SizeTD1AlgorithmTests
    }
 
    [Theory]
-   [InlineData("X\n" ,             _lineSeparatorCrlf)]        // 'X' instead of \r
-   [InlineData(_lineSeparatorCrlf, "X\n" )]                    // 'X' instead of \r
-   [InlineData(" \n" ,             _lineSeparatorCrlf)]        // Space instead of \r
-   [InlineData(_lineSeparatorCrlf, " \n" )]                    // Space instead of \r
-   [InlineData("\r " ,             _lineSeparatorCrlf)]        // Space instead of \n
-   [InlineData(_lineSeparatorCrlf, "\r " )]                    // Space instead of \n
-   [InlineData("\n\r",             _lineSeparatorCrlf)]        // \n\r instead of \r\n
-   [InlineData(_lineSeparatorCrlf, "\n\r")]                    // \n\r instead of \r\n
-   [InlineData(" " ,               _lineSeparatorLf)]          // Space instead of \n
-   [InlineData(_lineSeparatorLf,   " ")]                       // Space instead of \n
-   [InlineData(_lineSeparatorCrlf, _lineSeparatorLf)]          // Mixed line separators
-   [InlineData(_lineSeparatorLf,   _lineSeparatorCrlf)]        // Mixed line separators
-   [InlineData(_lineSeparatorNone, _lineSeparatorLf)]          // Mixed line separators
-   [InlineData(_lineSeparatorLf,   _lineSeparatorNone)]        // Mixed line separators
+   [InlineData("X\n",              LineSeparatorCrlf)]        // 'X' instead of \r
+   [InlineData(LineSeparatorCrlf, "X\n")]                     // 'X' instead of \r
+   [InlineData(" \n",              LineSeparatorCrlf)]        // Space instead of \r
+   [InlineData(LineSeparatorCrlf, " \n")]                     // Space instead of \r
+   [InlineData("\r ",              LineSeparatorCrlf)]        // Space instead of \n
+   [InlineData(LineSeparatorCrlf, "\r ")]                     // Space instead of \n
+   [InlineData("\n\r",             LineSeparatorCrlf)]        // \n\r instead of \r\n
+   [InlineData(LineSeparatorCrlf, "\n\r")]                    // \n\r instead of \r\n
+   [InlineData(" ",                LineSeparatorLf)]          // Space instead of \n
+   [InlineData(LineSeparatorLf,   " ")]                       // Space instead of \n
+   [InlineData(LineSeparatorCrlf, LineSeparatorLf)]          // Mixed line separators
+   [InlineData(LineSeparatorLf,   LineSeparatorCrlf)]        // Mixed line separators
+   [InlineData(LineSeparatorNone, LineSeparatorLf)]          // Mixed line separators
+   [InlineData(LineSeparatorLf,   LineSeparatorNone)]        // Mixed line separators
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnFalse_WhenSeparatorCharactersAreInvalid(
       String lineSeparator,
       String secondLineSeparator)
@@ -281,9 +283,9 @@ public class Icao9303SizeTD1AlgorithmTests
    }
 
    [Theory]
-   [InlineData(_lineSeparatorNone)]
-   [InlineData(_lineSeparatorCrlf)]
-   [InlineData(_lineSeparatorLf)]
+   [InlineData(LineSeparatorNone)]
+   [InlineData(LineSeparatorCrlf)]
+   [InlineData(LineSeparatorLf)]
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnTrue_WhenLineSeparatorIsValid(String lineSeparator)
    {
       // Arrange.
@@ -397,7 +399,7 @@ public class Icao9303SizeTD1AlgorithmTests
       var value = GetTestValue(
          documentNumber: documentNumber,
          optionalData: optionalData,
-         lineSeparator: _lineSeparatorNone,
+         lineSeparator: LineSeparatorNone,
          dateOfBirth: dateOfBirth,
          dateOfExpiry: dateOfExpiry,
          compositeCheckDigit: compositeCheckDigit);
@@ -420,7 +422,7 @@ public class Icao9303SizeTD1AlgorithmTests
       var value = GetTestValue(
          documentNumber: documentNumber,
          optionalData: optionalData,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          dateOfBirth: dateOfBirth,
          dateOfExpiry: dateOfExpiry,
          compositeCheckDigit: compositeCheckDigit);
@@ -453,7 +455,7 @@ public class Icao9303SizeTD1AlgorithmTests
       var value = GetTestValue(
          documentNumber: documentNumber,
          optionalData: optionalData,
-         lineSeparator: _lineSeparatorLf,
+         lineSeparator: LineSeparatorLf,
          compositeCheckDigit: compositeCheckDigit);
 
       // Act/assert.
@@ -607,10 +609,9 @@ public class Icao9303SizeTD1AlgorithmTests
       _sut.Validate(value).Should().BeTrue();
    }
 
-
    [Theory]
    [InlineData("<<<<<<<<<0", "<<<<<<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0")]
-   [InlineData("<<<<<<<<<<", "0<<<<<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0")]   // If using extended document number then must have at least one digit (the check digit) before first filler char 
+   [InlineData("<<<<<<<<<<", "0<<<<<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0")]   // If using extended document number then must have at least one digit (the check digit) before first filler char
    public void Icao9303SizeTD1Algorithm_Validate_ShouldReturnTrue_WhenFieldsAreAllFillerCharacters(
       String documentNumber,
       String optionalData,
@@ -655,10 +656,10 @@ public class Icao9303SizeTD1AlgorithmTests
    [InlineData("D23145890<", "00]0<<<<<<<<<<<")]         // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "000a0<<<<<<<<<<")]         // a - lowercase letter
    [InlineData("D23145890<", "0000~0<<<<<<<<<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "00000\u21530<<<<<<<<")]    // Unicode fraction 1/3    
-   [InlineData("D23145890<", "000000\u0BE60<<<<<<<")]    // Unicode Tamil digit 0    
-   [InlineData("D23145890<", "0000000\u00D60<<<<<<")]    // Unicode uppercase O with umlaut    
-   [InlineData("D23145890<", "00000000\u00F60<<<<<")]    // Unicode lowercase o with umlaut    
+   [InlineData("D23145890<", "00000\u21530<<<<<<<<")]    // Unicode fraction 1/3
+   [InlineData("D23145890<", "000000\u0BE60<<<<<<<")]    // Unicode Tamil digit 0
+   [InlineData("D23145890<", "0000000\u00D60<<<<<<")]    // Unicode uppercase O with umlaut
+   [InlineData("D23145890<", "00000000\u00F60<<<<<")]    // Unicode lowercase o with umlaut
    [InlineData("D23145890<", "000000000!0<<<<")]         // ! - symbol preceding digit block
    [InlineData("D23145890<", "0000000000?0<<<")]         // ? - symbol preceding uppercase letter block
    [InlineData("D23145890<", "00000000000]0<<")]         // ] - symbol preceding lowercase letter block
@@ -742,10 +743,10 @@ public class Icao9303SizeTD1AlgorithmTests
    [InlineData("D23145890<", "000]<<<<<<<<<<<")]         // ] - symbol preceding lowercase letter block
    [InlineData("D23145890<", "0000a<<<<<<<<<<")]         // a - lowercase letter
    [InlineData("D23145890<", "00000~<<<<<<<<<")]         // ~ - symbol following lowercase letter block
-   [InlineData("D23145890<", "000000\u2153<<<<<<<<")]    // Unicode fraction 1/3    
-   [InlineData("D23145890<", "0000000\u0BE6<<<<<<<")]    // Unicode Tamil digit 0    
-   [InlineData("D23145890<", "00000000\u00D6<<<<<<")]    // Unicode uppercase O with umlaut    
-   [InlineData("D23145890<", "000000000\u00F6<<<<<")]    // Unicode lowercase o with umlaut    
+   [InlineData("D23145890<", "000000\u2153<<<<<<<<")]    // Unicode fraction 1/3
+   [InlineData("D23145890<", "0000000\u0BE6<<<<<<<")]    // Unicode Tamil digit 0
+   [InlineData("D23145890<", "00000000\u00D6<<<<<<")]    // Unicode uppercase O with umlaut
+   [InlineData("D23145890<", "000000000\u00F6<<<<<")]    // Unicode lowercase o with umlaut
    [InlineData("D23145890<", "0000000000!<<<<")]         // ! - symbol preceding digit block
    [InlineData("D23145890<", "00000000000?<<<")]         // ? - symbol preceding uppercase letter block
    [InlineData("D23145890<", "000000000000]<<")]         // ] - symbol preceding lowercase letter block

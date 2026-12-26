@@ -1,4 +1,6 @@
-﻿namespace CheckDigits.Net.Tests.Unit;
+namespace CheckDigits.Net.Tests.Unit;
+
+#pragma warning disable CS0618 // Type or member is obsolete
 
 public class LineSeparatorTests
 {
@@ -8,12 +10,15 @@ public class LineSeparatorTests
 
    public static TheoryData<LineSeparator> LineSeparatorValues
    {
-      get {
+      get
+      {
          var data = new TheoryData<LineSeparator>();
-         foreach(var value in Enum.GetValues(typeof(LineSeparator)))
+#pragma warning disable CA2263 // Prefer generic overload when type is known
+         foreach (var value in Enum.GetValues(typeof(LineSeparator)))
          {
             data.Add((LineSeparator)value);
          }
+#pragma warning restore CA2263 // Prefer generic overload when type is known
 
          return data;
       }

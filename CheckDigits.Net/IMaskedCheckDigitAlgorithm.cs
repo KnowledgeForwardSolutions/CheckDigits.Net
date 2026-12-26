@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net;
+namespace CheckDigits.Net;
 
 /// <summary>
 ///   Public contract for validating a string that contains a check digit or
@@ -12,7 +12,7 @@ public interface IMaskedCheckDigitAlgorithm : ICheckDigitAlgorithm
    ///   (or check digits).
    /// </summary>
    /// <param name="value">
-   ///   The value to validate. 
+   ///   The value to validate.
    /// </param>
    /// <param name="mask">
    ///   Mask used to include or exclude characters from the check digit
@@ -28,7 +28,7 @@ public interface IMaskedCheckDigitAlgorithm : ICheckDigitAlgorithm
    /// <remarks>
    ///   Validate will return <see langword="false"/> if <paramref name="value"/>
    ///   is mal-formed. Examples of mal-formed values are <see langword="null"/>,
-   ///   <see cref="String.Empty"/> or a string that is of invalid length for 
+   ///   <see cref="String.Empty"/> or a string that is of invalid length for
    ///   this algorithm.
    /// </remarks>
    /// <exception cref="ArgumentNullException">

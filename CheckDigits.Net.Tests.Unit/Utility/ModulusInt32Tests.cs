@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Utility;
+namespace CheckDigits.Net.Tests.Unit.Utility;
 
 public class ModulusInt32Tests
 {
@@ -74,10 +74,10 @@ public class ModulusInt32Tests
       // Arrange.
 #pragma warning disable IDE0017 // Simplify object initialization
       var sut = new ModulusInt32(13);
-#pragma warning restore IDE0017 // Simplify object initialization
 
       // Act.
       sut.Value = value;
+#pragma warning restore IDE0017 // Simplify object initialization
 
       // Assert
       sut.Value.Should().Be(value);
@@ -92,7 +92,11 @@ public class ModulusInt32Tests
       // Arrange.
       var sut = new ModulusInt32(13);
       var act = () => sut.Value = value;
+      #pragma warning disable CA1305 // Specify IFormatProvider
+#pragma warning disable CA1863 // Cache a CompositeFormat
       var message = String.Format(Resources.ModulusIntValueOutOfRangeMessageFormat, sut.Modulus);
+#pragma warning restore CA1863
+      #pragma warning restore CA1305
 
       // Act/assert.
       act.Should().Throw<ArgumentOutOfRangeException>()
@@ -113,7 +117,7 @@ public class ModulusInt32Tests
       var expected = 3;
       var sut = new ModulusInt32(7)
       {
-         Value = expected
+         Value = expected,
       };
 
       // Act.
@@ -149,7 +153,7 @@ public class ModulusInt32Tests
       var modulus = 5;
       var sut = new ModulusInt32(modulus)
       {
-         Value = modulus - 1
+         Value = modulus - 1,
       };
 
       // Act.
@@ -171,7 +175,7 @@ public class ModulusInt32Tests
       // Arrange.
       var sut = new ModulusInt32(31)
       {
-         Value = 13
+         Value = 13,
       };
 
       // Act.

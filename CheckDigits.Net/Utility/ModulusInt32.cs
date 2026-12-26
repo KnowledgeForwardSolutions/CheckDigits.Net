@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Utility;
+namespace CheckDigits.Net.Utility;
 
 /// <summary>
 ///   Integer that implements modulus arithmetic. Incrementing the value beyond
@@ -7,12 +7,12 @@
 /// </summary>
 public struct ModulusInt32
 {
-   private Int32 _value;
-   [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0032:Use auto property", Justification = "<Pending>")]
+   [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0032:Use auto property", Justification = "Because!")]
    private readonly Int32 _modulus;
+   private Int32 _value;
 
    /// <summary>
-   ///   Initialize a new <see cref="ModulusInt32"/> struct.
+   ///   Initializes a new instance of the <see cref="ModulusInt32"/> struct.
    /// </summary>
    /// <param name="modulus">
    ///   The modulus used by this struct.
@@ -37,18 +37,18 @@ public struct ModulusInt32
    public readonly Int32 MaxValue => _modulus - 1;
 
    /// <summary>
-   ///   The modulus used by this struct.
+   ///   Gets the modulus used by this struct.
    /// </summary>
    public readonly Int32 Modulus => _modulus;
 
    /// <summary>
-   ///   The integer value of this struct.
+   ///   Gets or sets the integer value of this struct.
    /// </summary>
    /// <remarks>
-   ///   During assignment, if the assigned value equals or exceeds the modulus 
-   ///   of this struct, the final value will be assigned value mod modulus. 
+   ///   During assignment, if the assigned value equals or exceeds the modulus
+   ///   of this struct, the final value will be assigned value mod modulus.
    /// </remarks>
-   [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0251:Make member 'readonly'", Justification = "<Pending>")]
+   [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0251:Make member 'readonly'", Justification = "Because!")]
    public Int32 Value
    {
       get => _value;
@@ -56,7 +56,11 @@ public struct ModulusInt32
       {
          if (value < 0 || value >= _modulus)
          {
+#pragma warning disable CA1305 // Specify IFormatProvider
+#pragma warning disable CA1863 // Cache a CompositeFormat
             var message = String.Format(Resources.ModulusIntValueOutOfRangeMessageFormat, _modulus);
+#pragma warning restore CA1863
+#pragma warning restore CA1305
             throw new ArgumentOutOfRangeException(nameof(value), value, message);
          }
 
@@ -64,6 +68,13 @@ public struct ModulusInt32
       }
    }
 
+   /// <summary>
+   ///   Implicitly convert an <see cref="ModulusInt32"/> to an
+   ///   <see cref="Int32"/>.
+   /// </summary>
+   /// <param name="mi">
+   ///   The value to convert.
+   /// </param>
    public static implicit operator Int32(ModulusInt32 mi) => mi._value;
 
    /// <summary>

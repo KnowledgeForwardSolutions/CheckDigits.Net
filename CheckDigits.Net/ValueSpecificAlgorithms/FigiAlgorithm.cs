@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Figi
+// Ignore Spelling: Figi
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
@@ -8,7 +8,7 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 /// </summary>
 /// <remarks>
 ///   <para>
-///      Valid characters are decimal digits (0-9) and upper case consonants 
+///      Valid characters are decimal digits (0-9) and upper case consonants
 ///      (BCDFGHJKLMNPQRSTVWXYZ).
 ///   </para>
 ///   <para>
@@ -19,18 +19,20 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 ///      input value.
 ///   </para>
 ///   <para>
-///      Will detect all single-digit transcription errors and most two digit 
-///      transpositions of adjacent digits (except 09 <-> 90). Will not detect 
-///      transpositions of two letters. Will detect most twin errors 
-///      (i.e. 11 <-> 44) except 22 <-> 55,  33 <-> 66 and 44 <-> 77.
+///      Will detect all single-digit transcription errors and most two digit
+///      transpositions of adjacent digits (except 09 &lt;-> 90). Will not
+///      detect transpositions of two letters. Will detect most twin errors
+///      (i.e. 11 &lt;-> 44) except 22 &lt;-> 55,  33 &lt;-> 66 and 44 &lt;-> 77.
 ///   </para>
 /// </remarks>
 public class FigiAlgorithm : ICheckDigitAlgorithm
 {
-   private const Int32 _expectedLength = 12;
-   private static readonly Int32[] _oddLookupTable = 
+   private const Int32 ExpectedLength = 12;
+
+   private static readonly Int32[] _oddLookupTable =
       CharacterMap.CreateCharacterMap(Chars.DigitZero, Chars.UpperCaseZ, MapOddCharacter);
-   private static readonly Int32[] _evenLookupTable = 
+
+   private static readonly Int32[] _evenLookupTable =
       CharacterMap.CreateCharacterMap(Chars.DigitZero, Chars.UpperCaseZ, MapEvenCharacter);
 
    /// <inheritdoc/>
@@ -42,7 +44,7 @@ public class FigiAlgorithm : ICheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length != _expectedLength)
+      if (String.IsNullOrEmpty(value) || value.Length != ExpectedLength)
       {
          return false;
       }
@@ -59,10 +61,12 @@ public class FigiAlgorithm : ICheckDigitAlgorithm
             var offset = ch - Chars.DigitZero;
             num = oddPosition ? _oddLookupTable[offset] : _evenLookupTable[offset];
          }
+
          if (num == -1)
          {
             return false;
          }
+
          sum += num;
          oddPosition = !oddPosition;
       }
@@ -85,7 +89,7 @@ public class FigiAlgorithm : ICheckDigitAlgorithm
       {
          _ when ch.IsAsciiDigit() => ch.MapAsciiDigit(),
          _ when ch.IsAsciiConsonantUpper() => (ch.MapAsciiUppercaseAlpha() + 10).SumIndividualDigits(),
-         _ => -1
+         _ => -1,
       };
 
    // Even characters are doubled and then the individual digits are summed.
@@ -94,6 +98,6 @@ public class FigiAlgorithm : ICheckDigitAlgorithm
       {
          _ when ch.IsAsciiDigit() => (ch.MapAsciiDigit() * 2).SumIndividualDigits(),
          _ when ch.IsAsciiConsonantUpper() => ((ch.MapAsciiUppercaseAlpha() + 10) * 2).SumIndividualDigits(),
-         _ => -1
+         _ => -1,
       };
 }

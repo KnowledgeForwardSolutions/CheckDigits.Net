@@ -1,9 +1,11 @@
-﻿namespace CheckDigits.Net.DataAnnotations;
+namespace CheckDigits.Net.DataAnnotations;
+
+#pragma warning disable CS8603 // Possible null reference return.
 
 /// <summary>
 ///   Specifies that a string property or field must contain a valid check
-///   digit sequence as defined by the specified 
-///   <typeparamref name="TAlgorithm"/> when applying the specified 
+///   digit sequence as defined by the specified
+///   <typeparamref name="TAlgorithm"/> when applying the specified
 ///   <typeparamref name="TMask"/>.
 /// </summary>
 /// <typeparam name="TAlgorithm">
@@ -15,7 +17,7 @@
 /// <typeparam name="TMask">
 ///   The mask used to include or exclude characters from the check digit
 ///   calculation. TMask must implement <see cref="ICheckDigitMask"/> and have
-///   a parameterless constructor. The methods 
+///   a parameterless constructor. The methods
 ///   <see cref="ICheckDigitMask.ExcludeCharacter(Int32)"/> and
 ///   <see cref="ICheckDigitMask.IncludeCharacter(Int32)"/> must be stateless
 ///   and thread-safe.
@@ -27,7 +29,7 @@
 ///      sequence according to the specified algorithm.
 ///   </para>
 ///   <para>
-///      Validation fails if the non-null, non-empty string value does not 
+///      Validation fails if the non-null, non-empty string value does not
 ///      contain a valid check digit sequence according to the specified
 ///      algorithm.
 ///   </para>
@@ -43,6 +45,7 @@ public class MaskedCheckDigitAttribute<TAlgorithm, TMask> : ValidationAttribute
    private readonly TAlgorithm _algorithm = new();
    private readonly TMask _mask = new();
 
+   /// <inheritdoc/>
    protected override ValidationResult IsValid(Object? value, ValidationContext validationContext)
    {
       if (value is null)
@@ -52,12 +55,17 @@ public class MaskedCheckDigitAttribute<TAlgorithm, TMask> : ValidationAttribute
 
       if (value is not String str)
       {
+#pragma warning disable CA1305 // Specify IFormatProvider
+#pragma warning disable CA1863 // Cache a CompositeFormat
          return new ValidationResult(String.Format(Messages.InvalidPropertyType, validationContext?.DisplayName ?? String.Empty));
+#pragma warning restore CA1863
+#pragma warning restore CA1305
       }
 
       return String.IsNullOrEmpty(str) || _algorithm.Validate(str, _mask)
          ? ValidationResult.Success
-         : new ValidationResult(FormatErrorMessage(validationContext?.DisplayName ?? String.Empty),
+         : new ValidationResult(
+            FormatErrorMessage(validationContext?.DisplayName ?? String.Empty),
             [validationContext?.MemberName ?? String.Empty]);
    }
 }

@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Ncd
+// Ignore Spelling: Ncd
 
 namespace CheckDigits.Net.GeneralAlgorithms;
 
@@ -7,11 +7,11 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 /// </summary>
 /// <remarks>
 ///   <para>
-///      Valid characters are betanumeric characters 
+///      Valid characters are betanumeric characters
 ///      (0123456789bcdfghjkmnpqrstvwxz).
 ///   </para>
 ///   <para>
-///      Check digit calculated by the algorithm is a betanumeric character 
+///      Check digit calculated by the algorithm is a betanumeric character
 ///      (0123456789bcdfghjkmnpqrstvwxz).
 ///   </para>
 ///   <para>
@@ -19,24 +19,25 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 ///      are passed over, but they do not result in a validation failure.
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 ///   <para>
-///      Will detect all single-character transcription errors and all 
-///      transpositions of adjacent characters when the value's length is less 
-///      than 29 characters. Slightly less capable for values of 29 characters 
+///      Will detect all single-character transcription errors and all
+///      transpositions of adjacent characters when the value's length is less
+///      than 29 characters. Slightly less capable for values of 29 characters
 ///      or greater.
 ///   </para>
 /// </remarks>
 public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
 {
+   private const String CheckCharacters = "0123456789bcdfghjkmnpqrstvwxz";
+   private const Int32 ValidateMinLength = 2;
+
    private static readonly Int32[] _charMap =
 #pragma warning disable CS0618 // Type or member is obsolete
       CharacterMap.CreateCharacterMap(Chars.DigitZero, Chars.LowerCaseZ, MapCharacter);
 #pragma warning restore CS0618 // Type or member is obsolete
-   private const String _checkCharacters = "0123456789bcdfghjkmnpqrstvwxz";
-   private const Int32 _validateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.NcdAlgorithmDescription;
@@ -45,8 +46,8 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
    public String AlgorithmName => Resources.NcdAlgorithmName;
 
    /// <summary>
-   ///   Map a character to its integer equivalent in the 
-   ///   <see cref="NcdAlgorithm"/>. Characters that are not valid for the 
+   ///   Map a character to its integer equivalent in the
+   ///   <see cref="NcdAlgorithm"/>. Characters that are not valid for the
    ///   NcdAlgorithm are mapped to 0.
    /// </summary>
    /// <param name="ch">
@@ -68,7 +69,7 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
       >= Chars.LowerCaseP and <= Chars.LowerCaseT => ch - Chars.LowerCaseP + 20,
       >= Chars.LowerCaseV and <= Chars.LowerCaseX => ch - Chars.LowerCaseV + 25,
       Chars.LowerCaseZ => 28,
-      _ => 0
+      _ => 0,
    };
 
    /// <inheritdoc/>
@@ -85,6 +86,7 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
       for (var index = 0; index < processLength; index++)
       {
          var ch = value[index];
+
          // Benchmarks show that this version of character mapping is more
          // performant TryCalculateCheckDigit than the version used in the
          // Validate method.
@@ -92,13 +94,13 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
          {
             >= Chars.DigitZero and <= Chars.DigitNine => ch.MapAsciiDigit(),
             >= Chars.LowerCaseB and <= Chars.LowerCaseZ => _charMap[ch - Chars.DigitZero],
-            _ => 0
+            _ => 0,
          };
          sum += num * (index + 1);
       }
 
       var checksum = sum % 29;
-      checkDigit = _checkCharacters[checksum];
+      checkDigit = CheckCharacters[checksum];
 
       return true;
    }
@@ -106,7 +108,7 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -123,6 +125,6 @@ public sealed class NcdAlgorithm : ISingleCheckDigitAlgorithm
 
       var checksum = sum % 29;
 
-      return value[^1] == _checkCharacters[checksum];
+      return value[^1] == CheckCharacters[checksum];
    }
 }

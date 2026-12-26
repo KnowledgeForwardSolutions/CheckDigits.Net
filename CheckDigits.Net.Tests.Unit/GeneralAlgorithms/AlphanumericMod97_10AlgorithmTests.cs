@@ -267,7 +267,7 @@ public class AlphanumericMod97_10AlgorithmTests
    [InlineData("540300UDFJVWBIHXA058")]                  // 549300UDFJVWBIHXA058 with single digit transcription error 9 -> 0
    [InlineData("549300UDFJVEBIHXA058")]                  // 549300UDFJVWBIHXA058 with single char transcription error W -> E
    [InlineData("10Bx939c5453TqA1144M999143X38")]         // 10Bx939c5543TqA1144M999143X38 with two digit transposition error 54 -> 45
-   [InlineData("549300NL8PIPYQDKDA72")]                  // 549300NL8PIYPQDKDA72 with two char transposition error YP -> PY 
+   [InlineData("549300NL8PIPYQDKDA72")]                  // 549300NL8PIYPQDKDA72 with two char transposition error YP -> PY
    [InlineData("10Bx939c5543TqA2244M999143X38")]         // 10Bx939c5543TqA1144M999143X38 with two digit twin error 11 -> 22
    [InlineData("ASDF12345BBDDFF09876166")]               // ASDF12345BBDDEE09876166 with two char twin error EE -> FF
    [InlineData("10Bx939c5543TqA1144M994193X38")]         // SC74MCB10Bx939c5543TqA1144M999143X38L01031234567890123456USD with jump transposition error 914 -> 419
@@ -448,7 +448,7 @@ public class AlphanumericMod97_10AlgorithmTests
    [InlineData("540 300 UDF JVW BIH XA0 58")]                  // 549300UDFJVWBIHXA058 with single digit transcription error 9 -> 0
    [InlineData("549 300 UDF JVE BIH XA0 58")]                  // 549300UDFJVWBIHXA058 with single char transcription error W -> E
    [InlineData("10B x93 9c5 453 TqA 114 4M9 991 43X 38")]      // 10Bx939c5543TqA1144M999143X38 with two digit transposition error 54 -> 45
-   [InlineData("549 300 NL8 PIP YQD KDA 72")]                  // 549300NL8PIYPQDKDA72 with two char transposition error YP -> PY 
+   [InlineData("549 300 NL8 PIP YQD KDA 72")]                  // 549300NL8PIYPQDKDA72 with two char transposition error YP -> PY
    [InlineData("10B x93 9c5 543 TqA 224 4M9 991 43X 38")]      // 10Bx939c5543TqA1144M999143X38 with two digit twin error 11 -> 22
    [InlineData("ASD F12 345 BBD DFF 098 76166")]               // ASDF12345BBDDEE09876166 with two char twin error EE -> FF
    [InlineData("10B x93 9c5 543 TqA 114 4M9 941 93X 38")]      // SC74MCB10Bx939c5543TqA1144M999143X38L01031234567890123456USD with jump transposition error 914 -> 419

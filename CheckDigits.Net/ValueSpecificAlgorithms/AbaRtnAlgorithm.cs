@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Aba Rtn
+// Ignore Spelling: Aba Rtn
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
@@ -22,16 +22,16 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 ///   input value.
 ///   </para>
 ///   <para>
-///   Will detect all single-digit transcription errors and most two digit 
+///   Will detect all single-digit transcription errors and most two digit
 ///   transpositions of adjacent digits.
 ///   </para>
 /// </remarks>
 public sealed class AbaRtnAlgorithm : ICheckDigitAlgorithm
 {
-   private const Int32 _expectedLength = 9;
-   private const Int32 _minWeight = 1;
-   private const Int32 _initialWeight = 3;
-   private const Int32 _maxWeight = 7;
+   private const Int32 ExpectedLength = 9;
+   private const Int32 MinWeight = 1;
+   private const Int32 InitialWeight = 3;
+   private const Int32 MaxWeight = 7;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.AbaRtnAlgorithmDescription;
@@ -42,13 +42,13 @@ public sealed class AbaRtnAlgorithm : ICheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length != _expectedLength)
+      if (String.IsNullOrEmpty(value) || value.Length != ExpectedLength)
       {
          return false;
       }
 
       var sum = 0;
-      var weight = _initialWeight;
+      var weight = InitialWeight;
       var processLength = value.Length;
       for (var index = 0; index < processLength; index++)
       {
@@ -57,11 +57,12 @@ public sealed class AbaRtnAlgorithm : ICheckDigitAlgorithm
          {
             return false;
          }
+
          var currentDigit = ch.MapAsciiDigit();
 
          sum += currentDigit * weight;
 
-         weight = weight == _maxWeight ? _minWeight : weight * 2 + 1;      // 1 -> 3, 3 -> 7, 7 -> 1
+         weight = weight == MaxWeight ? MinWeight : (weight * 2) + 1;      // 1 -> 3, 3 -> 7, 7 -> 1
       }
 
       return sum % 10 == 0;

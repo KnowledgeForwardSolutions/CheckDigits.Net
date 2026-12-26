@@ -1,10 +1,10 @@
-﻿// Ignore Spelling: Validator
+// Ignore Spelling: Validator
 
 namespace CheckDigits.Net.FluentValidation.Tests.Unit;
 
 public class MaskedCheckDigitValidatorTests
 {
-   private const String _customMessage = "Card number must have a valid check digit.";
+   private const String CustomMessage = "Card number must have a valid check digit.";
 
    public class PaymentRequest
    {
@@ -17,7 +17,7 @@ public class MaskedCheckDigitValidatorTests
       {
          RuleFor(x => x.CardNumber)
             .MaskedCheckDigit(new LuhnAlgorithm(), new CreditCardMask())
-            .WithMessage(_customMessage);
+            .WithMessage(CustomMessage);
       }
    }
 
@@ -27,14 +27,26 @@ public class MaskedCheckDigitValidatorTests
       {
          RuleFor(x => x.CardNumber)
             .MaskedCheckDigit(new LuhnAlgorithm(), new RejectAllMask())
-            .WithMessage(_customMessage);
+            .WithMessage(CustomMessage);
       }
    }
 
-   public static TheoryData<IMaskedCheckDigitAlgorithm, ICheckDigitMask> AllAlgorithms => new()
-   {
-      { new LuhnAlgorithm(), new CreditCardMask() },
-   };
+   public static TheoryData<String> AllAlgorithms =>
+   [
+      nameof(LuhnAlgorithm),
+   ];
+
+   private static IMaskedCheckDigitAlgorithm GetAlgorithm(String algorithmName)
+      => algorithmName switch
+      {
+         nameof(LuhnAlgorithm) => MaskedAlgorithms.Luhn,
+      };
+
+   private static ICheckDigitMask GetMask(String algorithmName)
+      => algorithmName switch
+      {
+         nameof(LuhnAlgorithm) => new CreditCardMask(),
+      };
 
    #region Validate Tests
    // ==========================================================================
@@ -43,13 +55,14 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueHasValidCheckDigit(
-      IMaskedCheckDigitAlgorithm algorithm,
-      ICheckDigitMask mask)
+      String algorithmName)
    {
       // Arrange.
+      var algorithm = GetAlgorithm(algorithmName);
+      var mask = GetMask(algorithmName);
       var request = new FooRequest
       {
-         Bar = algorithm.GetType().Name.ToMaskedValidRequestValue()
+         Bar = algorithmName.ToMaskedValidRequestValue(),
       };
       var validator = new MaskedFooValidator(algorithm, mask);
 
@@ -63,13 +76,14 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueIsNull(
-      IMaskedCheckDigitAlgorithm algorithm,
-      ICheckDigitMask mask)
+      String algorithmName)
    {
       // Arrange.
+      var algorithm = GetAlgorithm(algorithmName);
+      var mask = GetMask(algorithmName);
       var request = new FooRequest
       {
-         Bar = null!
+         Bar = null!,
       };
       var validator = new MaskedFooValidator(algorithm, mask);
 
@@ -83,13 +97,14 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueIsStringEmpty(
-      IMaskedCheckDigitAlgorithm algorithm,
-      ICheckDigitMask mask)
+      String algorithmName)
    {
       // Arrange.
+      var algorithm = GetAlgorithm(algorithmName);
+      var mask = GetMask(algorithmName);
       var request = new FooRequest
       {
-         Bar = String.Empty
+         Bar = String.Empty,
       };
       var validator = new MaskedFooValidator(algorithm, mask);
 
@@ -103,13 +118,14 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueIsWhiteSpace(
-      IMaskedCheckDigitAlgorithm algorithm,
-      ICheckDigitMask mask)
+      String algorithmName)
    {
       // Arrange.
+      var algorithm = GetAlgorithm(algorithmName);
+      var mask = GetMask(algorithmName);
       var request = new FooRequest
       {
-         Bar = "\t"
+         Bar = "\t",
       };
       var validator = new MaskedFooValidator(algorithm, mask);
 
@@ -123,13 +139,14 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldFail_WhenValueHasInvalidCheckDigit(
-      IMaskedCheckDigitAlgorithm algorithm,
-      ICheckDigitMask mask)
+      String algorithmName)
    {
       // Arrange.
+      var algorithm = GetAlgorithm(algorithmName);
+      var mask = GetMask(algorithmName);
       var request = new FooRequest
       {
-         Bar = algorithm.GetType().Name.ToMaskedInvalidRequestValue()
+         Bar = algorithm.GetType().Name.ToMaskedInvalidRequestValue(),
       };
       var validator = new MaskedFooValidator(algorithm, mask);
       var expectedMessage = $"Bar must have valid {algorithm.AlgorithmName} check digit(s).";
@@ -149,7 +166,7 @@ public class MaskedCheckDigitValidatorTests
       // Arrange.
       var request = new PaymentRequest
       {
-         CardNumber = "1234 5678 9012 3456" // Invalid Luhn check digit.
+         CardNumber = "1234 5678 9012 3456", // Invalid Luhn check digit.
       };
       var validator = new PaymentRequestValidator();
 
@@ -159,7 +176,7 @@ public class MaskedCheckDigitValidatorTests
       // Assert.
       result.IsValid.Should().BeFalse();
       result.Errors.Should().ContainSingle()
-         .Which.ErrorMessage.Should().Be(_customMessage);
+         .Which.ErrorMessage.Should().Be(CustomMessage);
    }
 
    [Fact]
@@ -168,7 +185,7 @@ public class MaskedCheckDigitValidatorTests
       // Arrange.
       var request = new PaymentRequest
       {
-         CardNumber = "1234 5678 9012 3456" // Invalid Luhn check digit.
+         CardNumber = "1234 5678 9012 3456", // Invalid Luhn check digit.
       };
       var validator = new RejectAllValidator();
 
@@ -178,7 +195,7 @@ public class MaskedCheckDigitValidatorTests
       // Assert.
       result.IsValid.Should().BeFalse();
       result.Errors.Should().ContainSingle()
-         .Which.ErrorMessage.Should().Be(_customMessage);
+         .Which.ErrorMessage.Should().Be(CustomMessage);
    }
 
    #endregion

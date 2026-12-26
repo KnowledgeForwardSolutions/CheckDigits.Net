@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.GeneralAlgorithms;
+namespace CheckDigits.Net.GeneralAlgorithms;
 
 /// <summary>
 ///   Widely used modulus 10 algorithm that uses weights 1 and 3 (odd positions
@@ -16,22 +16,24 @@
 ///   input value.
 ///   </para>
 ///   <para>
-///   Will detect all single-digit transcription errors and ~89% of two digit 
+///   Will detect all single-digit transcription errors and ~89% of two digit
 ///   transpositions of adjacent digits except cases where the difference
 ///   between two transposed digits is 5 (i.e. 1 -> 6, 2 -> 6, etc.). Will not
 ///   detect two digit jump transpositions (i.e. 123 -> 424).
 ///   </para>
 ///   <para>
-///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///   and can validate values that contain non-check digit characters (such as 
-///   spaces or dashes for human readability) when used with an 
-///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///   and can validate values that contain non-check digit characters (such as
+///   spaces or dashes for human readability) when used with an
+///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///   character is never masked.
 ///   </para>
 /// </remarks>
+#pragma warning disable IDE1006 // Naming Styles
 public sealed class Modulus10_13Algorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
+#pragma warning restore IDE1006 // Naming Styles
 {
-   private const Int32 _validateMinLength = 2;
+   private const Int32 ValidateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Modulus10_13AlgorithmDescription;
@@ -57,10 +59,12 @@ public sealed class Modulus10_13Algorithm : ISingleCheckDigitAlgorithm, IMaskedC
          {
             return false;
          }
+
          var digit = ch.MapAsciiDigit();
          sum += oddPosition ? digit * 3 : digit;
          oddPosition = !oddPosition;
       }
+
       checkDigit = ((10 - (sum % 10)) % 10).ToAsciiDigit();
 
       return true;
@@ -69,7 +73,7 @@ public sealed class Modulus10_13Algorithm : ISingleCheckDigitAlgorithm, IMaskedC
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -83,10 +87,12 @@ public sealed class Modulus10_13Algorithm : ISingleCheckDigitAlgorithm, IMaskedC
          {
             return false;
          }
+
          var digit = ch.MapAsciiDigit();
          sum += oddPosition ? digit * 3 : digit;
          oddPosition = !oddPosition;
       }
+
       var checkDigit = (10 - (sum % 10)) % 10;
 
       return value[^1].MapAsciiDigit() == checkDigit;
@@ -99,6 +105,7 @@ public sealed class Modulus10_13Algorithm : ISingleCheckDigitAlgorithm, IMaskedC
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -119,15 +126,18 @@ public sealed class Modulus10_13Algorithm : ISingleCheckDigitAlgorithm, IMaskedC
          {
             return false;
          }
+
          var digit = ch.MapAsciiDigit();
          sum += oddPosition ? digit * 3 : digit;
          oddPosition = !oddPosition;
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
       }
+
       var checkDigit = (10 - (sum % 10)) % 10;
 
       return value[^1].MapAsciiDigit() == checkDigit;

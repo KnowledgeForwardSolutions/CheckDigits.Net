@@ -1,8 +1,11 @@
-﻿// Ignore Spelling: Damm Medo
+// Ignore Spelling: Damm Medo
 
-namespace CheckDigits.Net.Tests.Benchmarks.Comparisons;
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+#pragma warning disable SA1600 // Elements should be documented
 
 using McsDamm = Medo.IO.Hashing.Damm;
+
+namespace CheckDigits.Net.Tests.Benchmarks.Comparisons;
 
 [MemoryDiagnoser]
 public class DammComparison

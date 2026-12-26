@@ -1,18 +1,19 @@
-﻿namespace CheckDigits.Net.DataAnnotations.Tests.Unit;
+namespace CheckDigits.Net.DataAnnotations.Tests.Unit;
 
 public class MaskedCheckDigitAttributeTests
 {
-   private const String _customErrorMessage = "Check digit validation failed";
+   private const String CustomErrorMessage = "Check digit validation failed";
 
    public class CustomMessageRequest
    {
-      [MaskedCheckDigit<LuhnAlgorithm, CreditCardMask>(ErrorMessage = _customErrorMessage)]
+      [MaskedCheckDigit<LuhnAlgorithm, CreditCardMask>(ErrorMessage = CustomErrorMessage)]
       public String CardNumber { get; set; } = null!;
    }
 
    public class RequiredFieldRequest
    {
-      [Required, MaskedCheckDigit<LuhnAlgorithm, CreditCardMask>]
+      [Required]
+      [MaskedCheckDigit<LuhnAlgorithm, CreditCardMask>]
       public String CardNumber { get; set; } = null!;
    }
 
@@ -28,10 +29,10 @@ public class MaskedCheckDigitAttributeTests
       public String CardNumber { get; set; } = null!;
    }
 
-   public static TheoryData<String> AllAlgorithms => new()
-   {
-      { nameof(LuhnAlgorithm) },
-   };
+   public static TheoryData<String> AllAlgorithms =>
+   [
+      nameof(LuhnAlgorithm),
+   ];
 
    #region GetValidationResult Tests
    // ==========================================================================
@@ -196,7 +197,11 @@ public class MaskedCheckDigitAttributeTests
       {
          ItemNumber = 123456
       };
+      #pragma warning disable CA1305 // Specify IFormatProvider
+#pragma warning disable CA1863 // Cache a CompositeFormat
       var expectedMessage = String.Format(Messages.InvalidPropertyType, nameof(item.ItemNumber));
+      #pragma warning restore CA1863
+      #pragma warning restore CA1305
 
       // Act.
       var results = Utility.ValidateModel(item);
@@ -266,7 +271,7 @@ public class MaskedCheckDigitAttributeTests
       {
          CardNumber = "5558555555554444"           // MasterCard test card number with single digit transcription error 5 -> 8
       };
-      var expectedMessage = _customErrorMessage;
+      var expectedMessage = CustomErrorMessage;
 
       // Act.
       var results = Utility.ValidateModel(request);

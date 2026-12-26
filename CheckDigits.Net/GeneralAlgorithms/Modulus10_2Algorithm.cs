@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.GeneralAlgorithms;
+namespace CheckDigits.Net.GeneralAlgorithms;
 
 /// <summary>
 ///   Modulus 10 algorithm where every digit is weighted by its position in the
@@ -16,23 +16,25 @@
 ///   input value.
 ///   </para>
 ///   <para>
-///   Maximum length allowed is 9 characters for calculating a new check digit 
+///   Maximum length allowed is 9 characters for calculating a new check digit
 ///   and 10 characters for validating a value that contains a check digit.
 ///   </para>
 ///   <para>
-///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///   and can validate values that contain non-check digit characters (such as 
-///   spaces or dashes for human readability) when used with an 
-///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///   and can validate values that contain non-check digit characters (such as
+///   spaces or dashes for human readability) when used with an
+///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///   character is never masked.
 ///   </para>
 /// </remarks>
+#pragma warning disable IDE1006 // Naming Styles
 public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
+#pragma warning restore IDE1006 // Naming Styles
 {
-   private const Int32 _tryCalculateMaxLength = 9;
-   private const Int32 _validateMinLength = 2;
-   private const Int32 _validateMaxLength = 10;
-   private const Int32 _validateMaskedMaxProcessed = 9;
+   private const Int32 TryCalculateMaxLength = 9;
+   private const Int32 ValidateMinLength = 2;
+   private const Int32 ValidateMaxLength = 10;
+   private const Int32 ValidateMaskedMaxProcessed = 9;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Modulus10_2AlgorithmDescription;
@@ -44,7 +46,7 @@ public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCh
    public Boolean TryCalculateCheckDigit(String value, out Char checkDigit)
    {
       checkDigit = Chars.NUL;
-      if (String.IsNullOrEmpty(value) || value.Length > _tryCalculateMaxLength)
+      if (String.IsNullOrEmpty(value) || value.Length > TryCalculateMaxLength)
       {
          return false;
       }
@@ -61,10 +63,12 @@ public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCh
          {
             return false;
          }
+
          var currentDigit = ch.MapAsciiDigit();
          t += currentDigit;
          s += t;
       }
+
       s += t;     // double-add of t shifts weights from 1,2,3... to 2,3,4...
 
       var mod = s % 10;
@@ -76,9 +80,9 @@ public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCh
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) 
-         || value.Length < _validateMinLength 
-         || value.Length > _validateMaxLength)
+      if (String.IsNullOrEmpty(value)
+         || value.Length < ValidateMinLength
+         || value.Length > ValidateMaxLength)
       {
          return false;
       }
@@ -93,10 +97,12 @@ public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCh
          {
             return false;
          }
+
          var currentDigit = ch.MapAsciiDigit();
          t += currentDigit;
          s += t;
       }
+
       s += t;
 
       var checkDigit = s % 10;
@@ -113,6 +119,7 @@ public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCh
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -128,18 +135,21 @@ public sealed class Modulus10_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCh
          {
             continue;
          }
+
          var ch = value[index];
          if (!ch.IsAsciiDigit())
          {
             return false;
          }
+
          var currentDigit = ch.MapAsciiDigit();
          t += currentDigit;
          s += t;
          processedDigits++;
       }
+
       s += t;
-      if (processedDigits is 0 or > _validateMaskedMaxProcessed)
+      if (processedDigits is 0 or > ValidateMaskedMaxProcessed)
       {
          return false;
       }

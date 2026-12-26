@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Verhoeff
+// Ignore Spelling: Verhoeff
 
 namespace CheckDigits.Net.GeneralAlgorithms;
 
@@ -14,30 +14,33 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 ///   <para>
-///      Will detect all single-digit transcription errors and all two digit 
+///      Will detect all single-digit transcription errors and all two digit
 ///      transpositions of adjacent digits.
 ///   </para>
 ///   <para>
-///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///      and can validate values that contain non-check digit characters (such 
-///      as spaces or dashes for human readability) when used with an 
-///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///      and can validate values that contain non-check digit characters (such
+///      as spaces or dashes for human readability) when used with an
+///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///      character is never masked.
 ///   </para>
 /// </remarks>
 public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
 {
+   private const Int32 ValidateMinLength = 2;
+
    private static readonly VerhoeffInverseTable _inverseTable =
       VerhoeffInverseTable.Instance;
+
    private static readonly VerhoeffMultiplicationTable _multiplicationTable =
       VerhoeffMultiplicationTable.Instance;
+
    private static readonly VerhoeffPermutationTable _permutationTable =
       VerhoeffPermutationTable.Instance;
-   private const Int32 _validateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.VerhoeffAlgorithmDescription;
@@ -63,6 +66,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
          {
             return false;
          }
+
          var n = ch.MapAsciiDigit();
 
          var p = _permutationTable[i % 8, n];
@@ -70,6 +74,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
 
          i++;
       }
+
       checkDigit = _inverseTable[c].ToAsciiDigit();
 
       return true;
@@ -78,7 +83,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -92,6 +97,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
          {
             return false;
          }
+
          var n = ch.MapAsciiDigit();
 
          var p = _permutationTable[i % 8, n];
@@ -102,7 +108,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
 
       return c == 0;
    }
- 
+
    /// <inheritdoc/>
    public Boolean Validate(String value, ICheckDigitMask mask)
    {
@@ -110,6 +116,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -124,23 +131,26 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
       {
          return false;
       }
+
       var n = ch.MapAsciiDigit();
       var p = _permutationTable[i % 8, n];
       c = _multiplicationTable[c, p];
       i++;
 
       var processedDigits = 0;
-      for (var index = value.Length - 2; index >= 0; index--)     // Minus 2 because check digit is handled outside of loop
+      for (var index = value.Length - 2; index >= 0; index--) // Minus 2 because check digit is handled outside of loop
       {
          if (mask.ExcludeCharacter(index))
          {
             continue;
          }
+
          ch = value[index];
          if (!ch.IsAsciiDigit())
          {
             return false;
          }
+
          n = ch.MapAsciiDigit();
 
          p = _permutationTable[i % 8, n];
@@ -149,6 +159,7 @@ public sealed class VerhoeffAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheck
          i++;
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;

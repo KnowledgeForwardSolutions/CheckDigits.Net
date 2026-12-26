@@ -1,9 +1,9 @@
-﻿// Ignore Spelling: Iban
+// Ignore Spelling: Iban
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
-///   International Bank Account Number (IBAN) algorithm. Variation of the 
+///   International Bank Account Number (IBAN) algorithm. Variation of the
 ///   ISO/IEC 7064 MOD 97-10 algorithm that map alphabetic characters A-Z to
 ///   integer values (10-35) before calculating the check digits.
 /// </summary>
@@ -17,10 +17,16 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 /// </remarks>
 public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
 {
-   private const Int32 _minimumLength = 5;
-   private const Int32 _modulus = 97;
-   private const Int32 _radix = 10;
-   private const Int32 _reduceThreshold = Int32.MaxValue / _radix;
+   private const Int32 MinimumLength = 5;
+   private const Int32 Modulus = 97;
+   private const Int32 Radix = 10;
+   private const Int32 ReduceThreshold = Int32.MaxValue / Radix;
+
+   private const Int32 AccountNumberStart = 4;     // Zero-based offset of the start of the country-specific account number
+   private const Int32 CheckDigitStart = 2;        // Zero-based offset of the start of the two check digit characters
+   private const Int32 CountryCodeStart = 0;       // Zero-based offset of the start of the country code segment
+   private const Int32 AccountSegment = 0;
+   private const Int32 CountryCodeSegment = 1;
 
    // Lookup tables created by mapping alphabetic characters A-Z to integer
    // values 10-35 and then extracting the 10's digit and 1's digit into
@@ -29,16 +35,11 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
       Chars.UpperCaseA,       // A -> 10
       Chars.UpperCaseZ,       // Z -> 35
       ch => ch.MapAsciiUppercaseAlphanumeric().TensDigit());
+
    private static readonly Int32[] _onesDigit = CharacterMap.CreateCharacterMap(
       Chars.UpperCaseA,       // A -> 10
       Chars.UpperCaseZ,       // Z -> 35
       ch => ch.MapAsciiUppercaseAlphanumeric().OnesDigit());
-
-   private const Int32 AccountNumberStart = 4;     // Zero-based offset of the start of the country-specific account number
-   private const Int32 CheckDigitStart = 2;        // Zero-based offset of the start of the two check digit characters
-   private const Int32 CountryCodeStart = 0;       // Zero-based offset of the start of the country code segment
-   private const Int32 AccountSegment = 0;
-   private const Int32 CountryCodeSegment = 1;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.IbanAlgorithmDescription;
@@ -55,7 +56,7 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
       first = Chars.NUL;
       second = Chars.NUL;
 
-      if (String.IsNullOrEmpty(value) || value.Length < _minimumLength)
+      if (String.IsNullOrEmpty(value) || value.Length < MinimumLength)
       {
          return false;
       }
@@ -87,7 +88,7 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
             var ch = value[index];
             if (ch.IsAsciiDigit())
             {
-               sum = (sum + ch.MapAsciiDigit()) * _radix;
+               sum = (sum + ch.MapAsciiDigit()) * Radix;
             }
             else if (ch.IsAsciiLetterUpper())
             {
@@ -97,20 +98,21 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
             {
                return false;
             }
-            if (sum >= _reduceThreshold)
+
+            if (sum >= ReduceThreshold)
             {
-               sum %= _modulus;
+               sum %= Modulus;
             }
          }
       }
 
       // Per ISO/IEC 7064, two character algorithms perform one final pass with
       // effective character value of zero.
-      sum = sum * _radix % _modulus;
+      sum = (sum * Radix) % Modulus;
 
-      var checkSum = _modulus - sum + 1;
-      var quotient = checkSum / _radix;
-      var remainder = checkSum % _radix;
+      var checkSum = Modulus - sum + 1;
+      var quotient = checkSum / Radix;
+      var remainder = checkSum % Radix;
 
       first = quotient.ToAsciiDigit();
       second = remainder.ToAsciiDigit();
@@ -121,7 +123,7 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _minimumLength)
+      if (String.IsNullOrEmpty(value) || value.Length < MinimumLength)
       {
          return false;
       }
@@ -131,7 +133,7 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
       // three characters of the value which are the two character country code
       // and the first check digit.
       //
-      // Note that using ReadOnlySpan<Char> and Ranges to represent the two 
+      // Note that using ReadOnlySpan<Char> and Ranges to represent the two
       // regions was profiled and benchmarks showed that it was ~10% slower than
       // this index based approach.
       var sum = 0;
@@ -159,7 +161,7 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
             ch = value[index];
             if (ch.IsAsciiDigit())
             {
-               sum = (sum + ch.MapAsciiDigit()) * _radix;
+               sum = (sum + ch.MapAsciiDigit()) * Radix;
             }
             else if (ch.IsAsciiLetterUpper())
             {
@@ -169,9 +171,10 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
             {
                return false;
             }
-            if (sum >= _reduceThreshold)
+
+            if (sum >= ReduceThreshold)
             {
-               sum %= _modulus;
+               sum %= Modulus;
             }
          }
       }
@@ -183,16 +186,17 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
       {
          return false;
       }
+
       var num = ch.MapAsciiDigit();
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 
    /// <summary>
    ///   Process a letter character by mapping the letter to a number between
-   ///   10 and 35. Then the 10's digit and the 1's digit are processed as 
-   ///   separate numbers. 
+   ///   10 and 35. Then the 10's digit and the 1's digit are processed as
+   ///   separate numbers.
    /// </summary>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    private static Int32 ProcessLetter(Int32 sum, Char ch)
@@ -204,14 +208,14 @@ public class IbanAlgorithm : IDoubleCheckDigitAlgorithm
       var offset = ch.MapAsciiUppercaseAlpha();
 
       // Process the 10's digit and allow for value reduction if necessary.
-      sum = (sum + _tensDigits[offset]) * _radix;
-      if (sum >= _reduceThreshold)
+      sum = (sum + _tensDigits[offset]) * Radix;
+      if (sum >= ReduceThreshold)
       {
-         sum %= _modulus;
+         sum %= Modulus;
       }
-      
+
       // Process 1's digit. Value reduction not performed because main loop will
       // handle that instead.
-      return (sum + _onesDigit[offset]) * _radix;
+      return (sum + _onesDigit[offset]) * Radix;
    }
 }

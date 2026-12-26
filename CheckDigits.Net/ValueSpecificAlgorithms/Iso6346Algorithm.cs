@@ -1,24 +1,27 @@
-﻿namespace CheckDigits.Net.ValueSpecificAlgorithms;
+namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
-///   Algorithm used by ISO 6346 compliant shipping container numbers
+///   Algorithm used by ISO 6346 compliant shipping container numbers.
 /// </summary>
 /// <remarks>
 ///   <para>
-///      Valid characters are alphanumeric characters (0-9, A-Z)
+///      Valid characters are alphanumeric characters (0-9, A-Z).
 ///   </para>
 ///   <para>
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 /// </remarks>
 public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
 {
-   private const Int32 _calculateLength = 10;
-   private const Int32 _validateLength = 11;
+   private const Int32 CalculateLength = 10;
+   private const Int32 ValidateLength = 11;
+
+   private static readonly Int32[] _lettersMap =
+      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapLetter);
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Iso6346AlgorithmDescription;
@@ -27,8 +30,8 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
    public String AlgorithmName => Resources.Iso6346AlgorithmName;
 
    /// <summary>
-   ///   Map a character to its integer equivalent in the 
-   ///   <see cref="Iso6346Algorithm"/>. Characters that are not valid for the 
+   ///   Map a character to its integer equivalent in the
+   ///   <see cref="Iso6346Algorithm"/>. Characters that are not valid for the
    ///   Iso6346Algorithm are mapped to -1.
    /// </summary>
    /// <param name="ch">
@@ -45,14 +48,14 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
       >= Chars.UpperCaseB and <= Chars.UpperCaseK => ch - Chars.UpperCaseB + 12,
       >= Chars.UpperCaseL and <= Chars.UpperCaseU => ch - Chars.UpperCaseL + 23,
       >= Chars.UpperCaseV and <= Chars.UpperCaseZ => ch - Chars.UpperCaseV + 34,
-      _ => -1
+      _ => -1,
    };
 
    /// <inheritdoc/>
    public Boolean TryCalculateCheckDigit(String value, out Char checkDigit)
    {
       checkDigit = Chars.NUL;
-      if (String.IsNullOrEmpty(value) || value.Length != _calculateLength)
+      if (String.IsNullOrEmpty(value) || value.Length != CalculateLength)
       {
          return false;
       }
@@ -77,9 +80,11 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
          {
             return false;
          }
+
          sum += num * weight;
          weight *= 2;
       }
+
       var modulo = sum % 11;
       checkDigit = (modulo == 10 ? 0 : modulo).ToAsciiDigit();
 
@@ -89,7 +94,7 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length != _validateLength)
+      if (String.IsNullOrEmpty(value) || value.Length != ValidateLength)
       {
          return false;
       }
@@ -115,9 +120,11 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
          {
             return false;
          }
+
          sum += num * weight;
          weight *= 2;
       }
+
       var modulo = sum % 11;
       var checkDigit = modulo == 10 ? 0 : modulo;
 
@@ -130,11 +137,19 @@ public class Iso6346Algorithm : ISingleCheckDigitAlgorithm
       return ch.MapAsciiDigit() == checkDigit;
    }
 
-   private static readonly Int32[] _lettersMap = 
-      CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapLetter);
-
-   // ISO 6346 maps letters A-Z to 10-38 with multiples of 11 (11, 22 and 33)
-   // skipped. See https://en.wikipedia.org/wiki/ISO_6346
+   /// <summary>
+   ///   Map a character to its integer equivalent.
+   /// </summary>
+   /// <param name="ch">
+   ///   The character to map.
+   /// </param>
+   /// <remarks>
+   ///   ISO 6346 maps letters A-Z to 10-38 with multiples of 11 (11, 22 and 33)
+   ///   skipped. See https://en.wikipedia.org/wiki/ISO_6346.
+   /// </remarks>
+   /// <returns>
+   ///   The integer equivalent of the input <paramref name="ch"/>.
+   /// </returns>
    internal static Int32 MapLetter(Char ch) => ch switch
    {
       Chars.UpperCaseA => 10,

@@ -1,7 +1,7 @@
-﻿// Ignore Spelling: Cusip, Damm, Figi, Iban, Isan, Isin, Luhn, Ncd, Nhs, Npi, Rtn, Sedol, Verhoeff, Vin
+// Ignore Spelling: Cusip, Damm, Figi, Iban, Isan, Isin, Luhn, Ncd, Nhs, Npi, Rtn, Sedol, Verhoeff, Vin
 
-using CheckDigits.Net.Iso7064;
-using CheckDigits.Net.ValueSpecificAlgorithms;
+#pragma warning disable SA1649 // File name should match first type name
+#pragma warning disable IDE1006 // Naming Styles
 
 namespace CheckDigits.Net.DataAnnotations.Tests.Unit.TestData;
 
@@ -192,7 +192,9 @@ public class FooModulus10_2 : IFooRequest
 
 public class FooModulus11 : IFooRequest
 {
+#pragma warning disable CS0618 // Type or member is obsolete
    [CheckDigit<Modulus11Algorithm>]
+#pragma warning restore CS0618 // Type or member is obsolete
    public String BarValue { get; set; } = null!;
 }
 
@@ -204,7 +206,9 @@ public class FooNcd : IFooRequest
 
 public class FooNhs : IFooRequest
 {
+#pragma warning disable CS0618 // Type or member is obsolete
    [CheckDigit<NhsAlgorithm>]
+#pragma warning restore CS0618 // Type or member is obsolete
    public String BarValue { get; set; } = null!;
 }
 

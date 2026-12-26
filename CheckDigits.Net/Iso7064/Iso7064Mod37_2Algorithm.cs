@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
 ///   ISO/IEC 7064 MOD 37-2 check digit algorithm. Pure system algorithm with
@@ -9,32 +9,34 @@
 ///      Valid characters are alphanumeric characters (0-9, A-Z).
 ///   </para>
 ///   <para>
-///      Check character calculated by the algorithm is an alphanumeric 
+///      Check character calculated by the algorithm is an alphanumeric
 ///      character (0-9, A-Z) or an asterisk character '*'.
 ///   </para>
 ///   <para>
-///      Assumes that the check character (if present) is the right-most 
+///      Assumes that the check character (if present) is the right-most
 ///      character in the input value.
 ///   </para>
 ///   <para>
-///      Will detect all single character transcription errors, nearly all two 
-///      character transposition errors, jump transposition errors and circular 
-///      shift errors and a high proportion of double character transcription 
-///      errors (two separate single character transcription errors in the same 
+///      Will detect all single character transcription errors, nearly all two
+///      character transposition errors, jump transposition errors and circular
+///      shift errors and a high proportion of double character transcription
+///      errors (two separate single character transcription errors in the same
 ///      value).
 ///   </para>
 /// </remarks>
+#pragma warning disable IDE1006 // Naming Styles
 public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
+#pragma warning restore IDE1006 // Naming Styles
 {
-   private const Int32 _modulus = 37;
-   private const Int32 _radix = 2;
-   private const String _checkCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ*";
-   private const Int32 _validateMinLength = 2;
+   private const Int32 Modulus = 37;
+   private const Int32 Radix = 2;
+   private const String CheckCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ*";
+   private const Int32 ValidateMinLength = 2;
 
    // Reduce threshold is calculated to ensure that (sum + charValue) * radix will
    // not overflow a 32-bit integer.
-   private const Int32 _characterMaxValue = 35;
-   private const Int32 _reduceThreshold = (Int32.MaxValue / _radix) - (_characterMaxValue + 1);
+   private const Int32 CharacterMaxValue = 35;
+   private const Int32 ReduceThreshold = (Int32.MaxValue / Radix) - (CharacterMaxValue + 1);
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Iso7064Mod37_2AlgorithmDescription;
@@ -59,17 +61,18 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          {
             return false;
          }
+
          var num = ch.MapAsciiUppercaseAlphanumeric();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
       }
 
-      var remainder = sum % _modulus;
-      var x = (_modulus - remainder + 1) % _modulus;
-      checkDigit = _checkCharacters[x];
+      var remainder = sum % Modulus;
+      var x = (Modulus - remainder + 1) % Modulus;
+      checkDigit = CheckCharacters[x];
 
       return true;
    }
@@ -77,7 +80,7 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -93,11 +96,12 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          {
             return false;
          }
+
          num = ch.MapAsciiUppercaseAlphanumeric();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
       }
 
@@ -106,9 +110,10 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
       {
          return false;
       }
+
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 
    /// <inheritdoc/>
@@ -118,6 +123,7 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -134,19 +140,23 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          {
             continue;
          }
+
          ch = value[index];
          if (!ch.IsAsciiUppercaseAlphanumeric())
          {
             return false;
          }
+
          num = ch.MapAsciiUppercaseAlphanumeric();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
+
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
@@ -157,9 +167,10 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
       {
          return false;
       }
+
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -169,6 +180,6 @@ public sealed class Iso7064Mod37_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          _ when ch.IsAsciiDigit() => ch.MapAsciiDigit(),
          _ when ch.IsAsciiLetterUpper() => 10 + (ch - Chars.UpperCaseA),
          Chars.Asterisk => 36,
-         _ => -1                 // This will require validation after mapping
+         _ => -1,                // This will require validation after mapping
       };
 }

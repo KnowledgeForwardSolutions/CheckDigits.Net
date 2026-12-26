@@ -1490,7 +1490,7 @@ a value formatted with spaces or dashes for human readability).
 
 #### Common Applications
 
-* Norwegian fødselsnummer (Norwegian National Identity Number), second of two included check digits
+* Norwegian fÃ¸dselsnummer (Norwegian National Identity Number), second of two included check digits
 
 #### Links
 
@@ -1848,29 +1848,29 @@ benchmarks do not cover lengths greater than 10.
 | Damm                  | 140662538042551028    | 13.189 ns | 0.0125 ns | 0.0105 ns | -         |
 | Damm                  | 140662538042551028265 | 16.549 ns | 0.0689 ns | 0.0611 ns | -         |
 |                       |                       |           |           |           |           |
-| ISO/IEC 706 MOD 11,10 | 140                   | 2.256 ns  | 0.0292 ns | 0.0273 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 140662                | 4.046 ns  | 0.0359 ns | 0.0318 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 140662538             | 5.119 ns  | 0.0255 ns | 0.0239 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 140662538042          | 6.555 ns  | 0.0703 ns | 0.0657 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 140662538042551       | 8.083 ns  | 0.0997 ns | 0.0933 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 140662538042551028    | 9.338 ns  | 0.0474 ns | 0.0420 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 140662538042551028265 | 10.988 ns | 0.0404 ns | 0.0378 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140                   | 2.256 ns  | 0.0292 ns | 0.0273 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140662                | 4.046 ns  | 0.0359 ns | 0.0318 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140662538             | 5.119 ns  | 0.0255 ns | 0.0239 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140662538042          | 6.555 ns  | 0.0703 ns | 0.0657 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140662538042551       | 8.083 ns  | 0.0997 ns | 0.0933 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140662538042551028    | 9.338 ns  | 0.0474 ns | 0.0420 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 140662538042551028265 | 10.988 ns | 0.0404 ns | 0.0378 ns | -         |
 |                       |                       |           |           |           |           |
-| ISO/IEC 706 MOD 11-2  | 140                   | 2.235 ns  | 0.0176 ns | 0.0165 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662                | 3.839 ns  | 0.0250 ns | 0.0234 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662538             | 4.636 ns  | 0.0240 ns | 0.0200 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662538042          | 5.603 ns  | 0.0362 ns | 0.0321 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662538042551       | 6.611 ns  | 0.0755 ns | 0.0707 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662538042551028    | 7.308 ns  | 0.0351 ns | 0.0329 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662538042551028265 | 8.910 ns  | 0.0669 ns | 0.0626 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140                   | 2.235 ns  | 0.0176 ns | 0.0165 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662                | 3.839 ns  | 0.0250 ns | 0.0234 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662538             | 4.636 ns  | 0.0240 ns | 0.0200 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662538042          | 5.603 ns  | 0.0362 ns | 0.0321 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662538042551       | 6.611 ns  | 0.0755 ns | 0.0707 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662538042551028    | 7.308 ns  | 0.0351 ns | 0.0329 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662538042551028265 | 8.910 ns  | 0.0669 ns | 0.0626 ns | -         |
 |                       |                       |           |           |           |           |
-| ISO/IEC 706 MOD 97-10 | 140                   | 2.926 ns  | 0.0236 ns | 0.0221 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 140662                | 4.230 ns  | 0.0289 ns | 0.0270 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 140662538             | 6.013 ns  | 0.0216 ns | 0.0202 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 140662538042          | 7.501 ns  | 0.0379 ns | 0.0336 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 140662538042551       | 9.122 ns  | 0.0407 ns | 0.0361 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 140662538042551028    | 11.271 ns | 0.0390 ns | 0.0364 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 140662538042551028265 | 13.185 ns | 0.0484 ns | 0.0429 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140                   | 2.926 ns  | 0.0236 ns | 0.0221 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140662                | 4.230 ns  | 0.0289 ns | 0.0270 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140662538             | 6.013 ns  | 0.0216 ns | 0.0202 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140662538042          | 7.501 ns  | 0.0379 ns | 0.0336 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140662538042551       | 9.122 ns  | 0.0407 ns | 0.0361 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140662538042551028    | 11.271 ns | 0.0390 ns | 0.0364 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 140662538042551028265 | 13.185 ns | 0.0484 ns | 0.0429 ns | -         |
 |                       |                       |           |           |           |           |
 | Luhn                  | 140                   | 2.739 ns  | 0.0284 ns | 0.0265 ns | -         |
 | Luhn                  | 140662                | 4.375 ns  | 0.0256 ns | 0.0227 ns | -         |
@@ -2066,29 +2066,29 @@ benchmarks do not cover lengths greater than 10.
 | Damm                  | 1406625380425510280           | 14.888 ns | 0.1275 ns | 0.1130 ns | -         |
 | Damm                  | 1406625380425510282654        | 17.861 ns | 0.1244 ns | 0.1103 ns | -         |
 |                       |                               |           |           |           |           |
-| ISO/IEC 706 MOD 11,10 | 1409                          | 2.482 ns  | 0.0221 ns | 0.0196 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 1406623                       | 4.196 ns  | 0.0318 ns | 0.0297 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 1406625381                    | 5.715 ns  | 0.0421 ns | 0.0394 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 1406625380426                 | 6.553 ns  | 0.0593 ns | 0.0526 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 1406625380425514              | 8.079 ns  | 0.1089 ns | 0.0909 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 1406625380425510286           | 9.670 ns  | 0.1054 ns | 0.0934 ns | -         |
-| ISO/IEC 706 MOD 11,10 | 1406625380425510282657        | 11.182 ns | 0.0617 ns | 0.0577 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1409                          | 2.482 ns  | 0.0221 ns | 0.0196 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1406623                       | 4.196 ns  | 0.0318 ns | 0.0297 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1406625381                    | 5.715 ns  | 0.0421 ns | 0.0394 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1406625380426                 | 6.553 ns  | 0.0593 ns | 0.0526 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1406625380425514              | 8.079 ns  | 0.1089 ns | 0.0909 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1406625380425510286           | 9.670 ns  | 0.1054 ns | 0.0934 ns | -         |
+| ISO/IECÂ 706 MODÂ 11,10 | 1406625380425510282657        | 11.182 ns | 0.0617 ns | 0.0577 ns | -         |
 |                       |                               |           |           |           |           |
-| ISO/IEC 706 MOD 11-2  | 140X                          | 2.074 ns  | 0.0171 ns | 0.0152 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 1406628                       | 3.803 ns  | 0.0240 ns | 0.0213 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 1406625380                    | 4.420 ns  | 0.0263 ns | 0.0246 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 1406625380426                 | 5.091 ns  | 0.0302 ns | 0.0282 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 1406625380425511              | 5.880 ns  | 0.0254 ns | 0.0225 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 140662538042551028X           | 6.881 ns  | 0.0434 ns | 0.0385 ns | -         |
-| ISO/IEC 706 MOD 11-2  | 1406625380425510282651        | 7.915 ns  | 0.0558 ns | 0.0466 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140X                          | 2.074 ns  | 0.0171 ns | 0.0152 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 1406628                       | 3.803 ns  | 0.0240 ns | 0.0213 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 1406625380                    | 4.420 ns  | 0.0263 ns | 0.0246 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 1406625380426                 | 5.091 ns  | 0.0302 ns | 0.0282 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 1406625380425511              | 5.880 ns  | 0.0254 ns | 0.0225 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 140662538042551028X           | 6.881 ns  | 0.0434 ns | 0.0385 ns | -         |
+| ISO/IECÂ 706Â MOD 11-2  | 1406625380425510282651        | 7.915 ns  | 0.0558 ns | 0.0466 ns | -         |
 |                       |                               |           |           |           |           |
-| ISO/IEC 706 MOD 97-10 | 14066                         | 2.411 ns  | 0.0131 ns | 0.0122 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 14066262                      | 4.086 ns  | 0.0298 ns | 0.0264 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 14066253823                   | 5.394 ns  | 0.0314 ns | 0.0294 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 14066253804250                | 6.914 ns  | 0.0428 ns | 0.0380 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 14066253804255112             | 8.808 ns  | 0.0543 ns | 0.0508 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 14066253804255102853          | 10.441 ns | 0.0491 ns | 0.0460 ns | -         |
-| ISO/IEC 706 MOD 97-10 | 14066253804255102826587       | 12.202 ns | 0.0511 ns | 0.0478 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066                         | 2.411 ns  | 0.0131 ns | 0.0122 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066262                      | 4.086 ns  | 0.0298 ns | 0.0264 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066253823                   | 5.394 ns  | 0.0314 ns | 0.0294 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066253804250                | 6.914 ns  | 0.0428 ns | 0.0380 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066253804255112             | 8.808 ns  | 0.0543 ns | 0.0508 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066253804255102853          | 10.441 ns | 0.0491 ns | 0.0460 ns | -         |
+| ISO/IECÂ 706 MODÂ 97-10 | 14066253804255102826587       | 12.202 ns | 0.0511 ns | 0.0478 ns | -         |
 |                       |                               |           |           |           |           |
 | Luhn                  | 1404                          | 3.544 ns  | 0.0239 ns | 0.0224 ns | -         |
 | Luhn                  | 1406628                       | 4.607 ns  | 0.0323 ns | 0.0286 ns | -         |
@@ -2596,8 +2596,12 @@ Performance increases for:
 
 Classes/methods marked as Obsolete:
 
+CheckDigits.Net.GeneralAlgorithms.NcdAlgorithm.MapCharacter method
+CheckDigits.Net.LineSeparator (entire class)
+CheckDigits.Net.LineSeparatorExtensions (entire class)
 CheckDigits.Net.Utility.Chars (entire class)
 CheckDigits.Net.Utility.ExtensionMethods (entire class)
+CheckDigits.Net.ValueSpecificAlgorithms.CusipAlgorithm.MapCharacter method
 CheckDigits.Net.ValueSpecificAlgorithms.Icao9303Helpers (entire class)
 CheckDigits.Net.ValueSpecificAlgorithms.Iso6346Algorithm.MapCharacter method
 CheckDigits.Net.ValueSpecificAlgorithms.VinAlgorithm.MapCharacter method

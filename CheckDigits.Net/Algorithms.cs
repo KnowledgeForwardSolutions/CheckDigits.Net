@@ -1,4 +1,7 @@
-﻿// Ignore Spelling: Aba Cusip Damm Figi Iban Icao Isan Isin Luhn Ncd Nhs Npi Rtn Sedol Verhoeff Vin
+// Ignore Spelling: Aba Cusip Damm Figi Iban Icao Isan Isin Luhn Ncd Nhs Npi Rtn Sedol Verhoeff Vin
+
+#pragma warning disable IDE1006 // Naming Styles
+#pragma warning disable SA1623 // Property summary documentation should match accessors
 
 namespace CheckDigits.Net;
 
@@ -119,13 +122,13 @@ public static class Algorithms
      new(() => new VinAlgorithm());
 
    /// <summary>
-   ///   American Bankers Association (ABA) Routing Transit Number (RTN) 
+   ///   American Bankers Association (ABA) Routing Transit Number (RTN)
    ///   algorithm.
    /// </summary>
    public static ICheckDigitAlgorithm AbaRtn => _abaRtn.Value;
 
    /// <summary>
-   ///   American Bankers Association (ABA) Routing Transit Number (RTN) 
+   ///   American Bankers Association (ABA) Routing Transit Number (RTN)
    ///   algorithm.
    /// </summary>
    public static IDoubleCheckDigitAlgorithm AlphanumericMod97_10 => _alphanumericMod97_10.Value;

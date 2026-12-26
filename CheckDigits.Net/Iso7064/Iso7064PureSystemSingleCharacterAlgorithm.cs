@@ -1,26 +1,28 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
-///   Generic ISO/IEC 7064 pure system algorithm (i.e. an algorithm that uses a 
+///   Generic ISO/IEC 7064 pure system algorithm (i.e. an algorithm that uses a
 ///   single modulus) that generates a single check character.
 /// </summary>
 /// <remarks>
 ///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> and can
 ///   validate values that contain non-check digit characters (such as spaces or
-///   dashes included for human readability) when used with an 
+///   dashes included for human readability) when used with an
 ///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///   character is never masked.
 /// </remarks>
 public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
 {
+   private const Int32 ValidateMinLength = 2;
+
    private readonly ISupplementalCharacterAlphabet _alphabet;
    private readonly Int32 _modulus;
    private readonly Int32 _radix;
    private readonly Int32 _reduceThreshold;
-   private const Int32 _validateMinLength = 2;
 
    /// <summary>
-   ///   Initialize a new <see cref="Iso7064PureSystemSingleCharacterAlgorithm"/>.
+   ///   Initializes a new instance of the
+   ///   <see cref="Iso7064PureSystemSingleCharacterAlgorithm"/> class.
    /// </summary>
    /// <param name="algorithmName">
    ///   The algorithm name.
@@ -35,7 +37,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
    ///   The base of the geometric progression used by the algorithm.
    /// </param>
    /// <param name="alphabet">
-   ///   <see cref="ISupplementalCharacterAlphabet"/> used to map characters to 
+   ///   <see cref="ISupplementalCharacterAlphabet"/> used to map characters to
    ///   their integer equivalents and vice versa.
    /// </param>
    /// <exception cref="ArgumentNullException">
@@ -48,8 +50,8 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
    /// <exception cref="ArgumentException">
    ///   <paramref name="algorithmName"/> is <see cref="String.Empty"/> or all
    ///   whitespace characters.
-   ///   - or. 
-   ///   <paramref name="algorithmDescription"/> is <see cref="String.Empty"/> 
+   ///   - or -
+   ///   <paramref name="algorithmDescription"/> is <see cref="String.Empty"/>
    ///   or all whitespace characters.
    /// </exception>
    /// <exception cref="ArgumentOutOfRangeException">
@@ -69,19 +71,23 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
       {
          throw new ArgumentException(Resources.AlgorithmNameIsEmptyMessage, nameof(algorithmName));
       }
+
       _ = algorithmDescription ?? throw new ArgumentNullException(nameof(algorithmDescription), Resources.AlgorithmDescriptionIsEmptyMessage);
       if (String.IsNullOrWhiteSpace(algorithmDescription))
       {
          throw new ArgumentException(Resources.AlgorithmDescriptionIsEmptyMessage, nameof(algorithmDescription));
       }
+
       if (modulus < 2)
       {
          throw new ArgumentOutOfRangeException(nameof(modulus), modulus, Resources.Iso7064ModulusOutOfRange);
       }
+
       if (radix < 2)
       {
          throw new ArgumentOutOfRangeException(nameof(radix), radix, Resources.Iso7064RadixOutOfRange);
       }
+
       _ = alphabet ?? throw new ArgumentNullException(nameof(alphabet), Resources.Iso7064AlphabetIsNull);
 
       AlgorithmName = algorithmName;
@@ -117,6 +123,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
          {
             return false;
          }
+
          sum = (sum + num) * _radix;
          if (sum >= _reduceThreshold)
          {
@@ -134,7 +141,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -149,6 +156,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
          {
             return false;
          }
+
          sum = (sum + num) * _radix;
          if (sum >= _reduceThreshold)
          {
@@ -174,6 +182,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -189,18 +198,22 @@ public class Iso7064PureSystemSingleCharacterAlgorithm : ISingleCheckDigitAlgori
          {
             continue;
          }
+
          num = _alphabet.CharacterToInteger(value[index]);
          if (num == -1)
          {
             return false;
          }
+
          sum = (sum + num) * _radix;
          if (sum >= _reduceThreshold)
          {
             sum %= _modulus;
          }
+
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;

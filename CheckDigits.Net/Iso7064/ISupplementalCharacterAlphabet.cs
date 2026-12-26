@@ -1,8 +1,8 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
-///   Defines the alphabet used by a generic ISO/IEC 7064 algorithm that requires
-///   a supplemental check character.
+///   Defines the alphabet used by a generic ISO/IEC 7064 algorithm that
+///   requires a supplemental check character.
 /// </summary>
 /// <remarks>
 ///   A supplemental check character is an extra character that can only appear
@@ -20,7 +20,7 @@ public interface ISupplementalCharacterAlphabet : IAlphabet
    ///   The character to convert.
    /// </param>
    /// <returns>
-   ///   The integer equivalent of <paramref name="ch"/> or -1 if 
+   ///   The integer equivalent of <paramref name="ch"/> or -1 if
    ///   <paramref name="ch"/> is not a valid character.
    /// </returns>
    Int32 CheckCharacterToInteger(Char ch);

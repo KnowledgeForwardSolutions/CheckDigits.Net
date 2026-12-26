@@ -1,61 +1,57 @@
-﻿#pragma warning disable IDE0022 // Use expression body for method
-//#pragma warning disable IDE0059 // Unnecessary assignment of a value
-#pragma warning disable IDE0060 // Remove unused parameter if it is not part of shipped public API
-
 namespace CheckDigits.Net.Tests.Benchmarks;
 
-//[SimpleJob(RuntimeMoniker.Net80, baseline: true)]
-//[SimpleJob(RuntimeMoniker.Net10_0)]
+// [SimpleJob(RuntimeMoniker.Net80, baseline: true)]
+// [SimpleJob(RuntimeMoniker.Net10_0)]
 [MemoryDiagnoser]
 public class ValueSpecificAlgorithmBenchmarks
 {
    public static IEnumerable<Object[]> TryCalculateCheckDigitArguments()
    {
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y" ];
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SX" ];
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0" ];
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3S" ];
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3SC4I" ];
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3SC4IHYQ" ];
-      yield return [ Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3SC4IHYQF4M" ];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y"];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SX"];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0"];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3S"];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3SC4I"];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3SC4IHYQ"];
+      yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SXRC0O3SC4IHYQF4M"];
 
-      //yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "US037833100"];
-      //yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "AU0000XVGZA"];
-      //yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "GB000263494"];
+      // yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "US037833100"];
+      // yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "AU0000XVGZA"];
+      // yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "GB000263494"];
 
-      //yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "CSQU305438"];
-      //yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "TOLU473478"];
-      //yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "MSKU907032"];
+      // yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "CSQU305438"];
+      // yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "TOLU473478"];
+      // yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "MSKU907032"];
 
-      //yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1M8GDM9A_KP042788"];
-      //yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1G8ZG127_WZ157259"];
-      //yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1HGEM212_2L047875"];
+      // yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1M8GDM9A_KP042788"];
+      // yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1G8ZG127_WZ157259"];
+      // yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1HGEM212_2L047875"];
    }
 
    public static IEnumerable<Object[]> TryCalculateCheckDigitsArguments()
    {
-      yield return [ Algorithms.Iban, Algorithms.Iban.AlgorithmName, "BE00096123456769" ];
-      yield return [ Algorithms.Iban, Algorithms.Iban.AlgorithmName, "GB00WEST12345698765432" ];
-      yield return [ Algorithms.Iban, Algorithms.Iban.AlgorithmName, "SC00MCBL01031234567890123456USD" ];
+      yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "BE00096123456769"];
+      yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "GB00WEST12345698765432"];
+      yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "SC00MCBL01031234567890123456USD"];
    }
 
    public static IEnumerable<Object[]> ValidateArguments()
    {
-      //yield return [Algorithms.AbaRtn, Algorithms.AbaRtn.AlgorithmName, "111000025"];
-      //yield return [Algorithms.AbaRtn, Algorithms.AbaRtn.AlgorithmName, "122235821"];
-      //yield return [Algorithms.AbaRtn, Algorithms.AbaRtn.AlgorithmName, "325081403"];
+      // yield return [Algorithms.AbaRtn, Algorithms.AbaRtn.AlgorithmName, "111000025"];
+      // yield return [Algorithms.AbaRtn, Algorithms.AbaRtn.AlgorithmName, "122235821"];
+      // yield return [Algorithms.AbaRtn, Algorithms.AbaRtn.AlgorithmName, "325081403"];
 
-      //yield return [Algorithms.Cusip, Algorithms.Cusip.AlgorithmName, "037833100"];
-      //yield return [Algorithms.Cusip, Algorithms.Cusip.AlgorithmName, "38143VAA7"];
-      //yield return [Algorithms.Cusip, Algorithms.Cusip.AlgorithmName, "91282CJL6"];
+      // yield return [Algorithms.Cusip, Algorithms.Cusip.AlgorithmName, "037833100"];
+      // yield return [Algorithms.Cusip, Algorithms.Cusip.AlgorithmName, "38143VAA7"];
+      // yield return [Algorithms.Cusip, Algorithms.Cusip.AlgorithmName, "91282CJL6"];
 
-      //yield return [Algorithms.Figi, Algorithms.Figi.AlgorithmName, "BBG000B9Y5X2"];
-      //yield return [Algorithms.Figi, Algorithms.Figi.AlgorithmName, "BBG111111160"];
-      //yield return [Algorithms.Figi, Algorithms.Figi.AlgorithmName, "BBGZYXWVTSR7"];
+      // yield return [Algorithms.Figi, Algorithms.Figi.AlgorithmName, "BBG000B9Y5X2"];
+      // yield return [Algorithms.Figi, Algorithms.Figi.AlgorithmName, "BBG111111160"];
+      // yield return [Algorithms.Figi, Algorithms.Figi.AlgorithmName, "BBGZYXWVTSR7"];
 
-      //yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "BE71096123456769"];
-      //yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "GB82WEST12345698765432"];
-      //yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "SC74MCBL01031234567890123456USD"];
+      // yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "BE71096123456769"];
+      // yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "GB82WEST12345698765432"];
+      // yield return [Algorithms.Iban, Algorithms.Iban.AlgorithmName, "SC74MCBL01031234567890123456USD"];
 
       yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y5"];
       yield return [Algorithms.Icao9303, Algorithms.Icao9303.AlgorithmName, "U7Y8SX8"];
@@ -81,72 +77,73 @@ public class ValueSpecificAlgorithmBenchmarks
       yield return [Algorithms.Icao9303SizeTD3, Algorithms.Icao9303SizeTD3.AlgorithmName, "P<UTOQWERTY<<ASDF<<<<<<<<<<<<<<<<<<<<<<<<<<<\r\nQ123987655UTO3311226F2010201<<<<<<<<<<<<<<06"];
       yield return [Algorithms.Icao9303SizeTD3, Algorithms.Icao9303SizeTD3.AlgorithmName, "P<UTOSKYWALKER<<LUKE<<<<<<<<<<<<<<<<<<<<<<<<\nSTARWARS45UTO7705256M2405252HAN<SHOT<FIRST78"];
 
-      //      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "D02C42E954183EE2Q1291C8AEO"];
-      //      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "C594660A8B2E5D22X6DDA3272E"];
-      //      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "E9530C32BC0EE83B269867B20F"];
+      // yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "D02C42E954183EE2Q1291C8AEO"];
+      // yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "C594660A8B2E5D22X6DDA3272E"];
+      // yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "E9530C32BC0EE83B269867B20F"];
 
-      //      yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "CSQU3054383"];
-      //      yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "TOLU4734787"];
-      //      yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "MSKU9070323"];
+      // yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "CSQU3054383"];
+      // yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "TOLU4734787"];
+      // yield return [Algorithms.Iso6346, Algorithms.Iso6346.AlgorithmName, "MSKU9070323"];
 
-      //      yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "US0378331005"];
-      //      yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "AU0000XVGZA3"];
+      // yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "US0378331005"];
+      // yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "AU0000XVGZA3"];
       //      yield return [Algorithms.Isin, Algorithms.Isin.AlgorithmName, "GB0002634946"];
 
-      //#pragma warning disable CS0618 // Type or member is obsolete
-      //      yield return [Algorithms.Nhs, Algorithms.Nhs.AlgorithmName, "9434765919"];
-      //      yield return [Algorithms.Nhs, Algorithms.Nhs.AlgorithmName, "4505577104"];
-      //      yield return [Algorithms.Nhs, Algorithms.Nhs.AlgorithmName, "5301194917"];
-      //#pragma warning restore CS0618 // Type or member is obsolete
+      // #pragma warning disable CS0618 // Type or member is obsolete
+      // yield return [Algorithms.Nhs, Algorithms.Nhs.AlgorithmName, "9434765919"];
+      // yield return [Algorithms.Nhs, Algorithms.Nhs.AlgorithmName, "4505577104"];
+      // yield return [Algorithms.Nhs, Algorithms.Nhs.AlgorithmName, "5301194917"];
+      // #pragma warning restore CS0618 // Type or member is obsolete
 
-      //      yield return [Algorithms.Npi, Algorithms.Npi.AlgorithmName, "1234567893"];
-      //      yield return [Algorithms.Npi, Algorithms.Npi.AlgorithmName, "1245319599"];
-      //      yield return [Algorithms.Npi, Algorithms.Npi.AlgorithmName, "1122337797"];
+      // yield return [Algorithms.Npi, Algorithms.Npi.AlgorithmName, "1234567893"];
+      // yield return [Algorithms.Npi, Algorithms.Npi.AlgorithmName, "1245319599"];
+      // yield return [Algorithms.Npi, Algorithms.Npi.AlgorithmName, "1122337797"];
 
-      //      yield return [Algorithms.Sedol, Algorithms.Sedol.AlgorithmName, "3134865"];
-      //      yield return [Algorithms.Sedol, Algorithms.Sedol.AlgorithmName, "B0YQ5W0"];
-      //      yield return [Algorithms.Sedol, Algorithms.Sedol.AlgorithmName, "BRDVMH9"];
+      // yield return [Algorithms.Sedol, Algorithms.Sedol.AlgorithmName, "3134865"];
+      // yield return [Algorithms.Sedol, Algorithms.Sedol.AlgorithmName, "B0YQ5W0"];
+      // yield return [Algorithms.Sedol, Algorithms.Sedol.AlgorithmName, "BRDVMH9"];
 
-      //      yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1M8GDM9AXKP042788"];
-      //      yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1G8ZG127XWZ157259"];
-      //      yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1HGEM21292L047875"];
+      // yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1M8GDM9AXKP042788"];
+      // yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1G8ZG127XWZ157259"];
+      // yield return [Algorithms.Vin, Algorithms.Vin.AlgorithmName, "1HGEM21292L047875"];
    }
 
    public static IEnumerable<Object[]> ValidateFormattedArguments()
    {
-      yield return [ Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN D02C-42E9-5418-3EE2-Q" ];
-      yield return [ Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN C594-660A-8B2E-5D22-X" ];
-      yield return [ Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN E953-0C32-BC0E-E83B-2" ];
-      yield return [ Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN D02C-42E9-5418-3EE2-Q-1291-C8AE-O" ];
-      yield return [ Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN C594-660A-8B2E-5D22-X-6DDA-3272-E" ];
-      yield return [ Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN E953-0C32-BC0E-E83B-2-6986-7B20-F" ];
+      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN D02C-42E9-5418-3EE2-Q"];
+      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN C594-660A-8B2E-5D22-X"];
+      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN E953-0C32-BC0E-E83B-2"];
+      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN D02C-42E9-5418-3EE2-Q-1291-C8AE-O"];
+      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN C594-660A-8B2E-5D22-X-6DDA-3272-E"];
+      yield return [Algorithms.Isan, Algorithms.Isan.AlgorithmName, "ISAN E953-0C32-BC0E-E83B-2-6986-7B20-F"];
    }
 
    [Benchmark]
    [ArgumentsSource(nameof(TryCalculateCheckDigitArguments))]
    public void TryCalculateCheckDigit(ISingleCheckDigitAlgorithm algorithm, String name, String value)
    {
-      algorithm.TryCalculateCheckDigit(value, out var checkDigit);
+      _ = algorithm.TryCalculateCheckDigit(value, out var _);
    }
 
-   //[Benchmark]
-   //[ArgumentsSource(nameof(TryCalculateCheckDigitsArguments))]
-   //public void TryCalculateCheckDigits(IDoubleCheckDigitAlgorithm algorithm, String name, String value)
-   //{
-   //   algorithm.TryCalculateCheckDigits(value, out var first, out var second);
-   //}
+   // [Benchmark]
+   // [ArgumentsSource(nameof(TryCalculateCheckDigitsArguments))]
+   // public void TryCalculateCheckDigits(IDoubleCheckDigitAlgorithm algorithm, String name, String value)
+   // {
+   //    algorithm.TryCalculateCheckDigits(value, out var first, out var second);
+   // }
 
    [Benchmark]
+#pragma warning restore SA1512 // Single-line comments should not be followed by blank line
    [ArgumentsSource(nameof(ValidateArguments))]
    public void Validate(ICheckDigitAlgorithm algorithm, String name, String value)
    {
-      algorithm.Validate(value);
+      _ = algorithm.Validate(value);
    }
 
-   //[Benchmark]
-   //[ArgumentsSource(nameof(ValidateFormattedArguments))]
-   //public void ValidateFormatted(IsanAlgorithm algorithm, String name, String value)
-   //{
-   //   algorithm.ValidateFormatted(value);
-   //}
+   // [Benchmark]
+   // [ArgumentsSource(nameof(ValidateFormattedArguments))]
+   // public void ValidateFormatted(IsanAlgorithm algorithm, String name, String value)
+   // {
+   //    algorithm.ValidateFormatted(value);
+   // }
 }

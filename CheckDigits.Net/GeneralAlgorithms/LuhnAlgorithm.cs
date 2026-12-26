@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Luhn
+// Ignore Spelling: Luhn
 
 namespace CheckDigits.Net.GeneralAlgorithms;
 
@@ -14,26 +14,26 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 ///   <para>
-///      Will detect all single-digit transcription errors and most two digit 
-///      transpositions of adjacent digits (except 09 &lt;-&gt; 90). Will detect 
-///      most twin errors (i.e. 11 &lt;-&gt; 44) except 22 &lt;-&gt; 55,  
+///      Will detect all single-digit transcription errors and most two digit
+///      transpositions of adjacent digits (except 09 &lt;-&gt; 90). Will detect
+///      most twin errors (i.e. 11 &lt;-&gt; 44) except 22 &lt;-&gt; 55,
 ///      33 &lt;-&gt; 66  and 44 &lt;-&gt; 77.
 ///   </para>
 ///   <para>
-///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///      and can validate values that contain non-check digit characters (such 
-///      as spaces or dashes included for human readability) when used with an 
-///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///      and can validate values that contain non-check digit characters (such
+///      as spaces or dashes included for human readability) when used with an
+///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///      character is never masked.
 ///   </para>
 /// </remarks>
 public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
 {
-   private const Int32 _validateMinLength = 2;
+   private const Int32 ValidateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.LuhnAlgorithmDescription;
@@ -59,12 +59,14 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          {
             return false;
          }
+
          var digit = ch.MapAsciiDigit();
          sum += oddPosition
             ? digit.LuhnDoubledOddPositionInteger()
             : digit;
          oddPosition = !oddPosition;
       }
+
       var mod = 10 - (sum % 10);
       checkDigit = mod == 10 ? Chars.DigitZero : mod.ToAsciiDigit();
 
@@ -74,7 +76,7 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -88,12 +90,14 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          {
             return false;
          }
+
          var digit = ch.MapAsciiDigit();
-         sum += oddPosition 
+         sum += oddPosition
             ? digit > 4 ? (digit * 2) - 9 : digit * 2
             : digit;
          oddPosition = !oddPosition;
       }
+
       var checkDigit = (10 - (sum % 10)) % 10;
 
       return value[^1].MapAsciiDigit() == checkDigit;
@@ -106,6 +110,7 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -120,11 +125,13 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          {
             continue;
          }
+
          var ch = value[index];
          if (!ch.IsAsciiDigit())
          {
             return false;
          }
+
          var digit = ch.MapAsciiDigit();
          sum += oddPosition
             ? digit > 4 ? (digit * 2) - 9 : digit * 2
@@ -132,10 +139,12 @@ public sealed class LuhnAlgorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigi
          oddPosition = !oddPosition;
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
       }
+
       var checkDigit = (10 - (sum % 10)) % 10;
 
       return value[^1].MapAsciiDigit() == checkDigit;

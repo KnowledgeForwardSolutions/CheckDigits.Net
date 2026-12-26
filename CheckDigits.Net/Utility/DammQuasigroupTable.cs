@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Damm, Quasigroup
+// Ignore Spelling: Damm, Quasigroup
 
 namespace CheckDigits.Net.Utility;
 
@@ -29,8 +29,8 @@ public sealed class DammQuasigroupTable : ITwoDimensionalLookupTable
    private DammQuasigroupTable() { }
 
    /// <summary>
-   ///   Reference to the single instance of the 
-   ///   <see cref="DammQuasigroupTable"/>
+   ///   Gets a reference to the single instance of the
+   ///   <see cref="DammQuasigroupTable"/>.
    /// </summary>
    public static DammQuasigroupTable Instance => _lazy.Value;
 

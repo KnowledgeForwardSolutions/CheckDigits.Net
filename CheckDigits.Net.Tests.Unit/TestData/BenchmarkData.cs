@@ -1,5 +1,6 @@
-﻿// Ignore Spelling: Isan Noid
+// Ignore Spelling: Isan Noid
 
+using System.Globalization;
 using System.Text;
 
 namespace CheckDigits.Net.Tests.Unit.TestData;
@@ -21,8 +22,8 @@ public class BenchmarkData
    public void BenchmarkData_GenerateNumericData()
    {
       var numericData = String.Concat(Enumerable.Range(0, 26)
-         .Select(x => Random.Shared.Next(0, 9).ToString()));
-         
+         .Select(x => Random.Shared.Next(0, 9).ToString(CultureInfo.InvariantCulture.NumberFormat)));
+
       _outputHelper.WriteLine(numericData);
 
       // 14066253804255102826542671
@@ -103,7 +104,7 @@ public class BenchmarkData
          Algorithms.Modulus10_1,
          Algorithms.Modulus10_2,
          Algorithms.Modulus10_13,
-         Algorithms.Verhoeff
+         Algorithms.Verhoeff,
       };
 
       String details;

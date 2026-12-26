@@ -1,56 +1,60 @@
-﻿// Ignore Spelling: Icao Mrz Crlf
+// Ignore Spelling: Icao Mrz Crlf
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
 public class Icao9303MachineReadableVisaAlgorithmTests
 {
+   // Example MRZ from https://www.icao.int/publications/Documents/9303_p7_cons_en.pdf
+   // private const String _fmtAMrzFirstLine = "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
+   // private const String _fmtAMrzSecondLine = "L898902C<3UTO6908061F9406236ZE184226B<<<<<<<";
+   // private const String _fmtBMrzFirstLine = "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<";
+   // private const String _fmtBMrzSecondLine = "L898902C<3UTO6908061F9406236ZE184226";
+
+   private const String FmtANameField = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
+   private const String FmtBNameField = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<<";
+
+   private const String FmtAOptionalDataField = "ZE184226B<<<<<<<";
+   private const String FmtBOptionalDataField = "ZE184226";
+
+   private const String LineSeparatorNone = "";
+   private const String LineSeparatorCrlf = "\r\n";
+   private const String LineSeparatorLf = "\n";
+
    private readonly Icao9303MachineReadableVisaAlgorithm _sut = new();
 
-   // Example MRZ from https://www.icao.int/publications/Documents/9303_p7_cons_en.pdf
-   private const String _fmtAMrzFirstLine = "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
-   private const String _fmtAMrzSecondLine = "L898902C<3UTO6908061F9406236ZE184226B<<<<<<<";
-   private const String _fmtBMrzFirstLine = "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<";
-   private const String _fmtBMrzSecondLine = "L898902C<3UTO6908061F9406236ZE184226";
-
-   private const String _fmtANameField = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
-   private const String _fmtBNameField = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<<";
-
-   private const String _fmtAOptionalDataField = "ZE184226B<<<<<<<";
-   private const String _fmtBOptionalDataField = "ZE184226";
-
-   private const String _lineSeparatorNone = "";
-   private const String _lineSeparatorCrlf = "\r\n";
-   private const String _lineSeparatorLf = "\n";
-
+#pragma warning disable SA1602 // Enumeration items should be documented
+#pragma warning disable SA1136 // Enum values should be on separate lines
    public enum MrzFormat { A, B }
+   #pragma warning restore SA1136 // Enum values should be on separate lines
+   #pragma warning restore SA1602 // Enumeration items should be documented
 
 #pragma warning disable CS8524 // The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value.
    private static String GetNameField(MrzFormat format)
       => format switch
       {
-         MrzFormat.A => _fmtANameField,
-         MrzFormat.B => _fmtBNameField,
+         MrzFormat.A => FmtANameField,
+         MrzFormat.B => FmtBNameField,
       };
 
    private static String GetOptionalDataField(MrzFormat format)
       => format switch
       {
-         MrzFormat.A => _fmtAOptionalDataField,
-         MrzFormat.B => _fmtBOptionalDataField,
+         MrzFormat.A => FmtAOptionalDataField,
+         MrzFormat.B => FmtBOptionalDataField,
       };
 #pragma warning restore CS8524 // The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value.
 
    private static String GetTestValue(
       String documentType = "V<",
       String issuingState = "UTO",
-      String name = _fmtANameField,
-      String lineSeparator = _lineSeparatorNone,
+      String name = FmtANameField,
+      String lineSeparator = LineSeparatorNone,
       String documentNumber = "D231458907",              // 9 alphanumeric characters + 1 check digit
       String nationality = "UTO",
       String dateOfBirth = "7408122",                    // 6 digit characters + 1 check digit
       String sex = "F",
       String dateOfExpiry = "1204159",                   // 6 digit characters + 1 check digit
-      String optionalData = _fmtAOptionalDataField)
+      String optionalData = FmtAOptionalDataField)
       => $"{documentType}{issuingState}{name}" +
          lineSeparator +
          $"{documentNumber}{nationality}{dateOfBirth}{sex}{dateOfExpiry}{optionalData}";
@@ -59,7 +63,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       MrzFormat format = MrzFormat.A,
       String documentType = "V<",
       String issuingState = "UTO",
-      String lineSeparator = _lineSeparatorNone,
+      String lineSeparator = LineSeparatorNone,
       String documentNumber = "D231458907",              // 9 alphanumeric characters + 1 check digit
       String nationality = "UTO",
       String dateOfBirth = "7408122",                    // 6 digit characters + 1 check digit
@@ -102,10 +106,10 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       => _sut.Validate(String.Empty).Should().BeFalse();
 
    [Theory]
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", _lineSeparatorNone, _fmtAOptionalDataField)]      // Name -1 char and default line separator = total length 87
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<<", _lineSeparatorNone, _fmtAOptionalDataField)]    // Name -1 char and default line separator = total length 91
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", _lineSeparatorNone, _fmtBOptionalDataField)]              // Name -1 char and default line separator = total length 71
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<", _lineSeparatorNone, _fmtBOptionalDataField)]            // Name -1 char and default line separator = total length 95
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", LineSeparatorNone, FmtAOptionalDataField)]      // Name -1 char and default line separator = total length 87
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<<", LineSeparatorNone, FmtAOptionalDataField)]    // Name -1 char and default line separator = total length 91
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", LineSeparatorNone, FmtBOptionalDataField)]              // Name -1 char and default line separator = total length 71
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<", LineSeparatorNone, FmtBOptionalDataField)]            // Name -1 char and default line separator = total length 95
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnFalse_WhenValueIsInvalidLength(
       String name,
       String lineSeparator,
@@ -119,12 +123,12 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, _lineSeparatorNone)]
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf)]
-   [InlineData(MrzFormat.A, _lineSeparatorLf)]
-   [InlineData(MrzFormat.B, _lineSeparatorNone)]
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf)]
-   [InlineData(MrzFormat.B, _lineSeparatorLf)]
+   [InlineData(MrzFormat.A, LineSeparatorNone)]
+   [InlineData(MrzFormat.A, LineSeparatorCrlf)]
+   [InlineData(MrzFormat.A, LineSeparatorLf)]
+   [InlineData(MrzFormat.B, LineSeparatorNone)]
+   [InlineData(MrzFormat.B, LineSeparatorCrlf)]
+   [InlineData(MrzFormat.B, LineSeparatorLf)]
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnTrue_WhenLineSeparatorIsValid(
       MrzFormat format,
       String lineSeparator)
@@ -157,15 +161,15 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   // Test data for edge cases where separator validation cannot detect certain 
-   // issues due to length ambiguity. For example, when the first line is 
-   // shortened by exactly one character, a CRLF separator's LF character falls 
-   // at the position where an LF-only separator would be expected, making the 
+   // Test data for edge cases where separator validation cannot detect certain
+   // issues due to length ambiguity. For example, when the first line is
+   // shortened by exactly one character, a CRLF separator's LF character falls
+   // at the position where an LF-only separator would be expected, making the
    // error undetectable by length validation alone.
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", _lineSeparatorCrlf, _fmtAOptionalDataField)]      // Length indicates Lf only and Lf falls in correct position
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", _lineSeparatorLf, _fmtAOptionalDataField)]        // Length indicates no separator so separator chars not checked
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", _lineSeparatorCrlf, _fmtBOptionalDataField)]              // Length indicates Lf only and Lf falls in correct position
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", _lineSeparatorLf, _fmtBOptionalDataField)]                // Length indicates no separator so separator chars not checked
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", LineSeparatorCrlf, FmtAOptionalDataField)]      // Length indicates Lf only and Lf falls in correct position
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", LineSeparatorLf, FmtAOptionalDataField)]        // Length indicates no separator so separator chars not checked
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", LineSeparatorCrlf, FmtBOptionalDataField)]              // Length indicates Lf only and Lf falls in correct position
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", LineSeparatorLf, FmtBOptionalDataField)]                // Length indicates no separator so separator chars not checked
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnTrue_WhenUndetectableInvalidSeparator(
       String name,
       String lineSeparator,
@@ -224,7 +228,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          documentNumber: documentNumber);
 
       // Act/assert.
@@ -233,29 +237,29 @@ public class Icao9303MachineReadableVisaAlgorithmTests
 
    [Theory]
    // Document number field
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "1000000007", "0000000", "0000000")]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "0100000003", "0000000", "0000000")]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "0010000001", "0000000", "0000000")]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "0001000007", "0000000", "0000000")]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "0000100003", "0000000", "0000000")]
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "0000010001", "0000000", "0000000")]  
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "0000001007", "0000000", "0000000")]  
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "0000000103", "0000000", "0000000")]  
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "0000000011", "0000000", "0000000")]  
+   [InlineData(MrzFormat.A, LineSeparatorNone, "1000000007", "0000000", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorNone, "0100000003", "0000000", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorNone, "0010000001", "0000000", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorNone, "0001000007", "0000000", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorNone, "0000100003", "0000000", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorNone, "0000010001", "0000000", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorNone, "0000001007", "0000000", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorNone, "0000000103", "0000000", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorNone, "0000000011", "0000000", "0000000")]
    // Date of birth field
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "0000000000", "1000007", "0000000")]
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "0000000000", "0100003", "0000000")]
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "0000000000", "0010001", "0000000")]
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "0000000000", "0001007", "0000000")]
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "0000000000", "0000103", "0000000")]
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "0000000000", "0000011", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "0000000000", "1000007", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "0000000000", "0100003", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "0000000000", "0010001", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "0000000000", "0001007", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "0000000000", "0000103", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "0000000000", "0000011", "0000000")]
    // Date of expiry field
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "0000000000", "0000000", "1000007")]
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "0000000000", "0000000", "0100003")]
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "0000000000", "0000000", "0010001")]
-   [InlineData(MrzFormat.B, _lineSeparatorLf,   "0000000000", "0000000", "0001007")]
-   [InlineData(MrzFormat.B, _lineSeparatorLf,   "0000000000", "0000000", "0000103")]
-   [InlineData(MrzFormat.B, _lineSeparatorLf,   "0000000000", "0000000", "0000011")]
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "0000000000", "0000000", "1000007")]
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "0000000000", "0000000", "0100003")]
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "0000000000", "0000000", "0010001")]
+   [InlineData(MrzFormat.B, LineSeparatorLf,   "0000000000", "0000000", "0001007")]
+   [InlineData(MrzFormat.B, LineSeparatorLf,   "0000000000", "0000000", "0000103")]
+   [InlineData(MrzFormat.B, LineSeparatorLf,   "0000000000", "0000000", "0000011")]
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldCorrectlyWeightByCharacterPosition(
       MrzFormat format,
       String lineSeparator,
@@ -265,7 +269,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         format: format, 
+         format: format,
          lineSeparator: lineSeparator,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
@@ -276,12 +280,12 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "D231458907", "7408122", "1204159")]
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "L898902C<3", "6908061", "9406236")]
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "STARWARS45", "7705256", "2405252")]
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "D231458907", "7408122", "1204159")]
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "L898902C<3", "6908061", "9406236")]
-   [InlineData(MrzFormat.B, _lineSeparatorLf,   "STARWARS45", "7705256", "2405252")]
+   [InlineData(MrzFormat.A, LineSeparatorNone, "D231458907", "7408122", "1204159")]
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "L898902C<3", "6908061", "9406236")]
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "STARWARS45", "7705256", "2405252")]
+   [InlineData(MrzFormat.B, LineSeparatorNone, "D231458907", "7408122", "1204159")]
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "L898902C<3", "6908061", "9406236")]
+   [InlineData(MrzFormat.B, LineSeparatorLf,   "STARWARS45", "7705256", "2405252")]
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnTrue_WhenValueContainsValidCheckDigits(
       MrzFormat format,
       String lineSeparator,
@@ -291,7 +295,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         format: format, 
+         format: format,
          lineSeparator: lineSeparator,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
@@ -302,16 +306,16 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "D2314589A7", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (0 -> A) with delta 10   
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "N231458907", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (D -> N) with delta 10
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "L89890C236", "7408122", "1204159")]   // Document number L898902C36 with two char transposition error (2C -> C2) with delta 10
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "0000000000", "8812728", "0000000")]   // Date of birth 8812278 with two char transposition error (27 -> 72) with delta 5
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "0000000000", "0000000", "8812728")]   // Date of expiry 8812278 with two char transposition error (27 -> 72) with delta 5
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "D2314589A7", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (0 -> A) with delta 10   
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "N231458907", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (D -> N) with delta 10
-   [InlineData(MrzFormat.B, _lineSeparatorLf,   "L89890C236", "7408122", "1204159")]   // Document number L898902C36 with two char transposition error (2C -> C2) with delta 10
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "0000000000", "8812728", "0000000")]   // Date of birth 8812278 with two char transposition error (27 -> 72) with delta 5
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "0000000000", "0000000", "8812728")]   // Date of expiry 8812278 with two char transposition error (27 -> 72) with delta 5
+   [InlineData(MrzFormat.A, LineSeparatorNone, "D2314589A7", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (0 -> A) with delta 10
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "N231458907", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (D -> N) with delta 10
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "L89890C236", "7408122", "1204159")]   // Document number L898902C36 with two char transposition error (2C -> C2) with delta 10
+   [InlineData(MrzFormat.A, LineSeparatorNone, "0000000000", "8812728", "0000000")]   // Date of birth 8812278 with two char transposition error (27 -> 72) with delta 5
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "0000000000", "0000000", "8812728")]   // Date of expiry 8812278 with two char transposition error (27 -> 72) with delta 5
+   [InlineData(MrzFormat.B, LineSeparatorNone, "D2314589A7", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (0 -> A) with delta 10
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "N231458907", "7408122", "1204159")]   // Document number D231458907 with single char transcription error (D -> N) with delta 10
+   [InlineData(MrzFormat.B, LineSeparatorLf,   "L89890C236", "7408122", "1204159")]   // Document number L898902C36 with two char transposition error (2C -> C2) with delta 10
+   [InlineData(MrzFormat.B, LineSeparatorNone, "0000000000", "8812728", "0000000")]   // Date of birth 8812278 with two char transposition error (27 -> 72) with delta 5
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "0000000000", "0000000", "8812728")]   // Date of expiry 8812278 with two char transposition error (27 -> 72) with delta 5
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnTrue_WhenValueContainsUndetectableError(
       MrzFormat format,
       String lineSeparator,
@@ -321,7 +325,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         format: format, 
+         format: format,
          lineSeparator: lineSeparator,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
@@ -332,14 +336,14 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "E231458907", "7408122", "1204159")]   // Document number D231458907 with single character transcription error (D -> E)
-   [InlineData(MrzFormat.A, _lineSeparatorCrlf, "D241458907", "7408122", "1204159")]   // Document number D231458907 with single digit transcription error (3 -> 4)
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "D231458907", "7409122", "1204159")]   // Date of birth 7408122 with single digit transcription error (8 -> 9)
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "D231458907", "7408122", "1203159")]   // Date of expiry 1204159 with single digit transcription error (4 -> 3)
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "2D31458907", "7408122", "1204159")]   // Document number D231458907 with two character transposition error (D2 -> 2D)
-   [InlineData(MrzFormat.B, _lineSeparatorLf,   "D231548907", "7408122", "1204159")]   // Document number D231458907 with two digit transposition error (45 -> 54)
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "D231458907", "7408212", "1204159")]   // Date of birth 7408122 with two digit transposition error (12 -> 21)
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "D231458907", "7409122", "1201459")]   // Date of expiry 1204159 with two digit transposition error (41 -> 14)
+   [InlineData(MrzFormat.A, LineSeparatorNone, "E231458907", "7408122", "1204159")]   // Document number D231458907 with single character transcription error (D -> E)
+   [InlineData(MrzFormat.A, LineSeparatorCrlf, "D241458907", "7408122", "1204159")]   // Document number D231458907 with single digit transcription error (3 -> 4)
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "D231458907", "7409122", "1204159")]   // Date of birth 7408122 with single digit transcription error (8 -> 9)
+   [InlineData(MrzFormat.A, LineSeparatorNone, "D231458907", "7408122", "1203159")]   // Date of expiry 1204159 with single digit transcription error (4 -> 3)
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "2D31458907", "7408122", "1204159")]   // Document number D231458907 with two character transposition error (D2 -> 2D)
+   [InlineData(MrzFormat.B, LineSeparatorLf,   "D231548907", "7408122", "1204159")]   // Document number D231458907 with two digit transposition error (45 -> 54)
+   [InlineData(MrzFormat.B, LineSeparatorNone, "D231458907", "7408212", "1204159")]   // Date of birth 7408122 with two digit transposition error (12 -> 21)
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "D231458907", "7409122", "1201459")]   // Date of expiry 1204159 with two digit transposition error (41 -> 14)
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnFalse_WhenValueContainsDetectableError(
       MrzFormat format,
       String lineSeparator,
@@ -349,7 +353,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         format: format, 
+         format: format,
          lineSeparator: lineSeparator,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
@@ -374,8 +378,8 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, _lineSeparatorNone, "0000000000", "0000000", "0000000")]
-   [InlineData(MrzFormat.B, _lineSeparatorCrlf, "0000000000", "0000000", "0000000")]
+   [InlineData(MrzFormat.A, LineSeparatorNone, "0000000000", "0000000", "0000000")]
+   [InlineData(MrzFormat.B, LineSeparatorCrlf, "0000000000", "0000000", "0000000")]
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnTrue_WhenFieldsAreAllZeros(
       MrzFormat format,
       String lineSeparator,
@@ -385,7 +389,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         format: format, 
+         format: format,
          lineSeparator: lineSeparator,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
@@ -396,8 +400,8 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    }
 
    [Theory]
-   [InlineData(MrzFormat.A, _lineSeparatorLf,   "<<<<<<<<<0", "<<<<<<0", "<<<<<<0")]
-   [InlineData(MrzFormat.B, _lineSeparatorNone, "<<<<<<<<<0", "<<<<<<0", "<<<<<<0")]
+   [InlineData(MrzFormat.A, LineSeparatorLf,   "<<<<<<<<<0", "<<<<<<0", "<<<<<<0")]
+   [InlineData(MrzFormat.B, LineSeparatorNone, "<<<<<<<<<0", "<<<<<<0", "<<<<<<0")]
    public void Icao9303MachineReadableVisaAlgorithm_Validate_ShouldReturnTrue_WhenFieldsAreAllFillerCharacters(
       MrzFormat format,
       String lineSeparator,
@@ -407,7 +411,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         format: format, 
+         format: format,
          lineSeparator: lineSeparator,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
@@ -445,7 +449,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          documentNumber: documentNumber);
 
       // Act/assert.
@@ -480,7 +484,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          dateOfBirth: dateOfBirth);
 
       // Act/assert.
@@ -515,7 +519,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          dateOfExpiry: dateOfExpiry);
 
       // Act/assert.
@@ -550,7 +554,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          documentNumber: documentNumber);
 
       // Act/assert.
@@ -585,7 +589,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          dateOfBirth: dateOfBirth);
 
       // Act/assert.
@@ -620,7 +624,7 @@ public class Icao9303MachineReadableVisaAlgorithmTests
       // Arrange.
       var value = GetTestValue(
          format: format,
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          dateOfExpiry: dateOfExpiry);
 
       // Act/assert.

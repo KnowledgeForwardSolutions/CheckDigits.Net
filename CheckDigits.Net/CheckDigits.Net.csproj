@@ -1,10 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
-    <LangVersion>latest</LangVersion>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
     <Title>CheckDigits.Net</Title>
     <Version>3.1.0</Version>
     <Authors>Knowledge Forward Solutions</Authors>
@@ -16,141 +12,189 @@
     <RepositoryUrl>https://github.com/KnowledgeForwardSolutions/CheckDigits.Net</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>CheckDigit;Luhn;Verhoeff;Damm;UPC;UPC-A;UPC-E;EAN;EAN-8;EAN-13;GTIN;GTIN-8;GTIN-12;GTIN-13;GTIN-14;ISBN;ISBN-10;ISBN-13;ISO7064;NPI;NHS_Number;VIN;IBAN;ISAN;ULI;LEI;NOID;SEDOL;CUSIP;ISO6346;FIGI;ICAO9303</PackageTags>
-    <PackageReleaseNotes>## 1.0.0-alpha
+    <PackageReleaseNotes>
+      ## 1.0.0-alpha
 
-Initial limited release. Included algorithms:
-* ABA RTN (Routing Transit Number) Algorithm
-* Damm Algorithm
-* ISIN (International Securities Identification Number) Algorithm
-* Luhn Algorithm
-* Modulus10_1 Algorithm
-* Modulus10_2 Algorithm
-* Modulus10_13 Algorithm (UPC/EAN/ISBN-13/etc.)
-* Modulus11 Algorithm (ISBN-10/ISSN/etc.)
-* NHS (UK National Health Service) Algorithm
-* NPI (US National Provider Identifier) Algorithm
-* Verhoeff Algorithm
-* VIN (Vehicle Identification Number) Algorithm
+      Initial limited release. Included algorithms:
+      * ABA RTN (Routing Transit Number) Algorithm
+      * Damm Algorithm
+      * ISIN (International Securities Identification Number) Algorithm
+      * Luhn Algorithm
+      * Modulus10_1 Algorithm
+      * Modulus10_2 Algorithm
+      * Modulus10_13 Algorithm (UPC/EAN/ISBN-13/etc.)
+      * Modulus11 Algorithm (ISBN-10/ISSN/etc.)
+      * NHS (UK National Health Service) Algorithm
+      * NPI (US National Provider Identifier) Algorithm
+      * Verhoeff Algorithm
+      * VIN (Vehicle Identification Number) Algorithm
 
-## 1.0.0
+      ## 1.0.0
 
-Initial release. Additional included algorithms
-* ISO/IEC 7064 MOD 11,10
-* ISO/IEC 7064 MOD 11-2
-* ISO/IEC 7064 MOD 1271-36
-* ISO/IEC 7064 MOD 27,26
-* ISO/IEC 7064 MOD 37-2
-* ISO/IEC 7064 MOD 37,36
-* ISO/IEC 7064 MOD 661-26
-* ISO/IEC 7064 MOD 97-10
+      Initial release. Additional included algorithms
+      * ISO/IEC 7064 MOD 11,10
+      * ISO/IEC 7064 MOD 11-2
+      * ISO/IEC 7064 MOD 1271-36
+      * ISO/IEC 7064 MOD 27,26
+      * ISO/IEC 7064 MOD 37-2
+      * ISO/IEC 7064 MOD 37,36
+      * ISO/IEC 7064 MOD 661-26
+      * ISO/IEC 7064 MOD 97-10
 
-## v1.1.0
+      ## v1.1.0
 
-Additional included algorithms
-* AlphanumericMod97_10Algorithm
-* IbanAlgorithm
-* IsanAlgorithm (including ValidateFormatted method)
-* NcdAlgorithm (NOID Check Digit)
- 
-Performance increases for:
-* ISO/IEC 7064 MOD 1271-36, Validate method ~18% improvement
-* ISO/IEC 7064 MOD 37-2, Validate method ~17% improvement, TryCalculateCheckDigit method ~20% improvement
-* ISO/IEC 7064 MOD 37-36, Validate method ~18% improvement, TryCalculateCheckDigit method ~21% improvement
+      Additional included algorithms
+      * AlphanumericMod97_10Algorithm
+      * IbanAlgorithm
+      * IsanAlgorithm (including ValidateFormatted method)
+      * NcdAlgorithm (NOID Check Digit)
 
-## v2.0.0
+      Performance increases for:
+      * ISO/IEC 7064 MOD 1271-36, Validate method ~18% improvement
+      * ISO/IEC 7064 MOD 37-2, Validate method ~17% improvement, TryCalculateCheckDigit method ~20% improvement
+      * ISO/IEC 7064 MOD 37-36, Validate method ~18% improvement, TryCalculateCheckDigit method ~21% improvement
 
-Updated to .Net 8.0
+      ## v2.0.0
 
-Average performance improvement for .Net 8.0 across all algorithms:
-  Validate method ~8% improvement, TryCalculateCheckDigit method ~4.9% improvement
+      Updated to .Net 8.0
 
-## v2.1.0
+      Average performance improvement for .Net 8.0 across all algorithms:
+      Validate method ~8% improvement, TryCalculateCheckDigit method ~4.9% improvement
 
-Additional included algorithms
-* CUSIP Algorithm
-* ISO 6346 Algorithm
-* SEDOL Algorithm
+      ## v2.1.0
 
-Performance increases for:
-* Luhn Algorithm, Validate method ~15% improvement over .Net 7, TryCalculateCheckDigit method ~27% improvement over .Net 7
-  (Luhn algorithm originally saw a slight performance decrease when switching from .Net 7 to .Net 8. This release addresses that performance decrease.) 
-* Damm Algorithm, Validate and TryCalculateCheckDigit methods ~30% improvement
-* Verhoeff Algorithm, Validate method ~20% improvement, TryCalculateCheckDigit method ~30% improvement
+      Additional included algorithms
+      * CUSIP Algorithm
+      * ISO 6346 Algorithm
+      * SEDOL Algorithm
 
-## v2.2.0
+      Performance increases for:
+      * Luhn Algorithm, Validate method ~15% improvement over .Net 7, TryCalculateCheckDigit method ~27% improvement over .Net 7
+      (Luhn algorithm originally saw a slight performance decrease when switching from .Net 7 to .Net 8. This release addresses that performance decrease.)
+      * Damm Algorithm, Validate and TryCalculateCheckDigit methods ~30% improvement
+      * Verhoeff Algorithm, Validate method ~20% improvement, TryCalculateCheckDigit method ~30% improvement
 
-Support for netstandard2.0
+      ## v2.2.0
 
-Thanks to Steff Beckers for this addition
+      Support for netstandard2.0
 
-## v2.3.0
+      Thanks to Steff Beckers for this addition
 
-Additional included algorithms
-* FIGI Algorithm
-* ICAO Algorithm
-* ICAO 9303 Document Size TD1 Algorithm
-* ICAO 9303 Document Size TD2 Algorithm
-* ICAO 9303 Document Size TD3 Algorithm
-* ICAO 9303 Machine Readable Visa Algorithm
+      ## v2.3.0
 
-Performance increases for:
-* AlphanumericMod97_10Algorithm, Validate method ~15% improvement, TryCalculateCheckDigits method ~8% improvement
-* IBAN Algorithm, Validate method ~8% improvement
-* ISIN algorithm, ~9% improvement for Validate and TryCalculateCheckDigit methods
-* ISO/IEC 7064 MOD 1271-36, TryCalculateCheckDigits method ~8% improvement
-* NcdAlgorithm (NOID Check Digit), minimum 10% improvement for Validate method, improvement increases with length of value.
-* NpiAlgorithm, Validate method ~8 improvement
+      Additional included algorithms
+      * FIGI Algorithm
+      * ICAO Algorithm
+      * ICAO 9303 Document Size TD1 Algorithm
+      * ICAO 9303 Document Size TD2 Algorithm
+      * ICAO 9303 Document Size TD3 Algorithm
+      * ICAO 9303 Machine Readable Visa Algorithm
 
-## v2.3.1
+      Performance increases for:
+      * AlphanumericMod97_10Algorithm, Validate method ~15% improvement, TryCalculateCheckDigits method ~8% improvement
+      * IBAN Algorithm, Validate method ~8% improvement
+      * ISIN algorithm, ~9% improvement for Validate and TryCalculateCheckDigit methods
+      * ISO/IEC 7064 MOD 1271-36, TryCalculateCheckDigits method ~8% improvement
+      * NcdAlgorithm (NOID Check Digit), minimum 10% improvement for Validate method, improvement increases with length of value.
+      * NpiAlgorithm, Validate method ~8 improvement
 
-Documentation update. Fix several minor documentation errors in README file. No code changes.
+      ## v2.3.1
 
-## v3.0.0
+      Documentation update. Fix several minor documentation errors in README file. No code changes.
 
-Updated to .Net 10.0
+      ## v3.0.0
 
-Average performance improvement for .Net 10.0 across all algorithms is ~4% for 
-both Validate and TryCalculateCheckDigit methods.
+      Updated to .Net 10.0
 
-Detailed benchmark results for .Net 8 vs .Net 10 located at https://github.com/KnowledgeForwardSolutions/CheckDigits.Net/blob/main/Documentation/DotNet8_DotNet10_PerformanceComparision.md
+      Average performance improvement for .Net 10.0 across all algorithms is ~4% for
+      both Validate and TryCalculateCheckDigit methods.
 
-Added masked validation support for algorithms via ICheckDigitMask and IMaskedCheckDigitAlgorithm interfaces. Algorithms that implement IMaskedCheckDigitAlgorithm:
-* Luhn Algorithm
+      Detailed benchmark results for .Net 8 vs .Net 10 located at https://github.com/KnowledgeForwardSolutions/CheckDigits.Net/blob/main/Documentation/DotNet8_DotNet10_PerformanceComparision.md
 
-## v3.1.0
+      Added masked validation support for algorithms via ICheckDigitMask and IMaskedCheckDigitAlgorithm interfaces. Algorithms that implement IMaskedCheckDigitAlgorithm:
+      * Luhn Algorithm
 
-Additional included algorithms:
-* Modulus11Decimal Algorithm
-* Modulus11Extended Algorithm
-* Modulus11_27Decimal Algorithm
-* Modulus11_27Extended Algorithm
-* DammCustomQuasigroup Algorithm
+      ## v3.1.0
 
-Added masked validation support to the following algorithms:
-* AlphanumericMod97_10 Algorithm
-* Damm Algorithm
-* Modulus10_1 Algorithm
-* Modulus10_13 Algorithm
-* Modulus10_2 Algorithm
-* Verhoeff Algorithm
+      Additional included algorithms:
+      * Modulus11Decimal Algorithm
+      * Modulus11Extended Algorithm
+      * Modulus11_27Decimal Algorithm
+      * Modulus11_27Extended Algorithm
+      * DammCustomQuasigroup Algorithm
 
-Minor updates to the following algorithms:
-* ICAO 9303 Document Size TD1 Algorithm
-* ICAO 9303 Document Size TD2 Algorithm
-* ICAO 9303 Document Size TD3 Algorithm
-* ICAO 9303 Machine Readable Visa Algorithm
+      Added masked validation support to the following algorithms:
+      * AlphanumericMod97_10 Algorithm
+      * Damm Algorithm
+      * Modulus10_1 Algorithm
+      * Modulus10_13 Algorithm
+      * Modulus10_2 Algorithm
+      * Verhoeff Algorithm
 
-The original implementation of the above algorithms allowed alphabetic characters in the date of birth/expiration date fields
-as long as the check digit(s) were valid for the characters used. The updated implementation only allows numeric characters 
-in those fields, which is consistent with the ICAO 9303 specification. 
+      Minor updates to the following algorithms:
+      * ICAO 9303 Document Size TD1 Algorithm
+      * ICAO 9303 Document Size TD2 Algorithm
+      * ICAO 9303 Document Size TD3 Algorithm
+      * ICAO 9303 Machine Readable Visa Algorithm
 
-Additionally, the LineSeparator property of the above algorithms was marked Obsolete and will be removed in a future release.
-Instead, the separator used between lines in the MRZ is inferred from the length of the value being validated. 
+      The original implementation of the above algorithms allowed alphabetic characters in the date of birth/expiration date fields
+      as long as the check digit(s) were valid for the characters used. The updated implementation only allows numeric characters
+      in those fields, which is consistent with the ICAO 9303 specification.
 
-Algorithms marked as Obsolete:
-* Modulus11 Algorithm (ISBN-10/ISSN/etc.) - Replaced by the Modulus11Extended algorithm.
-* NHS (UK National Health Service) Algorithm - Replaced by the Modulus11_27Decimal algorithm.
-</PackageReleaseNotes>
+      Additionally, the LineSeparator property of the above algorithms was marked Obsolete and will be removed in a future release.
+      Instead, the separator used between lines in the MRZ is inferred from the length of the value being validated.
+
+      Algorithms marked as Obsolete:
+      * Modulus11 Algorithm (ISBN-10/ISSN/etc.) - Replaced by the Modulus11Extended algorithm.
+      * NHS (UK National Health Service) Algorithm - Replaced by the Modulus11_27Decimal algorithm.
+
+      ## v4.0.0
+
+      Updated to .Net 11.0
+
+      Removed .Net 8.0
+      Removed Modulus11 Algorithm previously marked as Obsolete
+
+      Added masked validation support to the following algorithms:
+      * Iso7064Mod11_10Algorithm
+      * Iso7064Mod11_2Algorithm
+      * Iso7064Mod1271_36Algorithm
+      * Iso7064Mod27_26Algorithm
+      * Iso7064Mod37_2Algorithm
+      * Iso7064Mod37_36Algorithm
+      * Iso7064Mod661_26Algorithm
+      * Iso7064Mod97_10Algorithm
+      * Iso7064HybridSystemAlgorithm
+      * Iso7064PureSystemDoubleCharacterAlgorithm
+      * Iso7064PureSystemSingleCharacterAlgorithm
+
+      Performance increases for:
+      * AbaRtnAlgorithm, Validate method ~12% improvement
+      * Icao9303Algorithm, ~30% improvement across all methods
+      * Icao9303MachineReadableVisaAlgorithm, Validate method ~10% improvement
+      * Icao9303SizeTD1Algorithm, Validate method ~17% improvement
+      * Icao9303SizeTD2Algorithm, Validate method ~18% improvement
+      * Icao9303SizeTD3Algorithm, Validate method ~12% improvement
+      * Iso6346Algorithm, Validate method ~45% improvement, TryCalculateCheckDigit method ~55% improvement
+      * Modulus11_27DecimalAlgorithm, ~50% improvement across all methods
+      * Modulus11_27ExtendedAlgorithm, ~40% improvement across all methods
+
+      Classes/methods marked as Obsolete:
+
+      CheckDigits.Net.GeneralAlgorithms.NcdAlgorithm.MapCharacter method
+      CheckDigits.Net.LineSeparator (entire class)
+      CheckDigits.Net.LineSeparatorExtensions (entire class)
+		  CheckDigits.Net.Utility.Chars (entire class)
+      CheckDigits.Net.Utility.ExtensionMethods (entire class)
+      CheckDigits.Net.ValueSpecificAlgorithms.CusipAlgorithm.MapCharacter method
+      CheckDigits.Net.ValueSpecificAlgorithms.Icao9303Helpers (entire class)
+      CheckDigits.Net.ValueSpecificAlgorithms.Iso6346Algorithm.MapCharacter method
+      CheckDigits.Net.ValueSpecificAlgorithms.VinAlgorithm.MapCharacter method
+
+      The above classes contain utility methods that are currently public but are not
+      intended to be part of the library API. In a future release they will be
+      changed to internal methods to reduce the public API surface.
+    </PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 

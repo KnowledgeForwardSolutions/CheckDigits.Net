@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Luhn
+// Ignore Spelling: Luhn
 
 namespace CheckDigits.Net.DataAnnotations.Tests.Unit;
 
@@ -14,7 +14,8 @@ public class CheckDigitAttributeTests
 
    public class RequiredFieldRequest
    {
-      [Required, CheckDigit<Modulus10_13Algorithm>]
+      [Required]
+      [CheckDigit<Modulus10_13Algorithm>]
       public String Upc { get; set; } = null!;
    }
 
@@ -24,45 +25,47 @@ public class CheckDigitAttributeTests
       public Int32 ItemNumber { get; set; }
    }
 
-   public static TheoryData<String> AllAlgorithms => new()
-   {
-      { nameof(AlphanumericMod97_10Algorithm) },
-      { nameof(AbaRtnAlgorithm) },
-      { nameof(CusipAlgorithm) },
-      { nameof(DammAlgorithm) },
-      { nameof(FigiAlgorithm) },
-      { nameof(IbanAlgorithm) },
-      { nameof(Icao9303Algorithm) },
-      { nameof(Icao9303MachineReadableVisaAlgorithm) },
-      { nameof(Icao9303SizeTD1Algorithm) },
-      { nameof(Icao9303SizeTD2Algorithm) },
-      { nameof(Icao9303SizeTD3Algorithm) },
-      { nameof(IsanAlgorithm) },
-      { nameof(IsinAlgorithm) },
-      { nameof(Iso6346Algorithm) },
-      { nameof(Iso7064CustomDanishAlgorithm) },
-      { nameof(Iso7064CustomLettersAlgorithm) },
-      { nameof(Iso7064CustomNumericSupplementalAlgorithm) },
-      { nameof(Iso7064Mod11_10Algorithm) },
-      { nameof(Iso7064Mod11_2Algorithm) },
-      { nameof(Iso7064Mod1271_36Algorithm) },
-      { nameof(Iso7064Mod27_26Algorithm) },
-      { nameof(Iso7064Mod37_2Algorithm) },
-      { nameof(Iso7064Mod37_36Algorithm) },
-      { nameof(Iso7064Mod661_26Algorithm) },
-      { nameof(Iso7064Mod97_10Algorithm) },
-      { nameof(LuhnAlgorithm) },
-      { nameof(Modulus10_13Algorithm) },
-      { nameof(Modulus10_1Algorithm) },
-      { nameof(Modulus10_2Algorithm) },
-      { nameof(Modulus11Algorithm) },
-      { nameof(NcdAlgorithm) },
-      { nameof(NhsAlgorithm) },
-      { nameof(NpiAlgorithm) },
-      { nameof(SedolAlgorithm) },
-      { nameof(VerhoeffAlgorithm) },
-      { nameof(VinAlgorithm) },
-   };
+#pragma warning disable CS0618 // Type or member is obsolete
+   public static TheoryData<String> AllAlgorithms =>
+   [
+      nameof(AlphanumericMod97_10Algorithm),
+      nameof(AbaRtnAlgorithm),
+      nameof(CusipAlgorithm),
+      nameof(DammAlgorithm),
+      nameof(FigiAlgorithm),
+      nameof(IbanAlgorithm),
+      nameof(Icao9303Algorithm),
+      nameof(Icao9303MachineReadableVisaAlgorithm),
+      nameof(Icao9303SizeTD1Algorithm),
+      nameof(Icao9303SizeTD2Algorithm),
+      nameof(Icao9303SizeTD3Algorithm),
+      nameof(IsanAlgorithm),
+      nameof(IsinAlgorithm),
+      nameof(Iso6346Algorithm),
+      nameof(Iso7064CustomDanishAlgorithm),
+      nameof(Iso7064CustomLettersAlgorithm),
+      nameof(Iso7064CustomNumericSupplementalAlgorithm),
+      nameof(Iso7064Mod11_10Algorithm),
+      nameof(Iso7064Mod11_2Algorithm),
+      nameof(Iso7064Mod1271_36Algorithm),
+      nameof(Iso7064Mod27_26Algorithm),
+      nameof(Iso7064Mod37_2Algorithm),
+      nameof(Iso7064Mod37_36Algorithm),
+      nameof(Iso7064Mod661_26Algorithm),
+      nameof(Iso7064Mod97_10Algorithm),
+      nameof(LuhnAlgorithm),
+      nameof(Modulus10_13Algorithm),
+      nameof(Modulus10_1Algorithm),
+      nameof(Modulus10_2Algorithm),
+      nameof(Modulus11Algorithm),
+      nameof(NcdAlgorithm),
+      nameof(NhsAlgorithm),
+      nameof(NpiAlgorithm),
+      nameof(SedolAlgorithm),
+      nameof(VerhoeffAlgorithm),
+      nameof(VinAlgorithm),
+   ];
+#pragma warning restore CS0618 // Type or member is obsolete
 
    #region GetValidationResult Tests
    // ==========================================================================
@@ -198,7 +201,9 @@ public class CheckDigitAttributeTests
       {
          ItemNumber = 123456
       };
+#pragma warning disable CA1305 // Specify IFormatProvider
       var expectedMessage = String.Format(Messages.InvalidPropertyType, nameof(item.ItemNumber));
+#pragma warning restore CA1305
 
       // Act.
       var results = Utility.ValidateModel(item);

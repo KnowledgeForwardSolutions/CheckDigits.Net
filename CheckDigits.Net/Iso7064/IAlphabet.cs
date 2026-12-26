@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
 ///   Defines the alphabet used by a generic ISO/IEC 7064 algorithm.
@@ -12,13 +12,13 @@ public interface IAlphabet
    ///   The character to convert.
    /// </param>
    /// <returns>
-   ///   The integer equivalent of <paramref name="ch"/> or -1 if 
+   ///   The integer equivalent of <paramref name="ch"/> or -1 if
    ///   <paramref name="ch"/> is not a valid character.
    /// </returns>
    Int32 CharacterToInteger(Char ch);
 
    /// <summary>
-   ///   Maps the check digit calculated by an algorithm to its character 
+   ///   Maps the check digit calculated by an algorithm to its character
    ///   representation.
    /// </summary>
    /// <param name="checkDigit">

@@ -1,14 +1,14 @@
-﻿// Ignore Spelling: Damm Quasigroup
+// Ignore Spelling: Damm Quasigroup
 
 namespace CheckDigits.Net.GeneralAlgorithms;
 
 /// <summary>
-///   Helper class that implements the IDammQuasigroup interface, allowing 
+///   Helper class that implements the IDammQuasigroup interface, allowing
 ///   consumers to define a custom quasigroup for use with the Damm algorithm.
 /// </summary>
 /// <remarks>
-///   This class implements the IDammQuasigroup interface, enabling the use of a 
-///   user-defined quasigroup table for Damm algorithm operations. It can be 
+///   This class implements the IDammQuasigroup interface, enabling the use of a
+///   user-defined quasigroup table for Damm algorithm operations. It can be
 ///   used to validate or generate check digits in scenarios where a custom
 ///   quasigroup is required.
 /// </remarks>
@@ -19,33 +19,34 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
    private readonly Func<Int32, Char> _getCheckCharacter;
 
    /// <summary>
-   ///   Initializes a new instance of the DammCustomQuasigroup class using the 
-   ///   specified quasigroup table and character mapping functions.
+   ///   Initializes a new instance of the <see cref="DammCustomQuasigroup"/>
+   ///   class using the specified quasigroup table and character mapping
+   ///   functions.
    /// </summary>
    /// <param name="quasigroupTable">
-   ///   A two-dimensional array that defines the quasigroup operation. This 
-   ///   table must not be <see langword="null"/> and must represent a valid 
+   ///   A two-dimensional array that defines the quasigroup operation. This
+   ///   table must not be <see langword="null"/> and must represent a valid
    ///   quasigroup structure.
    /// </param>
    /// <param name="mapCharacter">
-   ///   A function that converts a character to its corresponding integer value. 
+   ///   A function that converts a character to its corresponding integer value.
    ///   This function must not be <see langword="null"/>.
    ///   </param>
    /// <param name="getCheckCharacter">
-   ///   A function that returns the character associated with a given integer 
+   ///   A function that returns the character associated with a given integer
    ///   value. This function must not be <see langword="null"/>.
    /// </param>
    /// <exception cref="ArgumentNullException">
    ///   <paramref name="quasigroupTable"/> is <see langword="null"/>.
-   ///   -or- 
+   ///   -or-
    ///   <paramref name="mapCharacter"/> is <see langword="null"/>.
-   ///   -or- 
+   ///   -or-
    ///   <paramref name="getCheckCharacter"/> is <see langword="null"/>.
    /// </exception>
    /// <exception cref="ArgumentException">
-   ///   <paramref name="quasigroupTable"/> is not a valid quasigroup table 
-   ///   (e.g., is empty, has order less than 2 (2x2 matrix minimum), not square, 
-   ///   contains duplicate values in rows/columns, or has diagonal elements 
+   ///   <paramref name="quasigroupTable"/> is not a valid quasigroup table
+   ///   (e.g., is empty, has order less than 2 (2x2 matrix minimum), not square,
+   ///   contains duplicate values in rows/columns, or has diagonal elements
    ///   that are not zero).
    /// </exception>
    public DammCustomQuasigroup(
@@ -58,19 +59,22 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
       ArgumentNullException.ThrowIfNull(mapCharacter, nameof(mapCharacter));
       ArgumentNullException.ThrowIfNull(getCheckCharacter, nameof(getCheckCharacter));
 #else
-      if (quasigroupTable == null)
+      if (quasigroupTable is null)
       {
          throw new ArgumentNullException(nameof(quasigroupTable));
       }
-      if (mapCharacter == null)
+
+      if (mapCharacter is null)
       {
          throw new ArgumentNullException(nameof(mapCharacter));
       }
-      if (getCheckCharacter == null)
+
+      if (getCheckCharacter is null)
       {
          throw new ArgumentNullException(nameof(getCheckCharacter));
       }
-      #endif
+#endif
+
       ValidateQuasigroupTable(quasigroupTable);
 
       Order = quasigroupTable.GetLength(0);
@@ -80,41 +84,45 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
    }
 
    /// <summary>
-   ///   Initializes a new instance of the DammCustomQuasigroup class using the 
-   ///   specified quasigroup table and character mapping functions.
+   ///   Initializes a new instance of the <see cref="DammCustomQuasigroup"/>
+   ///   class using the specified quasigroup table and character mapping
+   ///   functions.
    /// </summary>
    /// <param name="quasigroupTable">
-   ///   A two-dimensional array that defines the quasigroup operation. This 
-   ///   table must not be <see langword="null"/> and must represent a valid 
+   ///   A two-dimensional array that defines the quasigroup operation. This
+   ///   table must not be <see langword="null"/> and must represent a valid
    ///   quasigroup structure.
    /// </param>
    /// <param name="mapCharacter">
-   ///   A function that converts a character to its corresponding integer value. 
+   ///   A function that converts a character to its corresponding integer value.
    ///   This function must not be <see langword="null"/>.
    ///   </param>
    /// <param name="getCheckCharacter">
-   ///   A function that returns the character associated with a given integer 
+   ///   A function that returns the character associated with a given integer
    ///   value. This function must not be <see langword="null"/>.
    /// </param>
    /// <exception cref="ArgumentNullException">
    ///   <paramref name="quasigroupTable"/> is <see langword="null"/>.
-   ///   -or- 
+   ///   -or-
    ///   <paramref name="mapCharacter"/> is <see langword="null"/>.
-   ///   -or- 
+   ///   -or-
    ///   <paramref name="getCheckCharacter"/> is <see langword="null"/>.
    /// </exception>
    /// <exception cref="ArgumentException">
-   ///   <paramref name="quasigroupTable"/> is not a valid quasigroup table 
-   ///   (e.g., not square, contains duplicate values in rows/columns, or has 
+   ///   <paramref name="quasigroupTable"/> is not a valid quasigroup table
+   ///   (e.g., not square, contains duplicate values in rows/columns, or has
    ///   diagonal elements that are not zero).
    /// </exception>
    public DammCustomQuasigroup(
-      Char[,] quasigroupTable, 
+      Char[,] quasigroupTable,
       Func<Char, Int32> mapCharacter,
       Func<Int32, Char> getCheckCharacter)
       : this(ToIntegerTable(quasigroupTable, mapCharacter), mapCharacter, getCheckCharacter)
    {
    }
+
+   /// <inheritdoc/>
+   public Int32 Order { get; private set; }
 
    /// <inheritdoc/>
    // Note that interm and next are not validated here because the consumer of
@@ -123,21 +131,18 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
    public Int32 this[Int32 interim, Int32 next] => _quasigroupTable[(interim * Order) + next];
 
    /// <inheritdoc/>
-   public Int32 Order { get; private set; }
-
-   /// <inheritdoc/>
    public Char GetCheckCharacter(Int32 interim) => _getCheckCharacter(interim);
 
    /// <inheritdoc/>
    public Int32 MapCharacter(Char ch) => _mapCharacter(ch);
 
    /// <summary>
-   ///   Flattens a two-dimensional quasigroup table into a one-dimensional 
+   ///   Flattens a two-dimensional quasigroup table into a one-dimensional
    ///   array in row-major order.
    /// </summary>
    /// <remarks>
-   ///   Flattening the table into a one-dimensional array allows for more 
-   ///   efficient indexing because of .NET's memory layout optimizations for 
+   ///   Flattening the table into a one-dimensional array allows for more
+   ///   efficient indexing because of .NET's memory layout optimizations for
    ///   single-dimensional arrays.
    /// </remarks>
    private static Int32[] FlattenQuasigroupTable(Int32[,] quasigroupTable)
@@ -146,9 +151,9 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
       var flattenedTable = new Int32[quasigroupTable.Length];
 
       var index = 0;
-      for(var row = 0; row < order; row++)
+      for (var row = 0; row < order; row++)
       {
-         for(var col = 0; col < order; col++)
+         for (var col = 0; col < order; col++)
          {
             flattenedTable[index] = quasigroupTable[row, col];
             index++;
@@ -166,10 +171,12 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
       {
          throw new ArgumentNullException(nameof(quasigroupTable));
       }
+
       if (mapCharacter == null)
       {
          throw new ArgumentNullException(nameof(mapCharacter));
       }
+
       var rows = quasigroupTable.GetLength(0);
       var columns = quasigroupTable.GetLength(1);
       if (rows != columns)
@@ -186,22 +193,23 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
             intTable[row, col] = mapCharacter(quasigroupTable[row, col]);
          }
       }
+
       return intTable;
    }
 
    /// <summary>
-   ///   Validates that the quasigroup table satisfies the required mathematical 
+   ///   Validates that the quasigroup table satisfies the required mathematical
    ///   properties for a quasigroup structure.
    /// </summary>
    /// <remarks>
-   ///   This method checks for conditions such as the presence of unique 
-   ///   elements and closure within the table. It is intended for internal use 
+   ///   This method checks for conditions such as the presence of unique
+   ///   elements and closure within the table. It is intended for internal use
    ///   and does not return a value.
    /// </remarks>
    private static void ValidateQuasigroupTable(Int32[,] quasigroupTable)
    {
       // Check for empty table.
-      if (quasigroupTable.Length == 0 )
+      if (quasigroupTable.Length == 0)
       {
          throw new ArgumentException(Resources.EmptyQuasigroupTableMessage, nameof(quasigroupTable));
       }
@@ -215,6 +223,7 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
       {
          throw new ArgumentException(Resources.SquareQuasigroupTableRequired, nameof(quasigroupTable));
       }
+
       if (rows < 2)
       {
          throw new ArgumentException(Resources.QuasigroupMinimumOrder2Message, nameof(quasigroupTable));
@@ -244,10 +253,12 @@ public sealed class DammCustomQuasigroup : IDammQuasigroup
             {
                throw new ArgumentException(Resources.QuasigroupTableValuesOutOfRange, nameof(quasigroupTable));
             }
+
             if (!rowElements.Add(rowValue))
             {
                throw new ArgumentException(Resources.QuasigroupTableRowContainsDuplicateValues, nameof(quasigroupTable));
             }
+
             if (!columnElements.Add(columnValue))
             {
                throw new ArgumentException(Resources.QuasigroupTableColumnContainsDuplicateValues, nameof(quasigroupTable));

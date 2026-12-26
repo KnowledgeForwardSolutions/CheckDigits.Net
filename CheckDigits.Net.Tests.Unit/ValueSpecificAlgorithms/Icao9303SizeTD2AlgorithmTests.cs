@@ -1,29 +1,29 @@
-﻿// Ignore Spelling: Icao Mrz
+// Ignore Spelling: Icao Mrz
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
 public class Icao9303SizeTD2AlgorithmTests
 {
-   private readonly Icao9303SizeTD2Algorithm _sut = new();
-
    // Example MRZ from https://www.icao.int/publications/Documents/9303_p6_cons_en.pdf
-   private const String _mrzFirstLine = "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<";
-   private const String _mrzSecondLine = "D231458907UTO7408122F1204159<<<<<<<6";
+   // private const String _mrzFirstLine = "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<";
+   // private const String _mrzSecondLine = "D231458907UTO7408122F1204159<<<<<<<6";
 
-   private const String _lineSeparatorNone = "";
-   private const String _lineSeparatorCrlf = "\r\n";
-   private const String _lineSeparatorLf = "\n";
+   private const String LineSeparatorNone = "";
+   private const String LineSeparatorCrlf = "\r\n";
+   private const String LineSeparatorLf = "\n";
 
-   private const String _emptyDocumentNumber = "0000000000";
-   private const String _emptyOptionalData = "<<<<<<<";
-   private const String _emptyDateOfBirth = "0000000";
-   private const String _emptyDateOfExpiry = "0000000";
+   private const String EmptyDocumentNumber = "0000000000";
+   private const String EmptyOptionalData = "<<<<<<<";
+   private const String EmptyDateOfBirth = "0000000";
+   private const String EmptyDateOfExpiry = "0000000";
+
+   private readonly Icao9303SizeTD2Algorithm _sut = new();
 
    private static String GetTestValue(
       String documentCode = "I<",
       String issuingState = "UTO",
       String name = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<<",
-      String lineSeparator = _lineSeparatorNone,
+      String lineSeparator = LineSeparatorNone,
       String documentNumber = "D231458907",              // 9 alphanumeric characters + 1 check digit
       String nationality = "UTO",
       String dateOfBirth = "7408122",                    // 6 digit characters + 1 check digit
@@ -31,15 +31,15 @@ public class Icao9303SizeTD2AlgorithmTests
       String dateOfExpiry = "1204159",                   // 6 digit characters + 1 check digit
       String optionalData = "<<<<<<<",                   // possible extended document number
       String compositeCheckDigit = "6")
-      => $"{documentCode}{issuingState}{name}" + 
+      => $"{documentCode}{issuingState}{name}" +
          lineSeparator +
          $"{documentNumber}{nationality}{dateOfBirth}{sex}{dateOfExpiry}{optionalData}{compositeCheckDigit}";
 
    private static String GetTestValueWithCalculatedCompositeCheckDigit(
-      String documentNumber = _emptyDocumentNumber,
-      String optionalData = _emptyOptionalData,
-      String dateOfBirth = _emptyDateOfBirth,
-      String dateOfExpiry = _emptyDateOfExpiry)
+      String documentNumber = EmptyDocumentNumber,
+      String optionalData = EmptyOptionalData,
+      String dateOfBirth = EmptyDateOfBirth,
+      String dateOfExpiry = EmptyDateOfExpiry)
    {
       var compositeCheckDigit = GetCompositeCheckDigit(
          documentNumber,
@@ -61,7 +61,7 @@ public class Icao9303SizeTD2AlgorithmTests
    ///   error.
    /// </summary>
    /// <remarks>
-   ///   Use this method when testing individual field errors. By supplying a 
+   ///   Use this method when testing individual field errors. By supplying a
    ///   composite check digit that is valid for the input data we can be sure
    ///   that we're testing the field level error and not accidentally catching
    ///   the error with the composite check digit.
@@ -82,9 +82,9 @@ public class Icao9303SizeTD2AlgorithmTests
          // process the optional data up to the first filler character.
          SummarizeField(documentNumber[..^1]);
 
-         foreach(var ch in optionalData)
+         foreach (var ch in optionalData)
          {
-            // This assumes that optional data is well-formed. 
+            // This assumes that optional data is well-formed.
             if (ch == Chars.LeftAngleBracket)
             {
                break;
@@ -105,11 +105,13 @@ public class Icao9303SizeTD2AlgorithmTests
 
       var compositeCheckDigit = sum % 10;
 
+#pragma warning disable CA1305 // Specify IFormatProvider
       return compositeCheckDigit.ToString();
+#pragma warning restore CA1305
 
       void SummarizeField(String str)
       {
-         foreach(var ch in str)
+         foreach (var ch in str)
          {
             var num = ch.MapIcao9303Character();
             sum += num * weight;
@@ -124,7 +126,7 @@ public class Icao9303SizeTD2AlgorithmTests
    [InlineData("0000000000", "0000000", "0000000", "<<<<<<<", "0")]
    [InlineData("000000000<", "0000000", "0000000", "000000<", "0")]     // Extended document number requires at least one trailing filler character
    [InlineData("<<<<<<<<<0", "<<<<<<0", "<<<<<<0", "<<<<<<<", "0")]
-   [InlineData("<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0<<<<<<", "0")]     // If using extended document number then must have at least one digit (the check digit) before first filler char 
+   [InlineData("<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0<<<<<<", "0")]     // If using extended document number then must have at least one digit (the check digit) before first filler char
    public void SanityCheck_GetTestValueWithCalculatedCompositeCheckDigit_ShouldCalculateCorrectCompositeCheckDigit(
       String documentNumber,
       String dateOfBirth,
@@ -182,9 +184,9 @@ public class Icao9303SizeTD2AlgorithmTests
       => _sut.Validate(String.Empty).Should().BeFalse();
 
    [Theory]
-   [InlineData(_lineSeparatorNone)]
-   [InlineData(_lineSeparatorCrlf)]
-   [InlineData(_lineSeparatorLf)]
+   [InlineData(LineSeparatorNone)]
+   [InlineData(LineSeparatorCrlf)]
+   [InlineData(LineSeparatorLf)]
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenValueIsTooLong(String lineSeparator)
    {
       // Arrange.
@@ -195,8 +197,8 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<",   _lineSeparatorNone)]    // Name -1 char and default line separator = total length 71
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<", _lineSeparatorCrlf)]    // Name + 1 char and CRLF separator = total length 75
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<",   LineSeparatorNone)]    // Name -1 char and default line separator = total length 71
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<", LineSeparatorCrlf)]    // Name + 1 char and CRLF separator = total length 75
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnFalse_WhenValueIsInvalidLength(
       String name,
       String lineSeparator)
@@ -209,13 +211,13 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   // Test data for edge cases where separator validation cannot detect certain 
-   // issues due to length ambiguity. For example, when the first line is 
-   // shortened by exactly one character, a CRLF separator's LF character falls 
-   // at the position where an LF-only separator would be expected, making the 
+   // Test data for edge cases where separator validation cannot detect certain
+   // issues due to length ambiguity. For example, when the first line is
+   // shortened by exactly one character, a CRLF separator's LF character falls
+   // at the position where an LF-only separator would be expected, making the
    // error undetectable by length validation alone.
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", _lineSeparatorCrlf)]         // Name length -1 so total length indicates Lf only and Lf falls in correct position
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", _lineSeparatorLf)]           // Name length -1 so total length indicates no separator so separator chars not checked
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", LineSeparatorCrlf)]         // Name length -1 so total length indicates Lf only and Lf falls in correct position
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<", LineSeparatorLf)]           // Name length -1 so total length indicates no separator so separator chars not checked
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnTrue_WhenUndetectableInvalidSeparator(
       String name,
       String lineSeparator)
@@ -228,9 +230,9 @@ public class Icao9303SizeTD2AlgorithmTests
    }
 
    [Theory]
-   [InlineData(_lineSeparatorNone)]
-   [InlineData(_lineSeparatorCrlf)]
-   [InlineData(_lineSeparatorLf)]
+   [InlineData(LineSeparatorNone)]
+   [InlineData(LineSeparatorCrlf)]
+   [InlineData(LineSeparatorLf)]
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnTrue_WhenLineSeparatorIsValid(String lineSeparator)
    {
       // Arrange.
@@ -299,7 +301,7 @@ public class Icao9303SizeTD2AlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         documentNumber: documentNumber, 
+         documentNumber: documentNumber,
          dateOfBirth: "0000000",
          dateOfExpiry: "0000000",
          compositeCheckDigit: compositeCheckDigit);
@@ -348,7 +350,7 @@ public class Icao9303SizeTD2AlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         lineSeparator: _lineSeparatorNone,
+         lineSeparator: LineSeparatorNone,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
          dateOfExpiry: dateOfExpiry,
@@ -371,7 +373,7 @@ public class Icao9303SizeTD2AlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          documentNumber: documentNumber,
          dateOfBirth: dateOfBirth,
          dateOfExpiry: dateOfExpiry,
@@ -395,7 +397,7 @@ public class Icao9303SizeTD2AlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         lineSeparator: _lineSeparatorCrlf,
+         lineSeparator: LineSeparatorCrlf,
          documentNumber: documentNumber,
          optionalData: optionalData,
          compositeCheckDigit: compositeCheckDigit);
@@ -553,7 +555,7 @@ public class Icao9303SizeTD2AlgorithmTests
 
    [Theory]
    [InlineData("<<<<<<<<<0", "<<<<<<0", "<<<<<<0", "<<<<<<<", "0")]
-   [InlineData("<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0<<<<<<", "0")]        // If using extended document number then must have at least one digit (the check digit) before first filler char 
+   [InlineData("<<<<<<<<<<", "<<<<<<0", "<<<<<<0", "0<<<<<<", "0")]        // If using extended document number then must have at least one digit (the check digit) before first filler char
    public void Icao9303SizeTD2Algorithm_Validate_ShouldReturnTrue_WhenFieldsAreAllFillerCharacters(
       String documentNumber,
       String dateOfBirth,

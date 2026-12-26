@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Luhn
+// Ignore Spelling: Luhn
 
 namespace CheckDigits.Net.Utility;
 
@@ -6,8 +6,8 @@ namespace CheckDigits.Net.Utility;
 ///   Provides extension methods for System.Int32 (int) values.
 /// </summary>
 /// <remarks>
-///   Contains static extension methods intended for internal use within the 
-///   assembly; see individual members for details on behavior and thread 
+///   Contains static extension methods intended for internal use within the
+///   assembly; see individual members for details on behavior and thread
 ///   safety.
 /// </remarks>
 internal static class Int32Extensions
@@ -20,17 +20,17 @@ internal static class Int32Extensions
       /// </summary>
       /// <remarks>
       ///   <para>
-      ///      The weights used by the ICAO 9303 algorithm are 7, 3, 1 with the 
+      ///      The weights used by the ICAO 9303 algorithm are 7, 3, 1 with the
       ///      next weight after 1 rolling back over to 7.
       ///   </para>
       ///   <para>
-      ///      <paramref name="num"/> is not checked to confirm that it is a 
+      ///      <paramref name="num"/> is not checked to confirm that it is a
       ///      valid ICAO 9303 weight. If it is not a valid weight then the
       ///      result is undefined.
       ///   </para>
       /// </remarks>
       /// <returns>
-      ///   The ICAO 9303 weight that follows the supplied 
+      ///   The ICAO 9303 weight that follows the supplied
       ///   <paramref name="num"/>.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -38,20 +38,20 @@ internal static class Int32Extensions
          => num == 1 ? 7 : num / 2;     // Integer division, 7 -> 3, 3 -> 1; 1 -> 7
 
       /// <summary>
-      ///   Process Luhn algorithm odd position digit by doubling and 
+      ///   Process Luhn algorithm odd position digit by doubling and
       ///   summing individual digits of the result.
       /// </summary>
       /// <remarks>
       ///   <para>
-      ///      For odd positions in Luhn algorithm, the digit is doubled. If 
+      ///      For odd positions in Luhn algorithm, the digit is doubled. If
       ///      the doubled value is ≥ 10, sum its individual digits.
       ///   </para>
       ///   <para>
-      ///      Examples: 1 → 2 (stays 2); 5 → 10 → 1+0 = 1; 
+      ///      Examples: 1 → 2 (stays 2); 5 → 10 → 1+0 = 1;
       ///      8 → 16 → 1+6 = 7; 9 → 18 → 1+8 = 9.
       ///   </para>
       ///   <para>
-      ///      Input values should be a single digit (0-9). Results for 
+      ///      Input values should be a single digit (0-9). Results for
       ///      values outside this range are undefined.
       ///   </para>
       /// </remarks>
@@ -101,7 +101,7 @@ internal static class Int32Extensions
       public Int32 TensDigit() => num / 10;
 
       /// <summary>
-      ///   Converts an integer value between 0 and 9 to its corresponding ASCII 
+      ///   Converts an integer value between 0 and 9 to its corresponding ASCII
       ///   digit character.
       /// </summary>
       /// <remarks>
@@ -109,14 +109,14 @@ internal static class Int32Extensions
       ///   return an unexpected value.
       /// </remarks>
       /// <returns>
-      ///   The ASCII digit character in the range '0'-'9' that represents the 
+      ///   The ASCII digit character in the range '0'-'9' that represents the
       ///   integer value.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public Char ToAsciiDigit() => (Char)(Chars.DigitZero + num);
 
       /// <summary>
-      ///   Converts an integer value between 0 and 10 to its corresponding 
+      ///   Converts an integer value between 0 and 10 to its corresponding
       ///   ASCII extended decimal digit character (where 10 is represented by
       ///   'X').
       /// </summary>
@@ -141,7 +141,7 @@ internal static class Int32Extensions
       ///   return an unexpected value.
       /// </remarks>
       /// <returns>
-      ///   The ASCII digit character in the range 'A'-'Z' that represents the 
+      ///   The ASCII digit character in the range 'A'-'Z' that represents the
       ///   integer value.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -1,5 +1,9 @@
-﻿namespace CheckDigits.Net.Utility;
+namespace CheckDigits.Net.Utility;
 
+/// <summary>
+///   Utility class that supports creation of a map of a range of characters to
+///   their integer equivalents.
+/// </summary>
 internal static class CharacterMap
 {
    /// <summary>
@@ -20,7 +24,7 @@ internal static class CharacterMap
    /// </returns>
    /// <remarks>
    ///   <paramref name="start"/> and <paramref name="end"/> are automatically
-   ///   normalized if <paramref name="end"/> is less than 
+   ///   normalized if <paramref name="end"/> is less than
    ///   <paramref name="start"/>.
    /// </remarks>
    public static Int32[] CreateCharacterMap(
@@ -41,7 +45,7 @@ internal static class CharacterMap
       var result = new Int32[end - start + 1];
 
       // Using Int32 instead of Char suggested by Copilot AI review (Claude Haiku 4.5).
-      for(Int32 i = start; i <= end; i++)
+      for (Int32 i = start; i <= end; i++)
       {
          result[i - start] = map((Char)i);
       }

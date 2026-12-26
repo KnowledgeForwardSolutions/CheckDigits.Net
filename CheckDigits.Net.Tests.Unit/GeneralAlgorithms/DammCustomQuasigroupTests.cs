@@ -1,20 +1,21 @@
-﻿// Ignore Spelling: Damm Quasigroup
+// Ignore Spelling: Damm Quasigroup
 
 namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class DammCustomQuasigroupTests
 {
-   public Char GetDecimalCheckCharacter(Int32 value) => (Char)(value + '0');
+   public static Char GetDecimalCheckCharacter(Int32 value) => (Char)(value + '0');
 
-   public Char GetVowelCheckCharacter(Int32 value) => value switch
+   public static Char GetVowelCheckCharacter(Int32 value) => value switch
    {
       0 => 'A',
       1 => 'E',
       2 => 'I',
       3 => 'O',
       4 => 'U',
-      _ => throw new ArgumentOutOfRangeException(nameof(value), "Value must be between 0 and 4.")
-   }; 
+      _ => throw new ArgumentOutOfRangeException(nameof(value), "Value must be between 0 and 4."),
+   };
+
    public static Int32 MapDecimalCharacter(Char c) => c - '0';
 
    public static Int32 MapVowelCharacter(Char c) => c switch
@@ -24,18 +25,18 @@ public class DammCustomQuasigroupTests
       'I' => 2,
       'O' => 3,
       'U' => 4,
-      _ => c - 'A' // This will return a value outside the valid range, which we want for testing purposes.
-                   // See DammCustomQuasigroup_ConstructorCharOverload_ShouldThrowArgumentException_WhenQuasigroupTableHasValueLessThanZero
-                   // and DammCustomQuasigroup_ConstructorCharOverload_ShouldThrowArgumentException_WhenQuasigroupTableHasValueGreaterThanOrder tests.
+      _ => c - 'A', // This will return a value outside the valid range, which we want for testing purposes.
+                    // See DammCustomQuasigroup_ConstructorCharOverload_ShouldThrowArgumentException_WhenQuasigroupTableHasValueLessThanZero
+                    // and DammCustomQuasigroup_ConstructorCharOverload_ShouldThrowArgumentException_WhenQuasigroupTableHasValueGreaterThanOrder tests.
    };
 
-   private static readonly Int32[,] _order2QuasigroupTable = 
+   private static readonly Int32[,] _order2QuasigroupTable =
    {
       { 0, 1 },
       { 1, 0 },
    };
 
-   private static readonly Char[,] _vowelsQuasigroupTable = 
+   private static readonly Char[,] _vowelsQuasigroupTable =
    {
       { 'A', 'E', 'I', 'O', 'U' },
       { 'E', 'A', 'O', 'U', 'I' },
@@ -152,7 +153,7 @@ public class DammCustomQuasigroupTests
       var quasigroupTable = new Int32[,]
       {
          { 0, 1, 2 },
-         { 1, 0, 2 }
+         { 1, 0, 2 },
       };
       var expectedMessage = Resources.SquareQuasigroupTableRequired + "*";
 
@@ -175,7 +176,7 @@ public class DammCustomQuasigroupTests
       var quasigroupTable = new Int32[,]
       {
          { 1, 0 },
-         { 0, 1 }
+         { 0, 1 },
       };
       var expectedMessage = Resources.QuasigroupTableDiagonalElementsMustBeZero + "*";
 
@@ -199,7 +200,7 @@ public class DammCustomQuasigroupTests
       {
          { 0, 1, 2 },
          { 2, 0, 2 },
-         { 1, 2, 0 }
+         { 1, 2, 0 },
       };
       var expectedMessage = Resources.QuasigroupTableRowContainsDuplicateValues + "*";
 
@@ -223,7 +224,7 @@ public class DammCustomQuasigroupTests
       {
          { 0, 2, 1 },
          { 2, 0, 1 },
-         { 1, 2, 0 }
+         { 1, 2, 0 },
       };
       var expectedMessage = Resources.QuasigroupTableColumnContainsDuplicateValues + "*";
 
@@ -395,7 +396,7 @@ public class DammCustomQuasigroupTests
       var quasigroupTable = new Char[,]
       {
          { 'A', 'E', 'I' },
-         { 'I', 'A', 'E' }
+         { 'I', 'A', 'E' },
       };
       var expectedMessage = Resources.SquareQuasigroupTableRequired + "*";
 
@@ -418,7 +419,7 @@ public class DammCustomQuasigroupTests
       var quasigroupTable = new Char[,]
       {
          { 'E', 'A' },
-         { 'A', 'E' }
+         { 'A', 'E' },
       };
       var expectedMessage = Resources.QuasigroupTableDiagonalElementsMustBeZero + "*";
 
@@ -442,7 +443,7 @@ public class DammCustomQuasigroupTests
       {
          { 'A', 'E', 'I' },
          { 'I', 'A', 'I' },
-         { 'E', 'I', 'A' }
+         { 'E', 'I', 'A' },
       };
       var expectedMessage = Resources.QuasigroupTableRowContainsDuplicateValues + "*";
 
@@ -466,7 +467,7 @@ public class DammCustomQuasigroupTests
       {
          { 'A', 'I', 'E' },
          { 'I', 'A', 'E' },
-         { 'E', 'I', 'A' }
+         { 'E', 'I', 'A' },
       };
       var expectedMessage = Resources.QuasigroupTableColumnContainsDuplicateValues + "*";
 

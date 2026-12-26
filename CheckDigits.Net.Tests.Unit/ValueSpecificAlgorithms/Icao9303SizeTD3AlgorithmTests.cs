@@ -1,29 +1,29 @@
-﻿// Ignore Spelling: Icao Mrz
+// Ignore Spelling: Icao Mrz
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
 public class Icao9303SizeTD3AlgorithmTests
 {
-   private readonly Icao9303SizeTD3Algorithm _sut = new();
-
    // Example MRZ from https://www.icao.int/publications/Documents/9303_p4_cons_en.pdf
-   private const String _mrzFirstLine = "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
-   private const String _mrzSecondLine = "L898902C36UTO7408122F1204159ZE184226B<<<<<10";
+   // private const String _mrzFirstLine = "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<";
+   // private const String _mrzSecondLine = "L898902C36UTO7408122F1204159ZE184226B<<<<<10";
 
-   private const String _lineSeparatorNone = "";
-   private const String _lineSeparatorCrlf = "\r\n";
-   private const String _lineSeparatorLf = "\n";
+   private const String LineSeparatorNone = "";
+   private const String LineSeparatorCrlf = "\r\n";
+   private const String LineSeparatorLf = "\n";
 
-   private const String _emptyPassportNumber = "0000000000";
-   private const String _emptyDateOfBirth = "0000000";
-   private const String _emptyDateOfExpiry = "0000000";
-   private const String _emptyPersonalNumber = "<<<<<<<<<<<<<<<";
+   private const String EmptyPassportNumber = "0000000000";
+   private const String EmptyDateOfBirth = "0000000";
+   private const String EmptyDateOfExpiry = "0000000";
+   private const String EmptyPersonalNumber = "<<<<<<<<<<<<<<<";
+
+   private readonly Icao9303SizeTD3Algorithm _sut = new();
 
    private static String GetTestValue(
       String documentCode = "P<",
       String issuingState = "UTO",
       String name = "ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<",
-      String lineSeparator = _lineSeparatorNone,
+      String lineSeparator = LineSeparatorNone,
       String passportNumber = "L898902C36",              // 9 alphanumeric characters + 1 check digit
       String nationality = "UTO",
       String dateOfBirth = "7408122",                    // 6 digit characters + 1 check digit
@@ -36,10 +36,10 @@ public class Icao9303SizeTD3AlgorithmTests
       $"{passportNumber}{nationality}{dateOfBirth}{sex}{dateOfExpiry}{personalNumber}{compositeCheckDigit}";
 
    private static String GetTestValueWithCalculatedCompositeCheckDigit(
-      String passportNumber = _emptyPassportNumber,
-      String dateOfBirth = _emptyDateOfBirth,
-      String dateOfExpiry = _emptyDateOfExpiry,
-      String personalNumber = _emptyPersonalNumber)
+      String passportNumber = EmptyPassportNumber,
+      String dateOfBirth = EmptyDateOfBirth,
+      String dateOfExpiry = EmptyDateOfExpiry,
+      String personalNumber = EmptyPersonalNumber)
    {
       var compositeCheckDigit = GetCompositeCheckDigit(
          passportNumber,
@@ -62,15 +62,15 @@ public class Icao9303SizeTD3AlgorithmTests
    /// <remarks>
    ///   Use this method when testing invalid characters in a field. By
    ///   calculating the field check digit for the input data, we can be sure
-   ///   that the invalid character error is caught and not accidentally 
+   ///   that the invalid character error is caught and not accidentally
    ///   catching the error with the field check digit.
    /// </remarks>
    private static String GetFieldCheckDigit(String str)
    {
       var sum = 0;
       var weight = 7;
-      
-      foreach(var ch in str)
+
+      foreach (var ch in str)
       {
          var num = ch.MapIcao9303Character();
          sum += num * weight;
@@ -79,7 +79,9 @@ public class Icao9303SizeTD3AlgorithmTests
 
       var checkDigit = Math.Abs(sum % 10);      // ABS needed because mod of negative number is negative (ex. -77 % 1 = -7)
 
+#pragma warning disable CA1305 // Specify IFormatProvider
       return checkDigit.ToString();
+#pragma warning restore CA1305
    }
 
    /// <summary>
@@ -88,7 +90,7 @@ public class Icao9303SizeTD3AlgorithmTests
    ///   error.
    /// </summary>
    /// <remarks>
-   ///   Use this method when testing individual field errors. By supplying a 
+   ///   Use this method when testing individual field errors. By supplying a
    ///   composite check digit that is valid for the input data we can be sure
    ///   that we're testing the field level error and not accidentally catching
    ///   the error with the composite check digit.
@@ -109,11 +111,13 @@ public class Icao9303SizeTD3AlgorithmTests
 
       var compositeCheckDigit = Math.Abs(sum % 10);   // ABS needed because mod of negative number is negative (ex. -77 % 1 = -7)
 
+#pragma warning disable CA1305 // Specify IFormatProvider
       return compositeCheckDigit.ToString();
+#pragma warning restore CA1305
 
       void SummarizeField(String str)
       {
-         foreach(var ch in str)
+         foreach (var ch in str)
          {
             var num = ch.MapIcao9303Character();
             sum += num * weight;
@@ -195,8 +199,8 @@ public class Icao9303SizeTD3AlgorithmTests
       => _sut.Validate(String.Empty).Should().BeFalse();
 
    [Theory]
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", _lineSeparatorNone)]      // Name -1 char and default line separator = total length 87
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<<", _lineSeparatorCrlf)]    // Name + 1 char and CRLF separator = total length 91
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", LineSeparatorNone)]      // Name -1 char and default line separator = total length 87
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<<", LineSeparatorCrlf)]    // Name + 1 char and CRLF separator = total length 91
    public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenValueIsInvalidLength(
       String name,
       String lineSeparator)
@@ -209,13 +213,13 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   // Test data for edge cases where separator validation cannot detect certain 
-   // issues due to length ambiguity. For example, when the first line is 
-   // shortened by exactly one character, a CRLF separator's LF character falls 
-   // at the position where an LF-only separator would be expected, making the 
+   // Test data for edge cases where separator validation cannot detect certain
+   // issues due to length ambiguity. For example, when the first line is
+   // shortened by exactly one character, a CRLF separator's LF character falls
+   // at the position where an LF-only separator would be expected, making the
    // error undetectable by length validation alone.
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", _lineSeparatorCrlf)]         // Name length -1 so total length indicates Lf only and Lf falls in correct position
-   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", _lineSeparatorLf)]           // Name length -1 so total length indicates no separator so separator chars not checked
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", LineSeparatorCrlf)]         // Name length -1 so total length indicates Lf only and Lf falls in correct position
+   [InlineData("ERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<", LineSeparatorLf)]           // Name length -1 so total length indicates no separator so separator chars not checked
    public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenUndetectableInvalidSeparator(
       String name,
       String lineSeparator)
@@ -228,9 +232,9 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]
-   [InlineData(_lineSeparatorNone)]
-   [InlineData(_lineSeparatorCrlf)]
-   [InlineData(_lineSeparatorLf)]
+   [InlineData(LineSeparatorNone)]
+   [InlineData(LineSeparatorCrlf)]
+   [InlineData(LineSeparatorLf)]
    public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnTrue_WhenLineSeparatorIsValid(String lineSeparator)
    {
       // Arrange.
@@ -299,7 +303,7 @@ public class Icao9303SizeTD3AlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         lineSeparator: _lineSeparatorNone,
+         lineSeparator: LineSeparatorNone,
          passportNumber: passportNumber,
          dateOfBirth: "0000000",
          dateOfExpiry: "0000000",
@@ -359,7 +363,7 @@ public class Icao9303SizeTD3AlgorithmTests
    {
       // Arrange.
       var value = GetTestValue(
-         lineSeparator: _lineSeparatorLf,
+         lineSeparator: LineSeparatorLf,
          passportNumber: passportNumber,
          dateOfBirth: dateOfBirth,
          dateOfExpiry: dateOfExpiry,
@@ -636,20 +640,20 @@ public class Icao9303SizeTD3AlgorithmTests
    }
 
    [Theory]                               // NOTE: values do not include field check digit
-   [InlineData("!E184226BCDE01")]         // ! - symbol preceding digit block        
-   [InlineData("Z?184226BCDE01")]         // ? - symbol preceding uppercase letter block        
-   [InlineData("ZE]84226BCDE01")]         // ] - symbol preceding lowercase letter block  
-   [InlineData("ZE1a4226BCDE01")]         // a - lowercase letter             
-   [InlineData("ZE18~226BCDE01")]         // ~ - symbol following lowercase letter block   
-   [InlineData("ZE184\u215326BCDE01")]    // Unicode fraction 1/3            
-   [InlineData("ZE1842\u0BE66BCDE01")]    // Unicode Tamil digit 0        
-   [InlineData("ZE18422\u00D6BCDE01")]    // Unicode uppercase O with umlaut        
-   [InlineData("ZE184226\u00F6CDE01")]    // Unicode lowercase o with umlaut        
-   [InlineData("ZE184226B!DE01")]         // ! - symbol preceding digit block                   
-   [InlineData("ZE184226BC?E01")]         // ? - symbol preceding uppercase letter block            
-   [InlineData("ZE184226BCD]01")]         // ] - symbol preceding lowercase letter block        
-   [InlineData("ZE184226BCDEa1")]         // a - lowercase letter                   
-   [InlineData("ZE184226BCDE0~")]         // ~ - symbol following lowercase letter block         
+   [InlineData("!E184226BCDE01")]         // ! - symbol preceding digit block
+   [InlineData("Z?184226BCDE01")]         // ? - symbol preceding uppercase letter block
+   [InlineData("ZE]84226BCDE01")]         // ] - symbol preceding lowercase letter block
+   [InlineData("ZE1a4226BCDE01")]         // a - lowercase letter
+   [InlineData("ZE18~226BCDE01")]         // ~ - symbol following lowercase letter block
+   [InlineData("ZE184\u215326BCDE01")]    // Unicode fraction 1/3
+   [InlineData("ZE1842\u0BE66BCDE01")]    // Unicode Tamil digit 0
+   [InlineData("ZE18422\u00D6BCDE01")]    // Unicode uppercase O with umlaut
+   [InlineData("ZE184226\u00F6CDE01")]    // Unicode lowercase o with umlaut
+   [InlineData("ZE184226B!DE01")]         // ! - symbol preceding digit block
+   [InlineData("ZE184226BC?E01")]         // ? - symbol preceding uppercase letter block
+   [InlineData("ZE184226BCD]01")]         // ] - symbol preceding lowercase letter block
+   [InlineData("ZE184226BCDEa1")]         // a - lowercase letter
+   [InlineData("ZE184226BCDE0~")]         // ~ - symbol following lowercase letter block
    public void Icao9303SizeTD3Algorithm_Validate_ShouldReturnFalse_WhenPersonalNumberContainsInvalidCharacter(String personalNumber)
    {
       // Arrange.

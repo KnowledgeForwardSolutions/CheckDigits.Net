@@ -1,38 +1,37 @@
-﻿// Ignore Spelling: Icao
+// Ignore Spelling: Icao
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
 ///   Algorithm used to validate the check digits contained in the MRZ (Machine
-///   Readable Zone) of ICAO (International Civil Aviation Organization) Machine 
+///   Readable Zone) of ICAO (International Civil Aviation Organization) Machine
 ///   Readable Travel Visas (both format MRV-A and format MRV-B).
 /// </summary>
 /// <remarks>
 ///   <para>
-///      Machine Readable Travel Visas support two formats, MRV-A and MRV-B. 
+///      Machine Readable Travel Visas support two formats, MRV-A and MRV-B.
 ///      MRV-A uses two lines of 44 characters while MRV-B uses two lines of 36
-///      characters. 
-///      <see cref="Icao9303MachineReadableVisaAlgorithm.Validate(String)"/> can
-///      validate either format and will validate the length of the input string 
-///      and the (optional) separator characters if the length indicates that 
-///      they should be present.
+///      characters. <see cref="Validate(String)"/> can validate either format
+///      and will validate the length of the input string and the (optional)
+///      separator characters if the length indicates that they should be
+///      present.
 ///   </para>
 ///   <para>
-///      For MRV-A, if the input is 88 characters long, then it is assumed that 
-///      no line separator characters are present. If the input is 89 characters 
-///      long, then Validate will confirm that a single LF ('\n') character is 
-///      used to separate the lines. If the input is 90 characters in length, 
-///      then Validate will confirm that CRLF characters ('\r' + '\n') are used 
-///      to separate the lines. Other lengths and separator characters are not 
+///      For MRV-A, if the input is 88 characters long, then it is assumed that
+///      no line separator characters are present. If the input is 89 characters
+///      long, then Validate will confirm that a single LF ('\n') character is
+///      used to separate the lines. If the input is 90 characters in length,
+///      then Validate will confirm that CRLF characters ('\r' + '\n') are used
+///      to separate the lines. Other lengths and separator characters are not
 ///      allowed.
 ///   </para>
 ///   <para>
-///      For MRV-B, if the input is 72 characters long, then it is assumed that 
-///      no line separator characters are present. If the input is 73 characters 
-///      long, then Validate will confirm that a single LF ('\n') character is 
-///      used to separate the lines. If the input is 74 characters in length, 
-///      then Validate will confirm that CRLF characters ('\r' + '\n') are used 
-///      to separate the lines. Other lengths and separator characters are not 
+///      For MRV-B, if the input is 72 characters long, then it is assumed that
+///      no line separator characters are present. If the input is 73 characters
+///      long, then Validate will confirm that a single LF ('\n') character is
+///      used to separate the lines. If the input is 74 characters in length,
+///      then Validate will confirm that CRLF characters ('\r' + '\n') are used
+///      to separate the lines. Other lengths and separator characters are not
 ///      allowed.
 ///   </para>
 ///   <para>
@@ -45,41 +44,41 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 ///      </list>
 ///   </para>
 ///   <para>
-///      Valid characters are decimal digits (0-9), uppercase alphabetic 
-///      characters (A-Z) and a filler character ('&lt;'). Note that characters 
-///      in positions other than the document number, date of birth and date of 
+///      Valid characters are decimal digits (0-9), uppercase alphabetic
+///      characters (A-Z) and a filler character ('&lt;'). Note that characters
+///      in positions other than the document number, date of birth and date of
 ///      expiry fields (and line separator characters) are not validated.
 ///   </para>
 ///   <para>
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Uses the same Modulus 10 algorithm as the 
-///      <see cref="Icao9303Algorithm"/> and has the same weaknesses as that 
+///      Uses the same Modulus 10 algorithm as the
+///      <see cref="Icao9303Algorithm"/> and has the same weaknesses as that
 ///      algorithm.
 ///   </para>
 /// </remarks>
 public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
 {
-   private const Int32 _initialWeight = 7;
-   private static readonly FieldDetails[] _fields = [       // starting position, field length, valid num upper bound
-      new (0, 9, 35),         // Document number field, allows alphanumeric characters plus placeholder char
-      new (13, 6, 9),         // Date of birth field, allows digit characters plus placeholder char
-      new (21, 6, 9)];        // Date of expiry field, allows digit characters plus placeholder char
-
-   private const Int32 _numFields = 3;
-   private const Int32 _formatALineLength = 44;
-   private const Int32 _formatBLineLength = 36;
+   private const Int32 InitialWeight = 7;
+   private const Int32 NumFields = 3;
+   private const Int32 FormatALineLength = 44;
+   private const Int32 FormatBLineLength = 36;
 
    // Format A valid lengths for the three supported line separator options.
-   private const Int32 _formatANullValidLength = _formatALineLength * 2;
-   private const Int32 _formatACrlfValidLength = _formatANullValidLength + 2;
-   private const Int32 _formatALfValidLength = _formatANullValidLength + 1;
+   private const Int32 FormatANullValidLength = FormatALineLength * 2;
+   private const Int32 FormatACrlfValidLength = FormatANullValidLength + 2;
+   private const Int32 FormatALfValidLength = FormatANullValidLength + 1;
 
    // Format B valid lengths for the three supported line separator options.
-   private const Int32 _formatBNullValidLength = _formatBLineLength * 2;
-   private const Int32 _formatBCrlfValidLength = _formatBNullValidLength + 2;
-   private const Int32 _formatBLfValidLength = _formatBNullValidLength + 1;
+   private const Int32 FormatBNullValidLength = FormatBLineLength * 2;
+   private const Int32 FormatBCrlfValidLength = FormatBNullValidLength + 2;
+   private const Int32 FormatBLfValidLength = FormatBNullValidLength + 1;
+
+   private static readonly FieldDetails[] _fields = [ // starting position, field length, valid num upper bound
+      new(0, 9, 35),         // Document number field, allows alphanumeric characters plus placeholder char
+      new(13, 6, 9),         // Date of birth field, allows digit characters plus placeholder char
+      new(21, 6, 9)];        // Date of expiry field, allows digit characters plus placeholder char
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Icao9303MachineReadableVisaAlgorithmDescription;
@@ -94,17 +93,20 @@ public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
       {
          return false;
       }
+
       if (!TryValidateLengthAndSeparators(value, out var lineLength, out var lineSeparatorLength))
       {
          return false;
       }
 
-      for (var fieldIndex = 0; fieldIndex < _numFields; fieldIndex++)
+      for (var fieldIndex = 0; fieldIndex < NumFields; fieldIndex++)
       {
          Int32 num;
          var fieldSum = 0;
-         var fieldWeight = _initialWeight;
+         var fieldWeight = InitialWeight;
+#pragma warning disable IDE0008 // Use explicit type
          var (start, end) = _fields[fieldIndex].GetFieldBounds(lineLength, lineSeparatorLength);
+#pragma warning restore IDE0008 // Use explicit type
          var numUpperBound = _fields[fieldIndex].NumUpperBound;
          for (var charIndex = start; charIndex < end; charIndex++)
          {
@@ -149,13 +151,13 @@ public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
    {
       (lineLength, lineSeparatorLength) = value.Length switch
       {
-         _formatANullValidLength => (_formatALineLength, 0),
-         _formatACrlfValidLength => (_formatALineLength, 2),
-         _formatALfValidLength => (_formatALineLength, 1),
-         _formatBNullValidLength => (_formatBLineLength, 0),
-         _formatBCrlfValidLength => (_formatBLineLength, 2),
-         _formatBLfValidLength => (_formatBLineLength, 1),
-         _ => (-1, 0)
+         FormatANullValidLength => (FormatALineLength, 0),
+         FormatACrlfValidLength => (FormatALineLength, 2),
+         FormatALfValidLength => (FormatALineLength, 1),
+         FormatBNullValidLength => (FormatBLineLength, 0),
+         FormatBCrlfValidLength => (FormatBLineLength, 2),
+         FormatBLfValidLength => (FormatBLineLength, 1),
+         _ => (-1, 0),
       };
 
       return lineLength != -1 && ValidateSeparator(value, lineLength, lineSeparatorLength);
@@ -176,13 +178,13 @@ public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
          1 => value[lineLength] == Chars.LineFeed,
          2 => value[lineLength] == Chars.CarriageReturn
               && value[lineLength + 1] == Chars.LineFeed,
-         _ => false
+         _ => false,
       };
    }
 
    /// <summary>
-   ///   Represents the positional and size information for a field within a 
-   ///   data line, including its starting character position, length, and the 
+   ///   Represents the positional and size information for a field within a
+   ///   data line, including its starting character position, length, and the
    ///   upper bound of a field character when converted to an integer.
    /// </summary>
    /// <param name="CharPosition">
@@ -194,14 +196,14 @@ public sealed class Icao9303MachineReadableVisaAlgorithm : ICheckDigitAlgorithm
    /// <param name="NumUpperBound">
    ///   The upper bound of a field character when converted to an integer.
    /// </param>
-   #if NET7_0_OR_GREATER
+#if NET7_0_OR_GREATER
    private readonly record struct FieldDetails(Int32 CharPosition, Int32 Length, Int32 NumUpperBound)
-   #else
+#else
    private record struct FieldDetails(Int32 CharPosition, Int32 Length, Int32 NumUpperBound)
-   #endif
+#endif
    {
       [Pure]
-      public readonly (Int32 start, Int32 end) GetFieldBounds(
+      public readonly (Int32 Start, Int32 End) GetFieldBounds(
          Int32 lineLength,
          Int32 lineSeparatorLength)
       {

@@ -1,16 +1,16 @@
-﻿// Ignore Spelling: Damm Quasigroup
+// Ignore Spelling: Damm Quasigroup
 
 namespace CheckDigits.Net.GeneralAlgorithms;
 
 /// <summary>
-///   Generalized version of the Damm algorithm which allows the consumer to 
-///   define a custom quasigroup instead of relying on the decimal quasigroup 
+///   Generalized version of the Damm algorithm which allows the consumer to
+///   define a custom quasigroup instead of relying on the decimal quasigroup
 ///   used by <see cref="DammAlgorithm"/>.
 /// </summary>
 /// <param name="quasigroup">
-///   Custom quasigroup object to use in the check value calculations. The 
-///   quasigroup also defines the supported character set and handles mapping 
-///   characters to their integer equivalent and from calculated check values 
+///   Custom quasigroup object to use in the check value calculations. The
+///   quasigroup also defines the supported character set and handles mapping
+///   characters to their integer equivalent and from calculated check values
 ///   back to a character value.
 /// </param>
 /// <remarks>
@@ -22,7 +22,7 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 ///   defined by the supplied quasigroup.
 ///   </para>
 ///   <para>
-///   Assumes that the check character (if present) is the right-most character 
+///   Assumes that the check character (if present) is the right-most character
 ///   in the input value.
 ///   </para>
 ///   <para>
@@ -33,19 +33,19 @@ namespace CheckDigits.Net.GeneralAlgorithms;
 ///   two-character transpositions of adjacent characters.
 ///   </para>
 ///   <para>
-///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///   and can validate values that contain non-check digit characters (such as 
-///   spaces or dashes for human readability) when used with an 
-///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///   This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///   and can validate values that contain non-check digit characters (such as
+///   spaces or dashes for human readability) when used with an
+///   <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///   character is never masked.
 ///   </para>
 /// </remarks>
 public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
 {
+   private const Int32 ValidateMinLength = 2;
    private readonly IDammQuasigroup _quasigroup = quasigroup ?? throw new ArgumentNullException(
          nameof(quasigroup),
          Resources.QuasigroupDefinitionRequiredMessage);
-   private const Int32 _validateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.DammCustomQuasigroupAlgorithmDescription;
@@ -54,7 +54,7 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
    public String AlgorithmName => Resources.DammCustomQuasigroupAlgorithmName;
 
    /// <inheritdoc/>
-   public Boolean TryCalculateCheckDigit(String value, out Char checkDigit) 
+   public Boolean TryCalculateCheckDigit(String value, out Char checkDigit)
    {
       checkDigit = Chars.NUL;
       if (String.IsNullOrEmpty(value))
@@ -72,6 +72,7 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
          {
             return false;
          }
+
          interim = _quasigroup[interim, current];
       }
 
@@ -80,9 +81,9 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
    }
 
    /// <inheritdoc/>
-   public Boolean Validate(String value) 
+   public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -97,6 +98,7 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
          {
             return false;
          }
+
          interim = _quasigroup[interim, current];
       }
 
@@ -110,6 +112,7 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -125,14 +128,17 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
          {
             continue;
          }
+
          var current = _quasigroup.MapCharacter(value[index]);
          if (current < 0 || current >= order)
          {
             return false;
          }
+
          interim = _quasigroup[interim, current];
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
@@ -145,7 +151,7 @@ public sealed class DammCustomQuasigroupAlgorithm(IDammQuasigroup quasigroup) : 
       {
          return false;
       }
-      
+
       interim = _quasigroup[interim, checkDigit];
       return interim == 0;
    }

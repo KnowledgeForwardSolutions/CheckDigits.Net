@@ -1,20 +1,17 @@
-﻿// Ignore Spelling: Validator luhn
+// Ignore Spelling: Validator luhn
 
 namespace CheckDigits.Net.Tests.Benchmarks.Comparisons;
 
 [MemoryDiagnoser]
 public class FluentValidationComparisons
 {
-   public static readonly PaymentRequest _paymentRequest = new PaymentRequest();
+   public static readonly PaymentRequest _paymentRequest = new();
 
-   public static readonly PaymentValidatorCreditCard _creditCardValidator = 
-      new PaymentValidatorCreditCard();
+   public static readonly PaymentValidatorCreditCard _creditCardValidator = new();
 
-   public static readonly PaymentValidatorLuhnCheckDigit _luhnCheckDigitValidator =
-      new PaymentValidatorLuhnCheckDigit();
+   public static readonly PaymentValidatorLuhnCheckDigit _luhnCheckDigitValidator = new();
 
-   public static readonly PaymentValidatorMaskedLuhnCheckDigit _maskedLuhnCheckDigitValidator =
-      new PaymentValidatorMaskedLuhnCheckDigit();
+   public static readonly PaymentValidatorMaskedLuhnCheckDigit _maskedLuhnCheckDigitValidator = new();
 
    [Benchmark(Baseline = true)]
    [Arguments("4012888888881881")]

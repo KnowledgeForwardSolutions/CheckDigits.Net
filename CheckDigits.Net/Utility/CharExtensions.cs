@@ -1,11 +1,11 @@
-﻿namespace CheckDigits.Net.Utility;
+namespace CheckDigits.Net.Utility;
 
 /// <summary>
 ///   Provides extension methods for System.Char (char) values.
 /// </summary>
 /// <remarks>
-///   Contains static extension methods intended for internal use within the 
-///   assembly; see individual members for details on behavior and thread 
+///   Contains static extension methods intended for internal use within the
+///   assembly; see individual members for details on behavior and thread
 ///   safety.
 /// </remarks>
 internal static class CharExtensions
@@ -17,11 +17,11 @@ internal static class CharExtensions
       ///   (i.e. not A, E, I, O or U).
       /// </summary>
       /// <returns>
-      ///   <see langword="true"/> if the character is an ASCII uppercase 
+      ///   <see langword="true"/> if the character is an ASCII uppercase
       ///   consonant letter;  otherwise, <see langword="false"/>.
       /// </returns>
       public Boolean IsAsciiConsonantUpper()
-         => ch.IsAsciiLetterUpper() 
+         => ch.IsAsciiLetterUpper()
             && ch != Chars.UpperCaseA
             && ch != Chars.UpperCaseE
             && ch != Chars.UpperCaseI
@@ -34,7 +34,7 @@ internal static class CharExtensions
       ///   modulus 11 check digit algorithms).
       /// </summary>
       /// <returns>
-      ///   <see langword="true"/> if the character is in the range '0'-'9' or 
+      ///   <see langword="true"/> if the character is in the range '0'-'9' or
       ///   is 'X'; otherwise, <see langword="false"/>.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -45,16 +45,16 @@ internal static class CharExtensions
       ///   Determines whether the character is an ASCII digit.
       /// </summary>
       /// <returns>
-      ///   <see langword="true"/> if the character is in the range '0'-'9'; 
+      ///   <see langword="true"/> if the character is in the range '0'-'9';
       ///   otherwise, <see langword="false"/>.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
       public Boolean IsAsciiDigit()
 #if NET7_0_OR_GREATER
          => Char.IsAsciiDigit(ch);
-         #else
+#else
          => ch is >= Chars.DigitZero and <= Chars.DigitNine;
-      #endif
+#endif
 
       /// <summary>
       ///   Determines whether the character is an uppercase OR lowercase ASCII
@@ -76,7 +76,7 @@ internal static class CharExtensions
       ///   Determines whether the character is an uppercase ASCII letter.
       /// </summary>
       /// <returns>
-      ///   <see langword="true"/> if the character is in the range 'A'-'Z'; 
+      ///   <see langword="true"/> if the character is in the range 'A'-'Z';
       ///   otherwise, <see langword="false"/>.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -103,7 +103,7 @@ internal static class CharExtensions
       ///   Maps an uppercase Latin letter to its zero-based alphabetical index.
       /// </summary>
       /// <remarks>
-      ///   For characters outside the uppercase Latin range, the returned value 
+      ///   For characters outside the uppercase Latin range, the returned value
       ///   can be outside 0 through 25.
       /// </remarks>
       /// <returns>
@@ -113,15 +113,15 @@ internal static class CharExtensions
       public Int32 MapAsciiUppercaseAlpha() => ch - Chars.UpperCaseA;
 
       /// <summary>
-      ///   Maps an ASCII digit or uppercase ASCII letter to its base-36 numeric 
+      ///   Maps an ASCII digit or uppercase ASCII letter to its base-36 numeric
       ///   value.
       /// </summary>
       /// <remarks>
-      ///   Only ASCII uppercase letters are supported; lowercase and 
+      ///   Only ASCII uppercase letters are supported; lowercase and
       ///   non-alphanumeric characters return -1.
       /// </remarks>
       /// <returns>
-      ///   A value from 0 to 35 for ASCII digits ('0'-'9') and  uppercase 
+      ///   A value from 0 to 35 for ASCII digits ('0'-'9') and  uppercase
       ///   letters ('A'-'Z'); otherwise, -1.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -130,7 +130,7 @@ internal static class CharExtensions
          {
             _ when ch.IsAsciiDigit() => ch.MapAsciiDigit(),
             _ when ch.IsAsciiLetterUpper() => 10 + (ch - Chars.UpperCaseA),
-            _ => -1
+            _ => -1,
          };
 
       /// <summary>
@@ -138,8 +138,8 @@ internal static class CharExtensions
       ///   equivalents (0-9).
       /// </summary>
       /// <remarks>
-      ///   Does not validate that the character is a decimal digit; non-digit 
-      ///   characters produce a value based on their character code offset from 
+      ///   Does not validate that the character is a decimal digit; non-digit
+      ///   characters produce a value based on their character code offset from
       ///   the ASCII character '0'.
       /// </remarks>
       /// <returns>
@@ -153,12 +153,12 @@ internal static class CharExtensions
       ///   integer equivalents (0-9, 10).
       /// </summary>
       /// <remarks>
-      ///   Does not validate that the character is an extended decimal digit; 
-      ///   non-digit characters (other than 'X') produce a value based on their 
+      ///   Does not validate that the character is an extended decimal digit;
+      ///   non-digit characters (other than 'X') produce a value based on their
       ///   character code offset from the ASCII character '0'.
       /// </remarks>
       /// <returns>
-      ///   10 when the character is 'X'; otherwise, the integer value of the 
+      ///   10 when the character is 'X'; otherwise, the integer value of the
       ///   digit character.
       /// </returns>
       [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -166,12 +166,12 @@ internal static class CharExtensions
          => ch == Chars.UpperCaseX ? 10 : ch - Chars.DigitZero;
 
       /// <summary>
-      ///   Maps characters from the ICAO 9303 characterset 
-      ///   ('0'-'9', 'A'-Z', '&lt;') to their integer equivalents 
+      ///   Maps characters from the ICAO 9303 characterset
+      ///   ('0'-'9', 'A'-Z', '&lt;') to their integer equivalents
       ///   (0-9, 10-35, 0). Invalid characters are mapped to -1.
       /// </summary>
       /// <returns>
-      ///   The ICAO 9303 integer equivalent of the supplied 
+      ///   The ICAO 9303 integer equivalent of the supplied
       ///   <paramref name="ch"/> ('0'-'9' -> 0-9, 'A'-Z' -> 10-35, '&lt;' -> 0)
       ///   or -1 for invalid characters.
       /// </returns>
@@ -182,7 +182,7 @@ internal static class CharExtensions
             _ when ch.IsAsciiDigit() => ch.MapAsciiDigit(),
             _ when ch.IsAsciiLetterUpper() => 10 + (ch - Chars.UpperCaseA),
             Chars.LeftAngleBracket => 0,
-            _ => -1
+            _ => -1,
          };
    }
 }

@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
 ///   ISO/IEC 7064 MOD 11,10 check digit algorithm. Hybrid system algorithm with
@@ -12,29 +12,31 @@
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 ///   <para>
 ///      Will detect all single character transcription errors, nearly 100% of
 ///      character transposition errors, jump transposition errors, and circular
-///      shift errors and a high proportion of double character transcription 
+///      shift errors and a high proportion of double character transcription
 ///      errors (two separate single character transcription errors in the same
 ///      value).
 ///   </para>
 ///   <para>
-///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///      and can validate values that contain non-check digit characters (such 
-///      as spaces or dashes included for human readability) when used with an 
-///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///      and can validate values that contain non-check digit characters (such
+///      as spaces or dashes included for human readability) when used with an
+///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///      character is never masked.
 ///   </para>
 /// </remarks>
+#pragma warning disable IDE1006 // Naming Styles
 public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
+#pragma warning restore IDE1006 // Naming Styles
 {
-   private const Int32 _modulus = 10;
-   private const Int32 _modulusPlus1 = 11;
-   private const Int32 _validateMinLength = 2;
+   private const Int32 Modulus = 10;
+   private const Int32 ModulusPlus1 = 11;
+   private const Int32 ValidateMinLength = 2;
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Iso7064Mod11_10AlgorithmDescription;
@@ -51,7 +53,7 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
          return false;
       }
 
-      var product = _modulus;
+      var product = Modulus;
       for (var index = 0; index < value.Length; index++)
       {
          var ch = value[index];
@@ -59,20 +61,22 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
          {
             return false;
          }
+
          var num = ch.MapAsciiDigit();
          product += num;
-         if (product > _modulus)
+         if (product > Modulus)
          {
-            product -= _modulus;
+            product -= Modulus;
          }
+
          product *= 2;
-         if (product >= _modulusPlus1)
+         if (product >= ModulusPlus1)
          {
-            product -= _modulusPlus1;
+            product -= ModulusPlus1;
          }
       }
 
-      var x = (_modulus - product + 1) % _modulus;
+      var x = (Modulus - product + 1) % Modulus;
       checkDigit = x.ToAsciiDigit();
 
       return true;
@@ -81,12 +85,12 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
 
-      var product = _modulus;
+      var product = Modulus;
       Char ch;
       Int32 num;
       var processLength = value.Length - 1;
@@ -97,16 +101,18 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
          {
             return false;
          }
+
          num = ch.MapAsciiDigit();
          product += num;
-         if (product > _modulus)
+         if (product > Modulus)
          {
-            product -= _modulus;
+            product -= Modulus;
          }
+
          product *= 2;
-         if (product >= _modulusPlus1)
+         if (product >= ModulusPlus1)
          {
-            product -= _modulusPlus1;
+            product -= ModulusPlus1;
          }
       }
 
@@ -115,11 +121,12 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
       {
          return false;
       }
+
       num = ch.MapAsciiDigit();
 
       product += num;
 
-      return product % _modulus == 1;
+      return product % Modulus == 1;
    }
 
    /// <inheritdoc/>
@@ -129,12 +136,13 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
       }
 
-      var product = _modulus;
+      var product = Modulus;
       Char ch;
       Int32 num;
       var processedDigits = 0;
@@ -145,24 +153,29 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
          {
             continue;
          }
+
          ch = value[index];
          if (!ch.IsAsciiDigit())
          {
             return false;
          }
+
          num = ch.MapAsciiDigit();
          product += num;
-         if (product > _modulus)
+         if (product > Modulus)
          {
-            product -= _modulus;
+            product -= Modulus;
          }
+
          product *= 2;
-         if (product >= _modulusPlus1)
+         if (product >= ModulusPlus1)
          {
-            product -= _modulusPlus1;
+            product -= ModulusPlus1;
          }
+
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
@@ -173,10 +186,11 @@ public sealed class Iso7064Mod11_10Algorithm : ISingleCheckDigitAlgorithm, IMask
       {
          return false;
       }
+
       num = ch.MapAsciiDigit();
 
       product += num;
 
-      return product % _modulus == 1;
+      return product % Modulus == 1;
    }
 }

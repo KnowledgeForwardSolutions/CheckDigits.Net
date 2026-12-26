@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Iso7064;
+namespace CheckDigits.Net.Iso7064;
 
 /// <summary>
 ///   ISO/IEC 7064 MOD 11-2 check digit algorithm. Pure system algorithm with
@@ -9,7 +9,7 @@
 ///      Valid characters are decimal digits (0-9).
 ///   </para>
 ///   <para>
-///      Check digit calculated by the algorithm is a decimal digit (0-9) or an 
+///      Check digit calculated by the algorithm is a decimal digit (0-9) or an
 ///      uppercase 'X'.
 ///   </para>
 ///   <para>
@@ -19,28 +19,30 @@
 ///   <para>
 ///      Will detect all single character transcription errors, nearly 100% of
 ///      character transposition errors, jump transposition errors, and circular
-///      shift errors and a high proportion of double character transcription 
+///      shift errors and a high proportion of double character transcription
 ///      errors (two separate single character transcription errors in the same
 ///      value).
 ///   </para>
 ///   <para>
-///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/> 
-///      and can validate values that contain non-check digit characters (such 
-///      as spaces or dashes included for human readability) when used with an 
-///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit 
+///      This algorithm implements <see cref="IMaskedCheckDigitAlgorithm"/>
+///      and can validate values that contain non-check digit characters (such
+///      as spaces or dashes included for human readability) when used with an
+///      <see cref="ICheckDigitMask"/>. Note that the trailing check digit
 ///      character is never masked.
 ///   </para>
 /// </remarks>
+#pragma warning disable IDE1006 // Naming Styles
 public sealed class Iso7064Mod11_2Algorithm : ISingleCheckDigitAlgorithm, IMaskedCheckDigitAlgorithm
+#pragma warning restore IDE1006 // Naming Styles
 {
-   private const Int32 _modulus = 11;
-   private const Int32 _radix = 2;
-   private const Int32 _validateMinLength = 2;
+   private const Int32 Modulus = 11;
+   private const Int32 Radix = 2;
+   private const Int32 ValidateMinLength = 2;
 
    // Reduce threshold is calculated to ensure that (sum + digit) * radix will
    // not overflow a 32-bit integer.
-   private const Int32 _digitMaxValue = 9;
-   private const Int32 _reduceThreshold = (Int32.MaxValue / _radix) - (_digitMaxValue + 1);
+   private const Int32 DigitMaxValue = 9;
+   private const Int32 ReduceThreshold = (Int32.MaxValue / Radix) - (DigitMaxValue + 1);
 
    /// <inheritdoc/>
    public String AlgorithmDescription => Resources.Iso7064Mod11_2AlgorithmDescription;
@@ -65,16 +67,17 @@ public sealed class Iso7064Mod11_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          {
             return false;
          }
+
          var num = ch.MapAsciiDigit();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
       }
 
-      var remainder = sum % _modulus;
-      var x = (_modulus - remainder + 1) % _modulus;
+      var remainder = sum % Modulus;
+      var x = (Modulus - remainder + 1) % Modulus;
       checkDigit = x.ToAsciiExtendedDecimalDigit();         // Allow for x = 10 which would use 'X' for the check digit
 
       return true;
@@ -83,7 +86,7 @@ public sealed class Iso7064Mod11_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length < _validateMinLength)
+      if (String.IsNullOrEmpty(value) || value.Length < ValidateMinLength)
       {
          return false;
       }
@@ -99,24 +102,26 @@ public sealed class Iso7064Mod11_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          {
             return false;
          }
+
          num = ch.MapAsciiDigit();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
       }
 
       ch = value[^1];
-      if (!ch.IsAsciiExtendedDecimalDigit())       // Allow for 'X' check digit (value of 10)
+      if (!ch.IsAsciiExtendedDecimalDigit()) // Allow for 'X' check digit (value of 10)
       {
          return false;
       }
+
       num = ch.MapAsciiExtendedDecimalDigit();
 
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 
    /// <inheritdoc/>
@@ -126,6 +131,7 @@ public sealed class Iso7064Mod11_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
       {
          throw new ArgumentNullException(nameof(mask), Resources.NullMaskMessage);
       }
+
       if (String.IsNullOrEmpty(value))
       {
          return false;
@@ -142,33 +148,38 @@ public sealed class Iso7064Mod11_2Algorithm : ISingleCheckDigitAlgorithm, IMaske
          {
             continue;
          }
+
          ch = value[index];
          if (!ch.IsAsciiDigit())
          {
             return false;
          }
+
          num = ch.MapAsciiDigit();
-         sum = (sum + num) * _radix;
-         if (sum >= _reduceThreshold)
+         sum = (sum + num) * Radix;
+         if (sum >= ReduceThreshold)
          {
-            sum %= _modulus;
+            sum %= Modulus;
          }
+
          processedDigits++;
       }
+
       if (processedDigits == 0)
       {
          return false;
       }
 
       ch = value[^1];
-      if (!ch.IsAsciiExtendedDecimalDigit())       // Allow for 'X' check digit (value of 10)
+      if (!ch.IsAsciiExtendedDecimalDigit()) // Allow for 'X' check digit (value of 10)
       {
          return false;
       }
+
       num = ch.MapAsciiExtendedDecimalDigit();
 
       sum += num;
 
-      return sum % _modulus == 1;
+      return sum % Modulus == 1;
    }
 }

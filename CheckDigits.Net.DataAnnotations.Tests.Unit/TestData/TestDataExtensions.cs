@@ -1,8 +1,9 @@
-﻿namespace CheckDigits.Net.DataAnnotations.Tests.Unit.TestData;
+namespace CheckDigits.Net.DataAnnotations.Tests.Unit.TestData;
 
 public static class TestDataExtensions
 {
    public static ValidationAttribute ToCheckDigitAttribute(this String algorithmName)
+#pragma warning disable CS0618 // Type or member is obsolete
       => algorithmName switch
       {
          nameof(AbaRtnAlgorithm) => new CheckDigitAttribute<AbaRtnAlgorithm>(),
@@ -41,10 +42,12 @@ public static class TestDataExtensions
          nameof(SedolAlgorithm) => new CheckDigitAttribute<SedolAlgorithm>(),
          nameof(VerhoeffAlgorithm) => new CheckDigitAttribute<VerhoeffAlgorithm>(),
          nameof(VinAlgorithm) => new CheckDigitAttribute<VinAlgorithm>(),
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
+#pragma warning restore CS0618 // Type or member is obsolete
 
    public static IFooRequest ToFooRequest(this String algorithmName)
+#pragma warning disable CS0618 // Type or member is obsolete
       => algorithmName switch
       {
          nameof(AbaRtnAlgorithm) => new FooAbaRtn(),
@@ -83,17 +86,19 @@ public static class TestDataExtensions
          nameof(SedolAlgorithm) => new FooSedol(),
          nameof(VerhoeffAlgorithm) => new FooVerhoeff(),
          nameof(VinAlgorithm) => new FooVin(),
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
+#pragma warning restore CS0618 // Type or member is obsolete
 
    public static String ToInvalidMaskedRequestValue(this String algorithmName)
       => algorithmName switch
       {
-         nameof(LuhnAlgorithm) => "3059 6300 0902 0004",                               // Diners Club test card number with two digit transposition error 69 -> 96 
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         nameof(LuhnAlgorithm) => "3059 6300 0902 0004",                               // Diners Club test card number with two digit transposition error 69 -> 96
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
 
    public static String ToInvalidRequestValue(this String algorithmName)
+#pragma warning disable CS0618 // Type or member is obsolete
       => algorithmName switch
       {
          nameof(AbaRtnAlgorithm) => "122238821",                                       // US Bank with single digit transcription error 5 -> 8
@@ -104,13 +109,13 @@ public static class TestDataExtensions
          nameof(IbanAlgorithm) => "AL32502111090000000001234567",                      // AL35202111090000000001234567 with two digit transposition error 52 -> 25
          nameof(Icao9303Algorithm) => "7438122",                                       // 7408122 with single digit transcription error (0 -> 3)
          nameof(Icao9303MachineReadableVisaAlgorithm) => "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<E231458907UTO7408122F1204159<<<<<<<<<<<<<<<<",               // Format A, D231458907 with single character transcription error (D -> E)
-         //nameof(Icao9303MachineReadableVisaAlgorithm) => "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<D231458907UTO7408212F1204159<<<<<<<<",                               // Format B, 7408122 with two digit transposition error (12 -> 21)
+         // nameof(Icao9303MachineReadableVisaAlgorithm) => "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<D231458907UTO7408212F1204159<<<<<<<<",                               // Format B, 7408122 with two digit transposition error (12 -> 21)
          nameof(Icao9303SizeTD1Algorithm) => "I<UTOE231458907<<<<<<<<<<<<<<<7408122F1204159UTO<<<<<<<<<<<6ERIKSSON<<ANNA<MARIA<<<<<<<<<<",                         // D231458907 with single character transcription error (D -> E)
          nameof(Icao9303SizeTD2Algorithm) => "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<E231458907UTO7408122F1204159<<<<<<<6",                                           // D231458907 with single character transcription error (D -> E)
          nameof(Icao9303SizeTD3Algorithm) => "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<L898902C36UTO7408122F1204159ZE184226B<<<<<17",                           // ZE184226B<<<<<1 with two char transposition error (ZE -> EZ)
          nameof(IsanAlgorithm) => "0000ABCD1234FEDC72112AABB6",                        // 0000ABCD1234FEDC71122AABB6 with jump transposition error 112 -> 211
          nameof(IsinAlgorithm) => "US02079J1079",                                      // US02079K1079 with single character transcription error K -> J
-         nameof(Iso6346Algorithm) => "MEDU7807688",                                    // MEDU8707688 with two digit transposition error 87 -> 78 
+         nameof(Iso6346Algorithm) => "MEDU7807688",                                    // MEDU8707688 with two digit transposition error 87 -> 78
          nameof(Iso7064CustomDanishAlgorithm) => "SØSTESDA",                           // Danish word for sister "SØSTER" with single char transcription error R -> S
          nameof(Iso7064CustomLettersAlgorithm) => "QWERTUDVORAKY",                     // QWERTYDVORAKY with single char transcription error Y -> U
          nameof(Iso7064CustomNumericSupplementalAlgorithm) => "0000000444767411",
@@ -122,7 +127,7 @@ public static class TestDataExtensions
          nameof(Iso7064Mod37_36Algorithm) => "QWERDYTVORAK1",                          // QWERTYDVORAK1 with jump transposition error TYD -> DYT
          nameof(Iso7064Mod661_26Algorithm) => "RASDFQWERTYLKJHL",                      // ASDFQWERTYLKJHLR with circular shift error
          nameof(Iso7064Mod97_10Algorithm) => "163217541835191038",                     // 163217581835191038 with single char transcription error 8 -> 4
-         nameof(LuhnAlgorithm) => "3059630009020004",                                  // Diners Club test card number with two digit transposition error 69 -> 96 
+         nameof(LuhnAlgorithm) => "3059630009020004",                                  // Diners Club test card number with two digit transposition error 69 -> 96
          nameof(Modulus10_13Algorithm) => "4006383133931",                             // EAN-13 with two digit transposition error (13 -> 31)
          nameof(Modulus10_1Algorithm) => "7742185",                                    // CAS Registry Number 7732185 with single digit transcription error 3 -> 4
          nameof(Modulus10_2Algorithm) => "1020569",                                    // IMO Number 1010569 with single digit transcription error 1 -> 2
@@ -133,31 +138,33 @@ public static class TestDataExtensions
          nameof(SedolAlgorithm) => "3174865",                                          // 3134865 with single digit transcription error 3 -> 7
          nameof(VerhoeffAlgorithm) => "84736430459837284567892",                       // Jump transposition error using "84736430954837284567892" as a valid value (954 -> 459)
          nameof(VinAlgorithm) => "1G8ZG217XWZ157259",                                  // Two character transposition 12 -> 21
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
+#pragma warning restore CS0618 // Type or member is obsolete
 
    public static ValidationAttribute ToMaskedCheckDigitAttribute(this String algorithmName)
       => algorithmName switch
       {
          nameof(LuhnAlgorithm) => new MaskedCheckDigitAttribute<LuhnAlgorithm, CreditCardMask>(),
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
 
    public static IFooRequest ToMaskedFooRequest(this String algorithmName)
       => algorithmName switch
       {
          nameof(LuhnAlgorithm) => new FooMaskedLuhn(),
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
 
    public static String ToValidMaskedRequestValue(this String algorithmName)
       => algorithmName switch
       {
          nameof(LuhnAlgorithm) => "4012 8888 8888 1881",                               // Visa test credit card number
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
 
    public static String ToValidRequestValue(this String algorithmName)
+#pragma warning disable CS0618 // Type or member is obsolete
       => algorithmName switch
       {
          nameof(AbaRtnAlgorithm) => "111000025",                                       // Worked example from Wikipedia (https://en.wikipedia.org/wiki/ABA_routing_transit_number#Check_digit)
@@ -168,7 +175,7 @@ public static class TestDataExtensions
          nameof(IbanAlgorithm) => "GB82WEST12345698765432",                            // Worked example from Wikipedia https://en.wikipedia.org/wiki/International_Bank_Account_Number
          nameof(Icao9303Algorithm) => "7408122",                                       // Example from https://www.icao.int/publications/Documents/9303_p4_cons_en.pdf
          nameof(Icao9303MachineReadableVisaAlgorithm) => "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<L898902C<3UTO6908061F9406236ZE184226B<<<<<<<",                 // Format A, Example MRZ from https://www.icao.int/publications/Documents/9303_p7_cons_en.pdf
-         //nameof(Icao9303MachineReadableVisaAlgorithm) => "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<L898902C<3UTO6908061F9406236ZE184226",                                 // Format B, Example MRZ from https://www.icao.int/publications/Documents/9303_p7_cons_en.pdf
+         // nameof(Icao9303MachineReadableVisaAlgorithm) => "V<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<L898902C<3UTO6908061F9406236ZE184226",                                 // Format B, Example MRZ from https://www.icao.int/publications/Documents/9303_p7_cons_en.pdf
          nameof(Icao9303SizeTD1Algorithm) => "I<UTOD231458907<<<<<<<<<<<<<<<7408122F1204159UTO<<<<<<<<<<<6ERIKSSON<<ANNA<MARIA<<<<<<<<<<",                           // Example MRZ from https://www.icao.int/publications/Documents/9303_p5_cons_en.pdf
          nameof(Icao9303SizeTD2Algorithm) => "I<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<D231458907UTO7408122F1204159<<<<<<<6",                                             // Example MRZ from https://www.icao.int/publications/Documents/9303_p6_cons_en.pdf
          nameof(Icao9303SizeTD3Algorithm) => "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<L898902C36UTO7408122F1204159ZE184226B<<<<<10",                             // Example MRZ from https://www.icao.int/publications/Documents/9303_p4_cons_en.pdf
@@ -179,7 +186,7 @@ public static class TestDataExtensions
          nameof(Iso7064CustomLettersAlgorithm) => "QWERTYDVORAKY",
          nameof(Iso7064CustomNumericSupplementalAlgorithm) => "07940",
          nameof(Iso7064Mod11_10Algorithm) => "07945",                                  // Example from ISO 7064 specification
-         nameof(Iso7064Mod11_2Algorithm) => "0000000073669144",                        // ISNI for Richard, Zachary from https://isni.org/page/search-database/  
+         nameof(Iso7064Mod11_2Algorithm) => "0000000073669144",                        // ISNI for Richard, Zachary from https://isni.org/page/search-database/
          nameof(Iso7064Mod1271_36Algorithm) => "ISO793W",                              // Example from ISO/IEC 7064 specification
          nameof(Iso7064Mod27_26Algorithm) => "QWERTYDVORAKY",                          // From CheckDigits.Net.Tests.Unit.Iso7064Mod27_26AlgorithmTests
          nameof(Iso7064Mod37_2Algorithm) => "A999914123456N",                          // Example ISBT from https://www.isbt128.org/_files/ugd/83d6e1_9c7ba55fbdd44a80947bc310cdd92382.pdf
@@ -197,6 +204,7 @@ public static class TestDataExtensions
          nameof(SedolAlgorithm) => "BKPBC67",                                          // Google bond
          nameof(VerhoeffAlgorithm) => "84736430954837284567892",                       // Test data from https://codereview.stackexchange.com/questions/221229/verhoeff-check-digit-algorithm
          nameof(VinAlgorithm) => "1M8GDM9AXKP042788",                                  // Worked example from Wikipedia (https://en.wikipedia.org/wiki/Vehicle_identification_number#Check-digit_calculation)
-         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name")
+         _ => throw new ArgumentOutOfRangeException(nameof(algorithmName), algorithmName, "Unrecognized algorithm name"),
       };
+#pragma warning restore CS0618 // Type or member is obsolete
 }

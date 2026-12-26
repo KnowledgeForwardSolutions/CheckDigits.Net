@@ -1,9 +1,9 @@
-﻿// Ignore Spelling: Isin
+// Ignore Spelling: Isin
 
 namespace CheckDigits.Net.ValueSpecificAlgorithms;
 
 /// <summary>
-///   International Securities Identification Number (ISIN) algorithm. Variation 
+///   International Securities Identification Number (ISIN) algorithm. Variation
 ///   of the Luhn algorithm that supports alphanumeric characters in the input.
 /// </summary>
 /// <remarks>
@@ -14,22 +14,24 @@ namespace CheckDigits.Net.ValueSpecificAlgorithms;
 ///      Check digit calculated by the algorithm is a decimal digit (0-9).
 ///   </para>
 ///   <para>
-///      Assumes that the check digit (if present) is the right-most digit in 
+///      Assumes that the check digit (if present) is the right-most digit in
 ///      the input value.
 ///   </para>
 ///   <para>
-///      Will detect all single-digit transcription errors and most two digit 
-///      transpositions of adjacent digits (except 09 <-> 90). Will not detect 
-///      transpositions of two letters. Will detect most twin errors 
-///      (i.e. 11 <-> 44) except 22 <-> 55,  33 <-> 66 and 44 <-> 77.
+///      Will detect all single-digit transcription errors and most two digit
+///      transpositions of adjacent digits (except 09 &lt;-> 90). Will not
+///      detect transpositions of two letters. Will detect most twin errors
+///      (i.e. 11 &lt;-> 44) except 22 &lt;-> 55,  33 &lt;-> 66 and 44 &lt;-> 77.
 ///   </para>
 /// </remarks>
 public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
 {
-   private const Int32 _calculateLength = 11;
-   private const Int32 _validateLength = 12;
+   private const Int32 CalculateLength = 11;
+   private const Int32 ValidateLength = 12;
+
    private static readonly Int32[] _oddLookupTable =
       CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapOddPositionLetter);
+
    private static readonly Int32[] _evenLookupTable =
       CharacterMap.CreateCharacterMap(Chars.UpperCaseA, Chars.UpperCaseZ, MapEvenPositionLetter);
 
@@ -43,7 +45,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
    public Boolean TryCalculateCheckDigit(String value, out Char checkDigit)
    {
       checkDigit = Chars.NUL;
-      if (String.IsNullOrEmpty(value) || value.Length != _calculateLength)
+      if (String.IsNullOrEmpty(value) || value.Length != CalculateLength)
       {
          return false;
       }
@@ -70,6 +72,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
             return false;
          }
       }
+
       var mod = 10 - (sum % 10);
       checkDigit = mod == 10 ? Chars.DigitZero : mod.ToAsciiDigit();
 
@@ -79,7 +82,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
    /// <inheritdoc/>
    public Boolean Validate(String value)
    {
-      if (String.IsNullOrEmpty(value) || value.Length != _validateLength)
+      if (String.IsNullOrEmpty(value) || value.Length != ValidateLength)
       {
          return false;
       }
@@ -107,6 +110,7 @@ public sealed class IsinAlgorithm : ISingleCheckDigitAlgorithm
             return false;
          }
       }
+
       var checkDigit = (10 - (sum % 10)) % 10;
 
       ch = value[^1];
