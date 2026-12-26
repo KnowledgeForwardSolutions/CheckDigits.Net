@@ -4,7 +4,7 @@ namespace CheckDigits.Net.FluentValidation.Tests.Unit;
 
 public class CheckDigitValidatorTests
 {
-   private const String _customMessage = "Card number must have a valid check digit.";
+   private const String CustomMessage = "Card number must have a valid check digit.";
 
    public class PaymentRequest
    {
@@ -17,7 +17,7 @@ public class CheckDigitValidatorTests
       {
          RuleFor(x => x.CardNumber)
             .CheckDigit(Algorithms.Luhn)
-            .WithMessage(_customMessage);
+            .WithMessage(CustomMessage);
       }
    }
 
@@ -106,7 +106,7 @@ public class CheckDigitValidatorTests
       };
 #pragma warning restore CS0618 // Type or member is obsolete
 
-   //#pragma warning disable CS0618 // Type or member is obsolete
+   // #pragma warning disable CS0618 // Type or member is obsolete
    //   public static IEnumerable<TheoryDataRow<ICheckDigitAlgorithm>> AllAlgorithms =>
    //   [
    //      new TheoryDataRow<ICheckDigitAlgorithm>(Algorithms.AbaRtn),
@@ -146,7 +146,7 @@ public class CheckDigitValidatorTests
    //      new TheoryDataRow<ICheckDigitAlgorithm>(Algorithms.Verhoeff),
    //      new TheoryDataRow<ICheckDigitAlgorithm>(Algorithms.Vin),
    //   ];
-   //#pragma warning restore CS0618 // Type or member is obsolete
+   // #pragma warning restore CS0618 // Type or member is obsolete
 
    #region Validate Tests
    // ==========================================================================
@@ -271,7 +271,7 @@ public class CheckDigitValidatorTests
       // Assert.
       result.IsValid.Should().BeFalse();
       result.Errors.Should().ContainSingle()
-         .Which.ErrorMessage.Should().Be(_customMessage);
+         .Which.ErrorMessage.Should().Be(CustomMessage);
    }
 
    #endregion

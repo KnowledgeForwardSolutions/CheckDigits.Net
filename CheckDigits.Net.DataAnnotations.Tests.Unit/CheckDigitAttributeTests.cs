@@ -4,11 +4,11 @@ namespace CheckDigits.Net.DataAnnotations.Tests.Unit;
 
 public class CheckDigitAttributeTests
 {
-   private const String _customErrorMessage = "Check digit validation failed";
+   private const String CustomErrorMessage = "Check digit validation failed";
 
    public class CustomMessageRequest
    {
-      [CheckDigit<LuhnAlgorithm>(ErrorMessage = _customErrorMessage)]
+      [CheckDigit<LuhnAlgorithm>(ErrorMessage = CustomErrorMessage)]
       public String CardNumber { get; set; } = null!;
    }
 
@@ -273,7 +273,7 @@ public class CheckDigitAttributeTests
       {
          CardNumber = "5558555555554444"           // MasterCard test card number with single digit transcription error 5 -> 8
       };
-      var expectedMessage = _customErrorMessage;
+      var expectedMessage = CustomErrorMessage;
 
       // Act.
       var results = Utility.ValidateModel(request);

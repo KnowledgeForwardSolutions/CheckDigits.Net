@@ -1,4 +1,6 @@
-﻿namespace CheckDigits.Net.FluentValidation.Tests.Unit.TestData;
+#pragma warning disable SA1649 // File name should match first type name
+
+namespace CheckDigits.Net.FluentValidation.Tests.Unit.TestData;
 
 public class Iso7064CustomDanishAlgorithm :
    Iso7064PureSystemDoubleCharacterAlgorithm

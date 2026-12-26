@@ -1,6 +1,8 @@
-﻿namespace CheckDigits.Net.DataAnnotations.Tests.Unit.TestData;
+namespace CheckDigits.Net.DataAnnotations.Tests.Unit.TestData;
 
-public class Iso7064CustomDanishAlgorithm : 
+#pragma warning disable SA1649 // File name should match first type name
+
+public class Iso7064CustomDanishAlgorithm :
    Iso7064PureSystemDoubleCharacterAlgorithm
 {
    public Iso7064CustomDanishAlgorithm()

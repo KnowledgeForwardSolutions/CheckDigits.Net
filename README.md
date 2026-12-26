@@ -9,6 +9,17 @@ demonstrate performance over a range of values and the memory allocation (if any
 Benchmarks have shown that the optimized versions of the algorithms in CheckDigits.Net 
 are up to 10X-50X faster than those in popular Nuget packages.
 
+### Associated Packages
+
+CheckDigits.Net.DataAnnotations provides custom DataAnnotation classes for validating
+that a string property includes a valid check digit for any of the algorithms included
+in CheckDigits.Net.  See https://www.nuget.org/packages/CheckDigits.Net.DataAnnotations
+for more information.
+
+CheckDigits.Net.FluentValidation integrates CheckDigits.Net with FluentValidation and
+supports adding check digit validation in your validation classes. See
+https://www.nuget.org/packages/CheckDigits.Net.FluentValidation for more information.
+
 ### Future Algorithms
 Is there an algorithm that you would like to see included in CheckDigits.Net? Use
 the "Contact owners" link on https://www.nuget.org/packages/CheckDigits.Net and 
