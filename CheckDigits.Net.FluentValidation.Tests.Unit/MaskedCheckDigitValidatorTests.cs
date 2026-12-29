@@ -31,21 +31,17 @@ public class MaskedCheckDigitValidatorTests
       }
    }
 
-   public static TheoryData<String> AllAlgorithms =>
+   public static IEnumerable<TheoryDataRow<IMaskedCheckDigitAlgorithm>> AllAlgorithms =>
    [
-      nameof(LuhnAlgorithm),
+#pragma warning disable xUnit1047  // Type not serializable
+      new TheoryDataRow<IMaskedCheckDigitAlgorithm>(MaskedAlgorithms.Luhn),
+#pragma warning restore xUnit1047  // Type not serializable
    ];
 
-   private static IMaskedCheckDigitAlgorithm GetAlgorithm(String algorithmName)
-      => algorithmName switch
+   private static ICheckDigitMask GetMask(IMaskedCheckDigitAlgorithm algorithm)
+      => algorithm switch
       {
-         nameof(LuhnAlgorithm) => MaskedAlgorithms.Luhn,
-      };
-
-   private static ICheckDigitMask GetMask(String algorithmName)
-      => algorithmName switch
-      {
-         nameof(LuhnAlgorithm) => new CreditCardMask(),
+         LuhnAlgorithm => new CreditCardMask(),
       };
 
    #region Validate Tests
@@ -55,14 +51,13 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueHasValidCheckDigit(
-      String algorithmName)
+      IMaskedCheckDigitAlgorithm algorithm)
    {
       // Arrange.
-      var algorithm = GetAlgorithm(algorithmName);
-      var mask = GetMask(algorithmName);
+      var mask = GetMask(algorithm);
       var request = new FooRequest
       {
-         Bar = algorithmName.ToMaskedValidRequestValue(),
+         Bar = algorithm.ToMaskedValidRequestValue(),
       };
       var validator = new MaskedFooValidator(algorithm, mask);
 
@@ -76,11 +71,10 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueIsNull(
-      String algorithmName)
+      IMaskedCheckDigitAlgorithm algorithm)
    {
       // Arrange.
-      var algorithm = GetAlgorithm(algorithmName);
-      var mask = GetMask(algorithmName);
+      var mask = GetMask(algorithm);
       var request = new FooRequest
       {
          Bar = null!,
@@ -97,11 +91,10 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueIsStringEmpty(
-      String algorithmName)
+      IMaskedCheckDigitAlgorithm algorithm)
    {
       // Arrange.
-      var algorithm = GetAlgorithm(algorithmName);
-      var mask = GetMask(algorithmName);
+      var mask = GetMask(algorithm);
       var request = new FooRequest
       {
          Bar = String.Empty,
@@ -118,11 +111,10 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldPass_WhenValueIsWhiteSpace(
-      String algorithmName)
+      IMaskedCheckDigitAlgorithm algorithm)
    {
       // Arrange.
-      var algorithm = GetAlgorithm(algorithmName);
-      var mask = GetMask(algorithmName);
+      var mask = GetMask(algorithm);
       var request = new FooRequest
       {
          Bar = "\t",
@@ -139,14 +131,13 @@ public class MaskedCheckDigitValidatorTests
    [Theory]
    [MemberData(nameof(AllAlgorithms))]
    public void MaskedCheckDigitValidator_Validate_ShouldFail_WhenValueHasInvalidCheckDigit(
-      String algorithmName)
+      IMaskedCheckDigitAlgorithm algorithm)
    {
       // Arrange.
-      var algorithm = GetAlgorithm(algorithmName);
-      var mask = GetMask(algorithmName);
+      var mask = GetMask(algorithm);
       var request = new FooRequest
       {
-         Bar = algorithm.GetType().Name.ToMaskedInvalidRequestValue(),
+         Bar = algorithm.ToMaskedInvalidRequestValue(),
       };
       var validator = new MaskedFooValidator(algorithm, mask);
       var expectedMessage = $"Bar must have valid {algorithm.AlgorithmName} check digit(s).";
