@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Nhs
+// Ignore Spelling: Nhs
 
 #pragma warning disable CS0618 // Type or member is obsolete
 
@@ -89,16 +89,16 @@ public class NhsAlgorithmTests
    [Theory]
    [InlineData("1000G00005")]         // Value 1000300005 would have check digit = 5. G is 20 positions later in ASCII table than 3 and would also calculate check digit 5 unless code explicitly checks for non-digit
    [InlineData("1000)00005")]         // ) is 10 positions earlier in ASCII table than 3 and would also calculate check digit 5 unless code explicitly checks for non-digit
-   [InlineData("!434765919")]         // ! - symbol preceding digit block        
-   [InlineData("9}34765919")]         // ? - symbol preceding uppercase letter block   
-   [InlineData("94A4765919")]         // A - uppercase letter 
-   [InlineData("943]765919")]         // ] - symbol preceding lowercase letter block  
-   [InlineData("9434a65919")]         // a - lowercase letter             
-   [InlineData("94347~5919")]         // ~ - symbol following lowercase letter block   
-   [InlineData("943476\u2153919")]    // Unicode fraction 1/3            
-   [InlineData("9434765\u0BE619")]    // Unicode Tamil digit 0        
-   [InlineData("94347659\u00D69")]    // Unicode uppercase O with umlaut        
-   [InlineData("\u00F6434765919")]    // Unicode lowercase o with umlaut        
+   [InlineData("!434765919")]         // ! - symbol preceding digit block
+   [InlineData("9}34765919")]         // ? - symbol preceding uppercase letter block
+   [InlineData("94A4765919")]         // A - uppercase letter
+   [InlineData("943]765919")]         // ] - symbol preceding lowercase letter block
+   [InlineData("9434a65919")]         // a - lowercase letter
+   [InlineData("94347~5919")]         // ~ - symbol following lowercase letter block
+   [InlineData("943476\u2153919")]    // Unicode fraction 1/3
+   [InlineData("9434765\u0BE619")]    // Unicode Tamil digit 0
+   [InlineData("94347659\u00D69")]    // Unicode uppercase O with umlaut
+   [InlineData("\u00F6434765919")]    // Unicode lowercase o with umlaut
    public void NhsAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 

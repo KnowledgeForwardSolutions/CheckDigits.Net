@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Ncd
+// Ignore Spelling: Ncd
 
 namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
@@ -327,7 +327,7 @@ public class NcdAlgorithmTests
    [Theory]
    [InlineData("13030/xf83gt2q")]      // 13030/xf93gt2q with single digit transcription error 9 -> 8
    [InlineData("13030/xd93gt2q")]      // 13030/xf93gt2q with single char transcription error f -> d
-   [InlineData("13030/tf5p30806k")]    // 13030/tf5p30086k with two digit transposition error 08 -> 80 
+   [InlineData("13030/tf5p30806k")]    // 13030/tf5p30086k with two digit transposition error 08 -> 80
    [InlineData("13030/ft5p30086k")]    // 13030/tf5p30086k with two char transposition error tf -> ft
    [InlineData("13030/tf53p0086k")]    // 13030/tf5p30086k with two char transposition error p3 -> 3p
    public void NcdAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsDetectableError(String value)

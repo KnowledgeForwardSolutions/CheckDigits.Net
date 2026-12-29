@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Sedol
+// Ignore Spelling: Sedol
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -94,7 +94,7 @@ public class SedolAlgorithmTests
    [Theory]
    [InlineData("B0YQ5W0")]     // Apple
    [InlineData("BSJC712")]     // Tesla
-   [InlineData("3134865")]     // Barclays 
+   [InlineData("3134865")]     // Barclays
    [InlineData("BPLW322")]     // Facebook ETF
    [InlineData("BF4LK58")]     // Google/Alphabet
    [InlineData("B10S3T0")]     // Oracle Corporation
@@ -106,7 +106,7 @@ public class SedolAlgorithmTests
    [Theory]
    [InlineData("3174865")]     // 3134865 with single digit transcription error 3 -> 7
    [InlineData("BTJC712")]     // BSJC712 with single character transcription error S -> T
-   [InlineData("3138465")]     // 3134865 with two digit transposition error 48 -> 84 
+   [InlineData("3138465")]     // 3134865 with two digit transposition error 48 -> 84
    [InlineData("BJSC712")]     // BSJC712 with two character transposition error SJ -> JS
    [InlineData("1155334")]     // 1122334 with two digit twin error 22 -> 55
    [InlineData("BBGGDD4")]     // BBCCDD4 with two letter twin error CC -> GG
@@ -122,13 +122,13 @@ public class SedolAlgorithmTests
       => _sut.Validate("K000000").Should().BeTrue();
 
    [Theory]
-   [InlineData("!0YQ5W0")]          // ! - symbol preceding digit block        
+   [InlineData("!0YQ5W0")]          // ! - symbol preceding digit block
    [InlineData("B?YQ5W0")]          // ? - symbol preceding uppercase letter block
-   [InlineData("B0AQ5W0")]          // A - uppercase vowel 
-   [InlineData("B0YE5W0")]          // E - uppercase vowel 
-   [InlineData("B0YQIW0")]          // I - uppercase vowel 
-   [InlineData("B0YQ5O0")]          // O - uppercase vowel 
-   [InlineData("U0YQ5W0")]          // U - uppercase vowel 
+   [InlineData("B0AQ5W0")]          // A - uppercase vowel
+   [InlineData("B0YE5W0")]          // E - uppercase vowel
+   [InlineData("B0YQIW0")]          // I - uppercase vowel
+   [InlineData("B0YQ5O0")]          // O - uppercase vowel
+   [InlineData("U0YQ5W0")]          // U - uppercase vowel
    [InlineData("B]YQ5W0")]          // ] - symbol preceding lowercase letter block
    [InlineData("B0aQ5W0")]          // a - lowercase vowel
    [InlineData("B0Ye5W0")]          // e - lowercase vowel
@@ -147,12 +147,12 @@ public class SedolAlgorithmTests
    [Theory]
    [InlineData("B0YQ5W!")]          // ! - symbol preceding digit block
    [InlineData("B0YQ5W?")]          // ? - symbol preceding uppercase letter block
-   [InlineData("B0YQ5WA")]          // A - uppercase vowel 
-   [InlineData("B0YQ5WE")]          // E - uppercase vowel 
-   [InlineData("B0YQ5WI")]          // I - uppercase vowel 
-   [InlineData("B0YQ5WO")]          // O - uppercase vowel 
-   [InlineData("B0YQ5WU")]          // U - uppercase vowel 
-   [InlineData("B0YQ5WZ")]          // Z - uppercase letter 
+   [InlineData("B0YQ5WA")]          // A - uppercase vowel
+   [InlineData("B0YQ5WE")]          // E - uppercase vowel
+   [InlineData("B0YQ5WI")]          // I - uppercase vowel
+   [InlineData("B0YQ5WO")]          // O - uppercase vowel
+   [InlineData("B0YQ5WU")]          // U - uppercase vowel
+   [InlineData("B0YQ5WZ")]          // Z - uppercase letter
    [InlineData("B0YQ5W]")]          // ] - symbol preceding lowercase letter block
    [InlineData("B0YQ5Wa")]          // a - lowercase vowel
    [InlineData("B0YQ5We")]          // e - lowercase vowel
@@ -172,7 +172,7 @@ public class SedolAlgorithmTests
    [InlineData("3134865")]
    [InlineData("B0YQ5W0")]
    [InlineData("BRDVMH9")]
-   public void NpiAlgorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
+   public void SedolAlgorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
       => _sut.Validate(value).Should().BeTrue();
 
    #endregion

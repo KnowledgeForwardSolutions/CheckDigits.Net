@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Iso7064;
+namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
 public class Iso7064Mod1271_36AlgorithmTests
 {
@@ -217,8 +217,8 @@ public class Iso7064Mod1271_36AlgorithmTests
    [InlineData("XS868977864229AU")]    // XS868977863229AU with single digit transcription error 3 -> 4
    [InlineData("XS768977863229AU")]    // XS868977863229AU with single digit transcription error 8 -> 7
    [InlineData("XT868977863229AU")]    // XS868977863229AU with single char transcription error S -> T
-   [InlineData("XS869877863229AU")]    // XS868977863229AU with two digit transposition error 89 -> 98 
-   [InlineData("123456789BACDEH2")]    // 123456789ABCDEH2 with two char transposition error AB -> BA 
+   [InlineData("XS869877863229AU")]    // XS868977863229AU with two digit transposition error 89 -> 98
+   [InlineData("123456789BACDEH2")]    // 123456789ABCDEH2 with two char transposition error AB -> BA
    [InlineData("XS868966863229AU")]    // XS868977863229AU with two digit twin error 77 -> 66
    [InlineData("XS868977863339AU")]    // XS868977863229AU two digit twin error 22 -> 33
    [InlineData("123456987ABCDEH2")]    // 123456789ABCDEH2 with jump transposition error 789 -> 987
@@ -364,8 +364,8 @@ public class Iso7064Mod1271_36AlgorithmTests
    [InlineData("XS8 689 778 642 29AU")]   // XS868977863229AU with single digit transcription error 3 -> 4
    [InlineData("XS7 689 778 632 29AU")]   // XS868977863229AU with single digit transcription error 8 -> 7
    [InlineData("XT8 689 778 632 29AU")]   // XS868977863229AU with single char transcription error S -> T
-   [InlineData("XS8 698 778 632 29AU")]   // XS868977863229AU with two digit transposition error 89 -> 98 
-   [InlineData("123 456 789 BAC DEH2")]   // 123456789ABCDEH2 with two char transposition error AB -> BA 
+   [InlineData("XS8 698 778 632 29AU")]   // XS868977863229AU with two digit transposition error 89 -> 98
+   [InlineData("123 456 789 BAC DEH2")]   // 123456789ABCDEH2 with two char transposition error AB -> BA
    [InlineData("XS8 689 668 632 29AU")]   // XS868977863229AU with two digit twin error 77 -> 66
    [InlineData("XS8 689 778 633 39AU")]   // XS868977863229AU two digit twin error 22 -> 33
    [InlineData("123 456 987 ABC DEH2")]   // 123456789ABCDEH2 with jump transposition error 789 -> 987

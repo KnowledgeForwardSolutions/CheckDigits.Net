@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Cusip
+// Ignore Spelling: Cusip
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -142,16 +142,16 @@ public class CusipAlgorithmTests
       => _sut.Validate(value).Should().BeTrue();
 
    [Theory]
-   [InlineData("000000000")]  //  0 =>  0 * 2 =  0 => 0 + 0 =  0 => 0
-   [InlineData("000000018")]  //  1 =>  1 * 2 =  2 => 0 + 2 =  2 => 8
-   [InlineData("000000026")]  //  2 =>  2 * 2 =  4 => 0 + 4 =  4 => 6
-   [InlineData("000000034")]  //  3 =>  3 * 2 =  6 => 0 + 6 =  6 => 4
-   [InlineData("000000042")]  //  4 =>  4 * 2 =  8 => 0 + 8 =  8 => 2
-   [InlineData("000000059")]  //  5 =>  5 * 2 = 10 => 1 + 0 =  1 => 9
-   [InlineData("000000067")]  //  6 =>  6 * 2 = 12 => 1 + 2 =  3 => 7
-   [InlineData("000000075")]  //  7 =>  7 * 2 = 14 => 1 + 4 =  5 => 5
-   [InlineData("000000083")]  //  8 =>  8 * 2 = 16 => 1 + 6 =  7 => 3
-   [InlineData("000000091")]  //  9 =>  9 * 2 = 18 => 1 + 8 =  9 => 1
+   [InlineData("000000000")]  // 0 =>  0 * 2 =  0 => 0 + 0 =  0 => 0
+   [InlineData("000000018")]  // 1 =>  1 * 2 =  2 => 0 + 2 =  2 => 8
+   [InlineData("000000026")]  // 2 =>  2 * 2 =  4 => 0 + 4 =  4 => 6
+   [InlineData("000000034")]  // 3 =>  3 * 2 =  6 => 0 + 6 =  6 => 4
+   [InlineData("000000042")]  // 4 =>  4 * 2 =  8 => 0 + 8 =  8 => 2
+   [InlineData("000000059")]  // 5 =>  5 * 2 = 10 => 1 + 0 =  1 => 9
+   [InlineData("000000067")]  // 6 =>  6 * 2 = 12 => 1 + 2 =  3 => 7
+   [InlineData("000000075")]  // 7 =>  7 * 2 = 14 => 1 + 4 =  5 => 5
+   [InlineData("000000083")]  // 8 =>  8 * 2 = 16 => 1 + 6 =  7 => 3
+   [InlineData("000000091")]  // 9 =>  9 * 2 = 18 => 1 + 8 =  9 => 1
    [InlineData("0000000A8")]  // 10 =>  0 * 2 = 20 => 2 + 0 =  2 => 8
    [InlineData("0000000B6")]  // 11 => 11 * 2 = 22 => 2 + 2 =  4 => 6
    [InlineData("0000000C4")]  // 12 => 12 * 2 = 24 => 2 + 4 =  6 => 4
@@ -185,16 +185,16 @@ public class CusipAlgorithmTests
       => _sut.Validate(value).Should().BeTrue();
 
    [Theory]
-   [InlineData("000000000")]  //  0 => 0 + 0 =  0 => 0
-   [InlineData("000000109")]  //  1 => 0 + 1 =  1 => 9
-   [InlineData("000000208")]  //  2 => 0 + 2 =  2 => 8
-   [InlineData("000000307")]  //  3 => 0 + 3 =  3 => 7
-   [InlineData("000000406")]  //  4 => 0 + 4 =  4 => 6
-   [InlineData("000000505")]  //  5 => 0 + 5 =  5 => 5
-   [InlineData("000000604")]  //  6 => 0 + 6 =  6 => 4
-   [InlineData("000000703")]  //  7 => 0 + 7 =  7 => 3
-   [InlineData("000000802")]  //  8 => 0 + 8 =  8 => 2
-   [InlineData("000000901")]  //  9 => 0 + 9 =  9 => 1
+   [InlineData("000000000")]  // 0 => 0 + 0 =  0 => 0
+   [InlineData("000000109")]  // 1 => 0 + 1 =  1 => 9
+   [InlineData("000000208")]  // 2 => 0 + 2 =  2 => 8
+   [InlineData("000000307")]  // 3 => 0 + 3 =  3 => 7
+   [InlineData("000000406")]  // 4 => 0 + 4 =  4 => 6
+   [InlineData("000000505")]  // 5 => 0 + 5 =  5 => 5
+   [InlineData("000000604")]  // 6 => 0 + 6 =  6 => 4
+   [InlineData("000000703")]  // 7 => 0 + 7 =  7 => 3
+   [InlineData("000000802")]  // 8 => 0 + 8 =  8 => 2
+   [InlineData("000000901")]  // 9 => 0 + 9 =  9 => 1
    [InlineData("000000A09")]  // 10 => 1 + 0 =  1 => 9
    [InlineData("000000B08")]  // 11 => 1 + 1 =  2 => 8
    [InlineData("000000C07")]  // 12 => 1 + 2 =  3 => 7
@@ -230,7 +230,7 @@ public class CusipAlgorithmTests
    [Theory]
    [InlineData("037833100")]     // Apple
    [InlineData("88160R101")]     // Tesla
-   [InlineData("38143VAA7")]     // Goldman Sachs GS Capital I 
+   [InlineData("38143VAA7")]     // Goldman Sachs GS Capital
    [InlineData("30303M102")]     // Meta (Facebook)
    [InlineData("38259P508")]     // Google
    [InlineData("68389X105")]     // Oracle Corporation
@@ -243,7 +243,7 @@ public class CusipAlgorithmTests
    [InlineData("037837100")]     // 037833100 with single digit transcription error 3 -> 7
    [InlineData("88160S101")]     // 88160R101 with single character transcription error R -> S
    [InlineData("39303M102")]     // 30303M102 with single digit transcription error 0 -> 9
-   [InlineData("912779GC5")]     // 912797GC5 with two digit transposition error 97 -> 79 
+   [InlineData("912779GC5")]     // 912797GC5 with two digit transposition error 97 -> 79
    [InlineData("91282JCL6")]     // 91282CJL6 with two character transposition error CJ -> JC
    [InlineData("037844100")]     // 037833100 with two digit twin error 33 -> 44
    [InlineData("38143VBB7")]     // 38143VAA7 with two letter twin error AA -> BB

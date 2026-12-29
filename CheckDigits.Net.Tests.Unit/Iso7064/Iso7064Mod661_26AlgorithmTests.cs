@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Iso7064;
+namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
 public class Iso7064Mod661_26AlgorithmTests
 {
@@ -182,7 +182,7 @@ public class Iso7064Mod661_26AlgorithmTests
       => _sut.Validate(value).Should().BeTrue();
 
    [Theory]
-   [InlineData("ISOHJTC")]                
+   [InlineData("ISOHJTC")]
    [InlineData("ABCDEFGHIJKLMNJF")]
    [InlineData("ASDFQWERTYLKJHLR")]
    [InlineData("AAAEEEIIIOOOUUUBCDEFJY")]
@@ -193,7 +193,7 @@ public class Iso7064Mod661_26AlgorithmTests
    [Theory]
    [InlineData("ABEDEFGHIJKLMNJF")]       // ABCDEFGHIJKLMNJF with single char transcription error C -> E
    [InlineData("ABCDEFGHLJKLMNJF")]       // ABCDEFGHIJKLMNJF with single char transcription error I -> L
-   [InlineData("ASBAQWERTYLKJHLR")]       // ASDFQWERTYLKJHLR with two char transposition error DF -> BA 
+   [InlineData("ASBAQWERTYLKJHLR")]       // ASDFQWERTYLKJHLR with two char transposition error DF -> BA
    [InlineData("AAAEEEIIIOPPUUUBCDEFJY")] // AAAEEEIIIOOOUUUBCDEFJY with two char twin error OO -> PP
    [InlineData("ABCFEDGHIJKLMNJF")]       // ABCDEFGHIJKLMNJF with jump transposition error DEF -> FED
    [InlineData("ABCDEFGHKJILMNJF")]       // ABCDEFGHIJKLMNJF with jump transposition error IJK -> KJI
@@ -313,7 +313,7 @@ public class Iso7064Mod661_26AlgorithmTests
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeTrue();
 
    [Theory]
-   [InlineData("ISOHJTC")]                
+   [InlineData("ISOHJTC")]
    [InlineData("ABCDEFGHIJKLMNJF")]
    [InlineData("ASDFQWERTYLKJHLR")]
    [InlineData("AAAEEEIIIOOOUUUBCDEFJY")]
@@ -324,7 +324,7 @@ public class Iso7064Mod661_26AlgorithmTests
    [Theory]
    [InlineData("ABE DEF GHI JKL MNJF")]         // ABCDEFGHIJKLMNJF with single char transcription error C -> E
    [InlineData("ABC DEF GHL JKL MNJF")]         // ABCDEFGHIJKLMNJF with single char transcription error I -> L
-   [InlineData("ASB AQW ERT YLK JHLR")]         // ASDFQWERTYLKJHLR with two char transposition error DF -> BA 
+   [InlineData("ASB AQW ERT YLK JHLR")]         // ASDFQWERTYLKJHLR with two char transposition error DF -> BA
    [InlineData("AAA EEE III OPP UUU BCD EFJY")] // AAAEEEIIIOOOUUUBCDEFJY with two char twin error OO -> PP
    [InlineData("ABC FED GHI JKL MNJF")]         // ABCDEFGHIJKLMNJF with jump transposition error DEF -> FED
    [InlineData("ABC DEF GHK JIL MNJF")]         // ABCDEFGHIJKLMNJF with jump transposition error IJK -> KJI

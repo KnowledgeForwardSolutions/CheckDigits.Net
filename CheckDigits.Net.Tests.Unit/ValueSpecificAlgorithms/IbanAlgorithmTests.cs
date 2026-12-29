@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Iban
+// Ignore Spelling: Iban
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -258,7 +258,7 @@ public class IbanAlgorithmTests
    [InlineData("GB82WEST12345608765432")]                // GB82WEST12345698765432 with single digit transcription error 9 -> 0
    [InlineData("GB82WCST12345698765432")]                // GB82WEST12345698765432 with single char transcription error E -> C
    [InlineData("AL32502111090000000001234567")]          // AL35202111090000000001234567 with two digit transposition error 52 -> 25
-   [InlineData("DO22ACUA00000000000123456789")]          // DO22ACAU00000000000123456789 with two char transposition error AU -> UA 
+   [InlineData("DO22ACUA00000000000123456789")]          // DO22ACAU00000000000123456789 with two char transposition error AU -> UA
    [InlineData("EG800112000156789012345180002")]         // EG800002000156789012345180002 with two digit twin error 00 -> 11
    [InlineData("MU43BONN0101123456789101000MUR")]        // MU43BOMM0101123456789101000MUR with two char twin error MM -> NN
    [InlineData("SC74MCBL01021334567890123456USD")]       // SC74MCBL01031234567890123456USD with jump transposition error 312 -> 213

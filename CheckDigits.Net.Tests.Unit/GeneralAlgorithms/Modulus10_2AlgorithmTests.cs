@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class Modulus10_2AlgorithmTests
 {
@@ -251,27 +251,21 @@ public class Modulus10_2AlgorithmTests
    [InlineData("0")]       // Zero would return true unless length is explicitly checked.
    [InlineData("1")]
    public void Modulus10_2Algorithm_ValidateMasked_ShouldReturnFalse_WhenInsufficientUnmaskedCharactersToCalculateCheckDigit(String value)
-   {
       // Requires at least one unmasked character plus the check digit character.
       // This should be rejected even if check digit would otherwise be valid.
-      _sut.Validate(value, _acceptAllMask).Should().BeFalse();
-   }
+      => _sut.Validate(value, _acceptAllMask).Should().BeFalse();
 
    [Fact]
    public void Modulus10_2Algorithm_ValidateMasked_ShouldReturnTrue_WhenInputHasExactly9UnmaskedDigits()
-   {
       // Nine unmasked digits plus check digit = 10 total, which is the maximum
       // allowed for this algorithm. This should be accepted if check digit is valid.
-      _sut.Validate("0000000012", _acceptAllMask).Should().BeTrue();
-   }
+      => _sut.Validate("0000000012", _acceptAllMask).Should().BeTrue();
 
    [Fact]
    public void Modulus10_2Algorithm_ValidateMasked_ShouldReturnFalse_WhenInputHasMoreThan9UnmaskedDigits()
-   {
       // Exceeds maximum: 10 unmasked digits + check digit = 11 total
       // This should be rejected even if check digit would otherwise be valid
-      _sut.Validate("00000000012", _acceptAllMask).Should().BeFalse();
-   }
+      => _sut.Validate("00000000012", _acceptAllMask).Should().BeFalse();
 
    [Theory]
    [InlineData("000 000 001 2")]

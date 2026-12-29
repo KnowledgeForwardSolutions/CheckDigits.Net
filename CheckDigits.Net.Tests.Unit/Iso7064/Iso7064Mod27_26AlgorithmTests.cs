@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Iso7064;
+namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
 public class Iso7064Mod27_26AlgorithmTests
 {
@@ -183,7 +183,7 @@ public class Iso7064Mod27_26AlgorithmTests
    [Theory]
    [InlineData("ACIOUI")]                       // AEIOUI with single char transcription error E -> C
    [InlineData("QWERTUDVORAKY")]                // QWERTYDVORAKY with single char transcription error Y -> U
-   [InlineData("ABCDEFHGIJKLMNOPQRO")]          // ABCDEFGHIJKLMNOPQRO with two char transposition error GH -> HG 
+   [InlineData("ABCDEFHGIJKLMNOPQRO")]          // ABCDEFGHIJKLMNOPQRO with two char transposition error GH -> HG
    [InlineData("THISISATESUUHISISONLYATESTT")]  // THISISATESTTHISISONLYATESTT with two char twin error TT -> UU
    [InlineData("ABCFEDGHIJKLMNOPQRO")]          // ABCDEFGHIJKLMNOPQRO with jump transposition error DEF -> FED
    [InlineData("QWERDYTVORAKY")]                // QWERTYDVORAKY with jump transposition error TYD -> DYT
@@ -307,7 +307,7 @@ public class Iso7064Mod27_26AlgorithmTests
    [Theory]
    [InlineData("ACI OUI")]                               // AEIOUI with single char transcription error E -> C
    [InlineData("QWE RTU DVO RAK Y")]                     // QWERTYDVORAKY with single char transcription error Y -> U
-   [InlineData("ABC DEF HGI JKL MNO PQR O")]             // ABCDEFGHIJKLMNOPQRO with two char transposition error GH -> HG 
+   [InlineData("ABC DEF HGI JKL MNO PQR O")]             // ABCDEFGHIJKLMNOPQRO with two char transposition error GH -> HG
    [InlineData("THI SIS ATE SUU HIS ISO NLY ATE STT")]   // THISISATESTTHISISONLYATESTT with two char twin error TT -> UU
    [InlineData("ABC FED GHI JKL MNO PQR O")]             // ABCDEFGHIJKLMNOPQRO with jump transposition error DEF -> FED
    [InlineData("QWE RDY TVO RAK Y")]                     // QWERTYDVORAKY with jump transposition error TYD -> DYT

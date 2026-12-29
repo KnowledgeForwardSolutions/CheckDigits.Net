@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Verhoeff
+// Ignore Spelling: Verhoeff
 
 namespace CheckDigits.Net.Tests.Unit.Utility;
 
@@ -42,7 +42,6 @@ public class VerhoeffMultiplicationTableTests
     [InlineData(7, 7, 6, 5, 9, 8, 2, 1, 0, 4, 3)]
     [InlineData(8, 8, 7, 6, 5, 9, 3, 2, 1, 0, 4)]
     [InlineData(9, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)]
-
     public void VerhoeffMultiplicationTable_Indexer_ShouldReturnExpectedValues(
        Int32 x,
        Int32 y0,

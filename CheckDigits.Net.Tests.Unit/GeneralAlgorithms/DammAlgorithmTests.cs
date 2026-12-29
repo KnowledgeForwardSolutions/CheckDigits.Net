@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Damm
+// Ignore Spelling: Damm
 
 namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
@@ -163,10 +163,10 @@ public class DammAlgorithmTests
    [InlineData("12G455")]
    [InlineData("12)455")]
    [InlineData("12g455")]
-   [InlineData("12\u2153455")]         // Unicode fraction 1/3      
-   [InlineData("12\u0BE6455")]         // Unicode Tamil digit 0      
-   [InlineData("12\u00D6455")]         // Unicode uppercase O with umlaut      
-   [InlineData("12\u00F6455")]         // Unicode lowercase o with umlaut     
+   [InlineData("12\u2153455")]         // Unicode fraction 1/3
+   [InlineData("12\u0BE6455")]         // Unicode Tamil digit 0
+   [InlineData("12\u00D6455")]         // Unicode uppercase O with umlaut
+   [InlineData("12\u00F6455")]         // Unicode lowercase o with umlaut
    public void DammAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsNonDigitCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 
@@ -256,10 +256,10 @@ public class DammAlgorithmTests
    [InlineData("12G 455")]
    [InlineData("12) 455")]
    [InlineData("12g 455")]
-   [InlineData("12\u2153 455")]        // Unicode fraction 1/3      
-   [InlineData("12\u0BE6 455")]        // Unicode Tamil digit 0      
-   [InlineData("12\u00D6 455")]        // Unicode uppercase O with umlaut  
-   [InlineData("12\u00F6 455")]        // Unicode lowercase o with umlaut  
+   [InlineData("12\u2153 455")]        // Unicode fraction 1/3
+   [InlineData("12\u0BE6 455")]        // Unicode Tamil digit 0
+   [InlineData("12\u00D6 455")]        // Unicode uppercase O with umlaut
+   [InlineData("12\u00F6 455")]        // Unicode lowercase o with umlaut
    public void DammAlgorithm_ValidateMasked_ShouldReturnFalse_WhenInputContainsNonDigitCharacter(String value)
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeFalse();
 

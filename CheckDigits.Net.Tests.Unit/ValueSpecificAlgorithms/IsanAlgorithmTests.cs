@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Isan
+// Ignore Spelling: Isan
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -299,7 +299,7 @@ public class IsanAlgorithmTests
    [InlineData("ISAN 1234-5678-9ABC-DEFG-N-0000-0000-5")]      // Valid MOD 37,36 value but not ISAN - G is out of range
    [InlineData("ISAN 1111-2222-3333-4444-7-ABCD-EFGH-B")]      // Valid MOD 37,36 value but not ISAN - G,H are out of range
 
-   // Invalid char in root/episode segment without version segment 
+   // Invalid char in root/episode segment without version segment
    [InlineData("ISAN !000-0000-C36D-002B-K")]                  // ! - symbol preceding digit block
    [InlineData("ISAN 0?00-0000-C36D-002B-K")]                  // ? - symbol preceding uppercase letter block
    [InlineData("ISAN 00]0-0000-C36D-002B-K")]                  // ] - symbol preceding lowercase letter block
@@ -345,7 +345,6 @@ public class IsanAlgorithmTests
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-00~0-E")]      // ~ - symbol following lowercase letter block
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-000\u2153-E")] // Unicode fraction 1/3
 
-
    public void IsanAlgorithm_ValidateFormatted_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.ValidateFormatted(value).Should().BeFalse();
 
@@ -357,7 +356,7 @@ public class IsanAlgorithmTests
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-0000-:")]
    [InlineData("ISAN 0000-0000-C36D-002B-K-0000-0000-^")]
 
-   // Invalid char in root/episode segment without version segment 
+   // Invalid char in root/episode segment without version segment
    [InlineData("ISAN 0000-0000-C37D-002B-!")]                  // ! - symbol preceding digit block
    [InlineData("ISAN 0000-0000-C37D-002B-?")]                  // ? - symbol preceding uppercase letter block
    [InlineData("ISAN 0000-0000-C37D-002B-]")]                  // ] - symbol preceding lowercase letter block

@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Verhoeff
+// Ignore Spelling: Verhoeff
 
 namespace CheckDigits.Net.Tests.Unit.Utility;
 
@@ -40,7 +40,6 @@ public class VerhoeffPermutationTableTests
     [InlineData(5, 4, 2, 8, 6, 5, 7, 3, 9, 0, 1)]
     [InlineData(6, 2, 7, 9, 3, 8, 0, 6, 4, 1, 5)]
     [InlineData(7, 7, 0, 4, 6, 9, 1, 3, 2, 5, 8)]
-
     public void VerhoeffPermutationTable_Indexer_ShouldReturnExpectedValues(
        Int32 x,
        Int32 y0,

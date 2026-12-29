@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Iso7064;
+namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
 public class Iso7064Mod37_2AlgorithmTests
 {
@@ -216,7 +216,7 @@ public class Iso7064Mod37_2AlgorithmTests
    [InlineData("A999915123456N")]      // A999914123456N with single digit transcription error 4 -> 5
    [InlineData("F123498654321H")]      // G123498654321H with single char transcription error G -> F
    [InlineData("C0003070013666")]      // C0003070014666 with single digit transcription error 4 -> 3
-   [InlineData("A999922564321S")]      // A999922654321S with two digit transposition error 65 -> 56 
+   [InlineData("A999922564321S")]      // A999922654321S with two digit transposition error 65 -> 56
    [InlineData("A999920212346*")]      // A999922012346* with two digit transposition error 20 -> 02
    [InlineData("A999933123458J")]      // A999922123458J with two digit twin error 22 -> 33
    [InlineData("C0003070014556")]      // C0003070014666 two digit twin error 66 -> 55
@@ -370,7 +370,7 @@ public class Iso7064Mod37_2AlgorithmTests
    [InlineData("A99 991 512 345 6N")]     // A999914123456N with single digit transcription error 4 -> 5
    [InlineData("F12 349 865 432 1H")]     // G123498654321H with single char transcription error G -> F
    [InlineData("C00 030 700 136 66")]     // C0003070014666 with single digit transcription error 4 -> 3
-   [InlineData("A99 992 256 432 1S")]     // A999922654321S with two digit transposition error 65 -> 56 
+   [InlineData("A99 992 256 432 1S")]     // A999922654321S with two digit transposition error 65 -> 56
    [InlineData("A99 992 021 234 6*")]     // A999922012346* with two digit transposition error 20 -> 02
    [InlineData("A99 993 312 345 8J")]     // A999922123458J with two digit twin error 22 -> 33
    [InlineData("C00 030 700 145 56")]     // C0003070014666 two digit twin error 66 -> 55

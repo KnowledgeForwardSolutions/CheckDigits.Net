@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: sut
+// Ignore Spelling: sut
 
 namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
@@ -11,8 +11,10 @@ public class Iso7064HybridSystemAlgorithmTests
 
    private static readonly Iso7064HybridSystemAlgorithm _alphabeticAlgorithm =
       new("Alphabetic", "Alphabetic, modulus = 26", 26, new LettersAlphabet());
+
    private static readonly Iso7064HybridSystemAlgorithm _alphanumericAlgorithm =
       new("Alphanumeric", "Alphanumeric, modulus = 36", 36, new AlphanumericAlphabet());
+
    private static readonly Iso7064HybridSystemAlgorithm _numericAlgorithm =
       new("Numeric", "Numeric, modulus = 10", 10, new DigitsAlphabet());
 
@@ -221,7 +223,7 @@ public class Iso7064HybridSystemAlgorithmTests
    {
       { _numericAlgorithm, "0794", '5' },
       { _alphabeticAlgorithm, "QWERTYDVORAK", 'Y' },
-      { _alphanumericAlgorithm, "A1B2C3D4E5F6G7H8I9J0K", 'I' }
+      { _alphanumericAlgorithm, "A1B2C3D4E5F6G7H8I9J0K", 'I' },
    };
 
    [Theory]
@@ -294,7 +296,7 @@ public class Iso7064HybridSystemAlgorithmTests
    {
       { _numericAlgorithm, "07945" },
       { _alphabeticAlgorithm, "QWERTYDVORAKY" },
-      { _alphanumericAlgorithm, "A1B2C3D4E5F6G7H8I9J0KI" }
+      { _alphanumericAlgorithm, "A1B2C3D4E5F6G7H8I9J0KI" },
    };
 
    [Theory]
@@ -308,7 +310,7 @@ public class Iso7064HybridSystemAlgorithmTests
    {
       { _numericAlgorithm, "123556788" },                      // 123456788 with single digit transcription error 4 -> 5
       { _numericAlgorithm, "16341758183519103" },              // 16321758183519103 with single digit transcription error 2 -> 4
-      { _numericAlgorithm, "123465788" },                      // 123456788 with two digit transposition error 56 -> 65 
+      { _numericAlgorithm, "123465788" },                      // 123456788 with two digit transposition error 56 -> 65
       { _alphabeticAlgorithm, "THISISATESUUHISISONLYATESTT" }, // THISISATESTTHISISONLYATESTT with two char twin error TT -> UU
       { _alphabeticAlgorithm, "ABCFEDGHIJKLMNOPQRO" },         // ABCDEFGHIJKLMNOPQRO with jump transposition error DEF -> FED
       { _alphabeticAlgorithm, "QWERDYTVORAKY" },               // QWERTYDVORAKY with jump transposition error TYD -> DYT
@@ -404,7 +406,7 @@ public class Iso7064HybridSystemAlgorithmTests
    }
 
    [Theory]
-   [InlineData("0")]    
+   [InlineData("0")]
    [InlineData("1")]
    public void Iso7064HybridSystemAlgorithm_ValidateMasked_ShouldReturnFalse_WhenInsufficientUnmaskedCharactersToCalculateCheckDigit(String value)
    {
@@ -429,7 +431,7 @@ public class Iso7064HybridSystemAlgorithmTests
    {
       { _numericAlgorithm, "079 45" },
       { _alphabeticAlgorithm, "QWE RTY DVO RAK Y" },
-      { _alphanumericAlgorithm, "A1B 2C3 D4E 5F6 G7H 8I9 J0K I" }
+      { _alphanumericAlgorithm, "A1B 2C3 D4E 5F6 G7H 8I9 J0K I" },
    };
 
    [Theory]
@@ -450,7 +452,7 @@ public class Iso7064HybridSystemAlgorithmTests
    {
       { _numericAlgorithm, "123 556 788" },                             // 123456788 with single digit transcription error 4 -> 5
       { _numericAlgorithm, "163 417 581 835 191 03" },                  // 16321758183519103 with single digit transcription error 2 -> 4
-      { _numericAlgorithm, "123 465 788" },                             // 123456788 with two digit transposition error 56 -> 65 
+      { _numericAlgorithm, "123 465 788" },                             // 123456788 with two digit transposition error 56 -> 65
       { _alphabeticAlgorithm, "THI SIS ATE SUU HIS ISO NLY ATE STT" },  // THISISATESTTHISISONLYATESTT with two char twin error TT -> UU
       { _alphabeticAlgorithm, "ABC FED GHI JKL MN OPQ RO" },            // ABCDEFGHIJKLMNOPQRO with jump transposition error DEF -> FED
       { _alphabeticAlgorithm, "QWE RDY TVO RAK Y" },                    // QWERTYDVORAKY with jump transposition error TYD -> DYT

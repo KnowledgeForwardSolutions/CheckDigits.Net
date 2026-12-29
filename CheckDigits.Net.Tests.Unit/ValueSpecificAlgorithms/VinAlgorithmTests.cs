@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Vin
+// Ignore Spelling: Vin
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -161,7 +161,7 @@ public class VinAlgorithmTests
 
    [Theory]
    [InlineData("1M8GDM9AXKP042788", 'X')]   // Worked example from Wikipedia (https://en.wikipedia.org/wiki/Vehicle_identification_number#Check-digit_calculation)
-   [InlineData("11111111111111111", '1')]   // Test value as per Wikipedia 
+   [InlineData("11111111111111111", '1')]   // Test value as per Wikipedia
    [InlineData("1G8ZG127XWZ157259", 'X')]   // Random VIN from https://vingenerator.org/
    [InlineData("1HGEM21292L047875", '9')]   // "
    public void VinAlgorithm_TryCalculateCheckDigit_ShouldCalculateExpectedCheckDigit(
@@ -259,8 +259,8 @@ public class VinAlgorithmTests
 
    [Theory]
    [InlineData("1M8GDM9AXKP042788")]   // Worked example from Wikipedia (https://en.wikipedia.org/wiki/Vehicle_identification_number#Check-digit_calculation)
-                                       //
-   [InlineData("11111111111111111")]   // Test value as per Wikipedia 
+
+   [InlineData("11111111111111111")]   // Test value as per Wikipedia
    [InlineData("1G8ZG127XWZ157259")]   // Random VIN from https://vingenerator.org/
    [InlineData("1HGEM21292L047875")]   // "
    public void VinAlgorithm_Validate_ShouldReturnTrue_WhenValueContainsValidCheckDigit(String value)
@@ -271,7 +271,7 @@ public class VinAlgorithmTests
    [InlineData("1M8FDM9AXKP042788")]   // Single character transcription error G -> F
    [InlineData("1G8ZG217XWZ157259")]   // Two character transposition 12 -> 21
    [InlineData("1HGME21292L047875")]   // Two character transposition EM -> ME
-   [InlineData("1HGEM21W9WL047875")]   // Two character jump transposition 292 -> W9W 
+   [InlineData("1HGEM21W9WL047875")]   // Two character jump transposition 292 -> W9W
    [InlineData("11100111111111111")]   // Twin error 11 -> 00
    public void VinAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsDetectableError(String value)
       => _sut.Validate(value).Should().BeFalse();

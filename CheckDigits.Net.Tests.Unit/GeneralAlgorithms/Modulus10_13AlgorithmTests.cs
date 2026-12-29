@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class Modulus10_13AlgorithmTests
 {
@@ -86,7 +86,7 @@ public class Modulus10_13AlgorithmTests
    {
       // Act/assert.
       _sut.TryCalculateCheckDigit(value, out var checkDigit).Should().BeTrue();
-         checkDigit.Should().Be(expectedCheckDigit);
+      checkDigit.Should().Be(expectedCheckDigit);
    }
 
    [Fact]
@@ -172,8 +172,8 @@ public class Modulus10_13AlgorithmTests
       => _sut.Validate(value).Should().BeTrue();
 
    [Theory]
-   [InlineData("4006831333931")]       // EAN-13 with two digit transposition error (38 -> 83) where difference between digits is 5 
-   [InlineData("9785000516959")]       // ISBN-13 with two digit transposition error (05 -> 50) where difference between digits is 5 
+   [InlineData("4006831333931")]       // EAN-13 with two digit transposition error (38 -> 83) where difference between digits is 5
+   [InlineData("9785000516959")]       // ISBN-13 with two digit transposition error (05 -> 50) where difference between digits is 5
    [InlineData("73315537")]            // EAN-8 with jump transposition error (515 -> 315)
    [InlineData("012345876000045678")]  // SSCC number with jump transposition error (678 -> 876)
    public void Modulus10_13Algorithm_Validate_ShouldReturnTrue_WhenValueContainsUndetectableError(String value)
@@ -219,12 +219,12 @@ public class Modulus10_13AlgorithmTests
       => _sut.Validate(value).Should().BeFalse();
 
    [Theory]
-   [InlineData("1403")]           
-   [InlineData("1406627")]        
-   [InlineData("1406625385")]     
-   [InlineData("1406625380425")]   
+   [InlineData("1403")]
+   [InlineData("1406627")]
+   [InlineData("1406625385")]
+   [InlineData("1406625380425")]
    [InlineData("1406625380425518")]
-   [InlineData("1406625380425510288")]  
+   [InlineData("1406625380425510288")]
    [InlineData("1406625380425510282657")]
    public void Modulus10_13Algorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(String value)
       => _sut.Validate(value).Should().BeTrue();
@@ -297,8 +297,8 @@ public class Modulus10_13AlgorithmTests
       => _sut.Validate(value, _acceptAllMask).Should().BeTrue();
 
    [Theory]
-   [InlineData("400 683 133 393 1")]         // EAN-13 with two digit transposition error (38 -> 83) where difference between digits is 5 
-   [InlineData("978 500 051 695 9")]         // ISBN-13 with two digit transposition error (05 -> 50) where difference between digits is 5 
+   [InlineData("400 683 133 393 1")]         // EAN-13 with two digit transposition error (38 -> 83) where difference between digits is 5
+   [InlineData("978 500 051 695 9")]         // ISBN-13 with two digit transposition error (05 -> 50) where difference between digits is 5
    [InlineData("733 155 37")]                // EAN-8 with jump transposition error (515 -> 315)
    [InlineData("012 345 876 000 045 678")]   // SSCC number with jump transposition error (678 -> 876)
    public void Modulus10_13Algorithm_ValidateMasked_ShouldReturnTrue_WhenValueContainsUndetectableError(String value)
@@ -324,11 +324,11 @@ public class Modulus10_13AlgorithmTests
    [InlineData("42+ 261")]             // UPC-E example with 5 replaced with character 10 positions before in ASCII table
    [InlineData("42I 261")]             // UPC-E example with 5 replaced with character 20 positions later in ASCII table
    [InlineData("0 3 600 0 2 914 5 2")] // UPC-A example with extraneous spaces
-   [InlineData("42i 261")] 
-   [InlineData("42\u2153 261")]        // Unicode fraction 1/3 
-   [InlineData("42\u0BE6 261")]        // Unicode Tamil digit 0 
-   [InlineData("42\u00D6 261")]        // Unicode uppercase O with umlaut 
-   [InlineData("42\u00F6 261")]        // Unicode lowercase o with umlaut 
+   [InlineData("42i 261")]
+   [InlineData("42\u2153 261")]        // Unicode fraction 1/3
+   [InlineData("42\u0BE6 261")]        // Unicode Tamil digit 0
+   [InlineData("42\u00D6 261")]        // Unicode uppercase O with umlaut
+   [InlineData("42\u00F6 261")]        // Unicode lowercase o with umlaut
    public void Modulus10_13Algorithm_ValidateMasked_ShouldReturnFalse_WhenInputContainsNonDigitCharacter(String value)
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeFalse();
 
@@ -344,12 +344,12 @@ public class Modulus10_13AlgorithmTests
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeFalse();
 
    [Theory]
-   [InlineData("140 3")]           
-   [InlineData("140 662 7")]        
-   [InlineData("140 662 538 5")]     
-   [InlineData("140 662 538 042 5")]   
+   [InlineData("140 3")]
+   [InlineData("140 662 7")]
+   [InlineData("140 662 538 5")]
+   [InlineData("140 662 538 042 5")]
    [InlineData("140 662 538 042 551 8")]
-   [InlineData("140 662 538 042 551 028 8")]  
+   [InlineData("140 662 538 042 551 028 8")]
    [InlineData("140 662 538 042 551 028 265 7")]
    public void Modulus10_13Algorithm_ValidateMasked_ShouldReturnTrue_ForBenchmarkValues(String value)
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeTrue();

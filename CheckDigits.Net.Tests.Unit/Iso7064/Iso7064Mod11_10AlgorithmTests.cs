@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Iso7064;
+namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
 public class Iso7064Mod11_10AlgorithmTests
 {
@@ -150,7 +150,7 @@ public class Iso7064Mod11_10AlgorithmTests
    [Theory]
    [InlineData("123556788")]           // 123456788 with single digit transcription error 4 -> 5
    [InlineData("16341758183519103")]   // 16321758183519103 with single digit transcription error 2 -> 4
-   [InlineData("123465788")]           // 123456788 with two digit transposition error 56 -> 65 
+   [InlineData("123465788")]           // 123456788 with two digit transposition error 56 -> 65
    [InlineData("16321578183519103")]   // 16321758183519103 with two digit transposition error 75 -> 57
    [InlineData("114433446")]           // 112233446 with two digit twin error 22 -> 44
    [InlineData("992233446")]           // 112233446 two digit twin error 11 -> 99
@@ -214,7 +214,7 @@ public class Iso7064Mod11_10AlgorithmTests
       => _sut.Validate(String.Empty, _acceptAllMask).Should().BeFalse();
 
    [Theory]
-   [InlineData("0")]    
+   [InlineData("0")]
    [InlineData("1")]    // "1" will fail if length check is not performed
    public void Iso7064Mod11_10Algorithm_ValidateMasked_ShouldReturnFalse_WhenInsufficientUnmaskedCharactersToCalculateCheckDigit(String value)
       => _sut.Validate(value, _acceptAllMask).Should().BeFalse();
@@ -258,7 +258,7 @@ public class Iso7064Mod11_10AlgorithmTests
    [Theory]
    [InlineData("123 556 788")]            // 123456788 with single digit transcription error 4 -> 5
    [InlineData("163 417 581 835 191 03")] // 16321758183519103 with single digit transcription error 2 -> 4
-   [InlineData("123 465 788")]            // 123456788 with two digit transposition error 56 -> 65 
+   [InlineData("123 465 788")]            // 123456788 with two digit transposition error 56 -> 65
    [InlineData("163 215 781 835 191 03")] // 16321758183519103 with two digit transposition error 75 -> 57
    [InlineData("114 433 446")]            // 112233446 with two digit twin error 22 -> 44
    [InlineData("992 233 446")]            // 112233446 two digit twin error 11 -> 99

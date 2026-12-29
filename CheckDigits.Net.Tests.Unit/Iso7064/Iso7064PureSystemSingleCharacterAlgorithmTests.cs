@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: sut
+// Ignore Spelling: sut
 
 namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
@@ -12,6 +12,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
 
    private static readonly Iso7064PureSystemSingleCharacterAlgorithm _alphanumericAlgorithm =
       new("Alphanumeric", "Alphanumeric, modulus = 37, radix = 2", 37, 2, new AlphanumericSupplementalAlphabet());
+
    private static readonly Iso7064PureSystemSingleCharacterAlgorithm _numericAlgorithm =
       new("Numeric", "Numeric, modulus = 11, radix = 2", 11, 2, new DigitsSupplementalAlphabet());
 
@@ -74,7 +75,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
       // Act/assert.
       act.Should().ThrowExactly<ArgumentException>()
          .WithParameterName(nameof(algorithmName))
-         .WithMessage(expectedMessage + "*");         
+         .WithMessage(expectedMessage + "*");
    }
 
    [Fact]
@@ -321,7 +322,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
    {
       { _numericAlgorithm, "07940" },
       { _numericAlgorithm, "999999999999999999999999999999999994" },
-      { _alphanumericAlgorithm, "A999922123458J" }
+      { _alphanumericAlgorithm, "A999922123458J" },
    };
 
    [Theory]
@@ -335,7 +336,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
    {
       { _numericAlgorithm, "000000012156438X" },      // 000000012146438X with single digit transcription error 4 -> 5
       { _numericAlgorithm, "0000000073669134" },      // 0000000073669144 with single digit transcription error 4 -> 3
-      { _numericAlgorithm, "0000000073696144" },      // 0000000073669144 with two digit transposition error 69 -> 96 
+      { _numericAlgorithm, "0000000073696144" },      // 0000000073669144 with two digit transposition error 69 -> 96
       { _numericAlgorithm, "0000000109320468" },      // 0000000109302468 with two digit transposition error 02 -> 20
       { _numericAlgorithm, "0000000059970317" },      // 0000000058870317 with two digit twin error 88 -> 99
       { _alphanumericAlgorithm, "C0003070014556" },   // C0003070014666 two digit twin error 66 -> 55
@@ -445,7 +446,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
    }
 
    [Theory]
-   [InlineData("0")]    
+   [InlineData("0")]
    [InlineData("1")]
    public void Iso7064PureSystemSingleCharacterAlgorithm_ValidateMasked_ShouldReturnFalse_WhenInsufficientUnmaskedCharactersToCalculateCheckDigit(String value)
    {
@@ -470,7 +471,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
    {
       { _numericAlgorithm, "079 40" },
       { _numericAlgorithm, "999 999 999 999 999 999 999 999 999 999 999 994" },
-      { _alphanumericAlgorithm, "A99 992 212 345 8J" }
+      { _alphanumericAlgorithm, "A99 992 212 345 8J" },
    };
 
    [Theory]
@@ -491,7 +492,7 @@ public class Iso7064PureSystemSingleCharacterAlgorithmTests
    {
       { _numericAlgorithm, "000 000 012 156 438 X" },    // 000000012146438X with single digit transcription error 4 -> 5
       { _numericAlgorithm, "000 000 007 366 913 4" },    // 0000000073669144 with single digit transcription error 4 -> 3
-      { _numericAlgorithm, "000 000 007 369 614 4" },    // 0000000073669144 with two digit transposition error 69 -> 96 
+      { _numericAlgorithm, "000 000 007 369 614 4" },    // 0000000073669144 with two digit transposition error 69 -> 96
       { _numericAlgorithm, "000 000 010 932 046 8" },    // 0000000109302468 with two digit transposition error 02 -> 20
       { _numericAlgorithm, "000 000 005 997 031 7" },    // 0000000058870317 with two digit twin error 88 -> 99
       { _alphanumericAlgorithm, "C00 030 700 145 56" },  // C0003070014666 two digit twin error 66 -> 55

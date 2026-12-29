@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.Iso7064;
+namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
 public class Iso7064Mod97_10AlgorithmTests
 {
@@ -156,7 +156,7 @@ public class Iso7064Mod97_10AlgorithmTests
    [Theory]
    [InlineData("163217541835191038")]     // 163217581835191038 with single char transcription error 8 -> 4
    [InlineData("163217581835191138")]     // 163217581835191038 with single char transcription error 0 -> 1
-   [InlineData("12455676")]               // 12345676 with two char transposition error 34 -> 45 
+   [InlineData("12455676")]               // 12345676 with two char transposition error 34 -> 45
    [InlineData("1022339391255432926101144229991433338")] // 1011339391255432926101144229991433338 with two char twin error 11 -> 22
    [InlineData("12365476")]               // 12345676 with jump transposition error 456 -> 654
    [InlineData("163217581538191038")]     // 163217581835191038 with jump transposition error 835 -> 538
@@ -266,7 +266,7 @@ public class Iso7064Mod97_10AlgorithmTests
    [Theory]
    [InlineData("163 217 541 835 191 038")]   // 163217581835191038 with single char transcription error 8 -> 4
    [InlineData("163 217 581 835 191 138")]   // 163217581835191038 with single char transcription error 0 -> 1
-   [InlineData("124 556 76")]                // 12345676 with two char transposition error 34 -> 45 
+   [InlineData("124 556 76")]                // 12345676 with two char transposition error 34 -> 45
    [InlineData("102 233 939 125 543 292 610 114 422 999 143 3338")]  // 1011339391255432926101144229991433338 with two char twin error 11 -> 22
    [InlineData("123 654 76")]                // 12345676 with jump transposition error 456 -> 654
    [InlineData("163 217 581 538 191 038")]   // 163217581835191038 with jump transposition error 835 -> 538

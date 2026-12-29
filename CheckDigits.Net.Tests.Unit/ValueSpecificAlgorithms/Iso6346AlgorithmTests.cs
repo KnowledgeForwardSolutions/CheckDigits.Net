@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
 public class Iso6346AlgorithmTests
 {
@@ -248,8 +248,8 @@ public class Iso6346AlgorithmTests
    [Fact]
    public void Iso6346Algorithm_Validate_ShouldReturnFalse_WhenInputHasLengthGreaterThanElevenCharacters()
       => _sut.Validate("AAAU12345678").Should().BeFalse();
-   [Theory]
 
+   [Theory]
    [InlineData("10000000001")]      // Note: Owner prefix code and category char should be alphabetic - 0/1 used for this test
    [InlineData("01000000002")]
    [InlineData("00100000004")]
@@ -317,7 +317,7 @@ public class Iso6346AlgorithmTests
    [Theory]
    [InlineData("CSQU7054383")]      // CSQU3054383 with single digit transcription error 3 -> 7
    [InlineData("CTQU3054383")]      // CSQU3054383 with single character transcription error S -> T
-   [InlineData("MEDU7807688")]      // MEDU8707688 with two digit transposition error 87 -> 78 
+   [InlineData("MEDU7807688")]      // MEDU8707688 with two digit transposition error 87 -> 78
    [InlineData("MDEU8707688")]      // MEDU8707688 with two character transposition error ED -> DE
    [InlineData("HLAU1122445")]      // HLAU1122335 with two digit twin error 33 -> 44
    [InlineData("HMMU1122332")]      // HLLU1122332 with two letter twin error LL -> MM

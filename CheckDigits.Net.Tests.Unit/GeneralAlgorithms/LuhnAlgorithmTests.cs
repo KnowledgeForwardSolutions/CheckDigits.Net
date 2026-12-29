@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Luhn
+// Ignore Spelling: Luhn
 
 namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
@@ -233,7 +233,7 @@ public class LuhnAlgorithmTests
    [Theory]
    [InlineData("5558555555554444")]    // MasterCard test card number with single digit transcription error 5 -> 8
    [InlineData("5558555555554434")]    // MasterCard test card number with single digit transcription error 4 -> 3
-   [InlineData("3059630009020004")]    // Diners Club test card number with two digit transposition error 69 -> 96 
+   [InlineData("3059630009020004")]    // Diners Club test card number with two digit transposition error 69 -> 96
    [InlineData("3056930009002004")]    // Diners Club test card number with two digit transposition error 20 -> 02
    [InlineData("5559955555554444")]    // MasterCard test card number with two digit twin error 55 -> 99
    [InlineData("3566111144111113")]    // JCB test card number with two digit twin error 11 -> 44
@@ -355,7 +355,7 @@ public class LuhnAlgorithmTests
    [InlineData("8084 0123 4567 893")]     // NPI (National Provider Identifier), including 80840 prefix
    [InlineData("4901 5420 3237 518")]     // IMEI (International Mobile Equipment Identity)
    [InlineData("2934 4343 8")]            // Canadian Social Insurance Number from https://www.ibm.com/docs/en/sga?topic=patterns-canada-social-insurance-number
-   [InlineData("5117 0095 7")]            // "   Note CSIN is normally formatted as XXX XXX XXX and the groups of four used here is to allow the same mask for all test cases 
+   [InlineData("5117 0095 7")]            // "   Note CSIN is normally formatted as XXX XXX XXX and the groups of four used here is to allow the same mask for all test cases
    public void LuhnAlgorithm_ValidateMasked_ShouldReturnTrue_WhenValueContainsValidCheckDigit(String value)
       => _sut.Validate(value, _creditCardMask).Should().BeTrue();
 
@@ -385,7 +385,7 @@ public class LuhnAlgorithmTests
    [Theory]
    [InlineData("5558 5555 5555 4444")]    // MasterCard test card number with single digit transcription error 5 -> 8
    [InlineData("5558 5555 5555 4434")]    // MasterCard test card number with single digit transcription error 4 -> 3
-   [InlineData("3059 6300 0902 0004")]    // Diners Club test card number with two digit transposition error 69 -> 96 
+   [InlineData("3059 6300 0902 0004")]    // Diners Club test card number with two digit transposition error 69 -> 96
    [InlineData("3056 9300 0900 2004")]    // Diners Club test card number with two digit transposition error 20 -> 02
    [InlineData("5559 9555 5555 4444")]    // MasterCard test card number with two digit twin error 55 -> 99
    [InlineData("3566 1111 4411 1113")]    // JCB test card number with two digit twin error 11 -> 44

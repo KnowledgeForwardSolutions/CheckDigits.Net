@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Icao Mrp
+// Ignore Spelling: Icao Mrp
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -301,16 +301,16 @@ public class Icao9303AlgorithmTests
       => _sut.Validate(value).Should().BeFalse();
 
    [Theory]
-   [InlineData("740812!")]             // ! - symbol preceding digit block   
-   [InlineData("740812?")]             // ? - symbol preceding uppercase letter block   
-   [InlineData("740812A")]             // A - uppercase letter   
-   [InlineData("740812]")]             // ] - symbol preceding lowercase letter block   
-   [InlineData("740812a")]             // a - lowercase letter   
-   [InlineData("740812~")]             // ~ - symbol following lowercase letter block   
-   [InlineData("740812\u21537")]       // Unicode fraction 1/3   
-   [InlineData("740812\u0BE67")]       // Unicode Tamil digit 0   
-   [InlineData("740812\u00D67")]       // Unicode uppercase O with umlaut   
-   [InlineData("740812\u00F67")]       // Unicode lowercase o with umlaut   
+   [InlineData("740812!")]             // ! - symbol preceding digit block
+   [InlineData("740812?")]             // ? - symbol preceding uppercase letter block
+   [InlineData("740812A")]             // A - uppercase letter
+   [InlineData("740812]")]             // ] - symbol preceding lowercase letter block
+   [InlineData("740812a")]             // a - lowercase letter
+   [InlineData("740812~")]             // ~ - symbol following lowercase letter block
+   [InlineData("740812\u21537")]       // Unicode fraction 1/3
+   [InlineData("740812\u0BE67")]       // Unicode Tamil digit 0
+   [InlineData("740812\u00D67")]       // Unicode uppercase O with umlaut
+   [InlineData("740812\u00F67")]       // Unicode lowercase o with umlaut
    public void Icao9303Algorithm_Validate_ShouldReturnFalse_WhenCheckDigitContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 

@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class Modulus11ExtendedAlgorithmTests
 {
@@ -100,7 +100,7 @@ public class Modulus11ExtendedAlgorithmTests
    [InlineData("044100560", '8')]    // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("071410544", '9')]    // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
    [InlineData("050027293", 'X')]    // ISBN-10 Roman London, Peter Marsden
-                                     //
+
    [InlineData("030640615", '2')]    // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("0378595", '5')]      // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("2434561", 'X')]      // Example ISSN from Wikipedia
@@ -146,7 +146,7 @@ public class Modulus11ExtendedAlgorithmTests
    [Theory]
    // ISBN and ISSN test cases that would result in a check digit = 'X'
    [InlineData("050027293")]        // ISBN-10 Roman London, Peter Marsden
-   //
+
    [InlineData("2434561")]          // Example ISSN from Wikipedia
    [InlineData("1050124")]          // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    public void Modulus11ExtendedAlgorithm_TryCalculateCheckDigit_ShouldReturnTrue_WhenModulus11HasRemainderOf10(String value)
@@ -207,13 +207,13 @@ public class Modulus11ExtendedAlgorithmTests
    [InlineData("0441005608")]    // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("0714105449")]    // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
    [InlineData("050027293X")]    // ISBN-10 Roman London, Peter Marsden
-                                 //
+
    [InlineData("0306406152")]    // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("03785955")]      // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("2434561X")]      // Example ISSN from Wikipedia
    [InlineData("03178471")]      // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    [InlineData("1050124X")]      // "
-   //
+
    [InlineData("9434765919")]    // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("4505577104")]    // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("5301194917")]    // Random NHS number from http://danielbayley.uk/nhs-number/
@@ -326,13 +326,13 @@ public class Modulus11ExtendedAlgorithmTests
    [InlineData("044 100 560 8")] // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("071 410 544 9")] // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
    [InlineData("050 027 293 X")] // ISBN-10 Roman London, Peter Marsden
-                                 //
+
    [InlineData("030 640 615 2")] // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("037 859 55")]    // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("243 456 1X")]    // Example ISSN from Wikipedia
    [InlineData("031 784 71")]    // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    [InlineData("105 012 4X")]    // "
-   //
+
    [InlineData("943 476 591 9")] // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("450 557 710 4")] // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("530 119 491 7")] // Random NHS number from http://danielbayley.uk/nhs-number/
@@ -344,13 +344,13 @@ public class Modulus11ExtendedAlgorithmTests
    [InlineData("0441005608")]    // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("0714105449")]    // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
    [InlineData("050027293X")]    // ISBN-10 Roman London, Peter Marsden
-   //
+
    [InlineData("0306406152")]    // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("03785955")]      // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("2434561X")]      // Example ISSN from Wikipedia
    [InlineData("03178471")]      // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    [InlineData("1050124X")]      // "
-   //
+
    [InlineData("9434765919")]    // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("4505577104")]    // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("5301194917")]    // Random NHS number from http://danielbayley.uk/nhs-number/

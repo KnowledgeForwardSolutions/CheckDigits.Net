@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.TestData;
+namespace CheckDigits.Net.Tests.Unit.TestData;
 
 public class DanishAlphabet : IAlphabet
 {
@@ -11,11 +11,11 @@ public class DanishAlphabet : IAlphabet
     public Int32 CharacterToInteger(Char ch)
        => ch switch
        {
-           var x when x >= 'A' && x <= 'Z' => x - 'A',
+           >= 'A' and <= 'Z' => ch - 'A',
            '\u00C6' => 26,
            '\u00D8' => 27,
            '\u00C4' => 28,
-           _ => -1
+           _ => -1,
        };
 
     public Char IntegerToCheckCharacter(Int32 checkDigit) => _validCharacters[checkDigit];

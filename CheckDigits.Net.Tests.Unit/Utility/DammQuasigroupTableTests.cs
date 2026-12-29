@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Damm, Quasigroup
+// Ignore Spelling: Damm, Quasigroup
 
 namespace CheckDigits.Net.Tests.Unit.Utility;
 
@@ -42,8 +42,6 @@ public class DammQuasigroupTableTests
     [InlineData(7, 8, 9, 4, 5, 3, 6, 2, 0, 1, 7)]
     [InlineData(8, 9, 4, 3, 8, 6, 1, 7, 2, 0, 5)]
     [InlineData(9, 2, 5, 8, 1, 4, 3, 6, 7, 9, 0)]
-
-
     public void DammQuasigroupTable_Indexer_ShouldReturnExpectedValues(
        Int32 x,
        Int32 y0,

@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Npi
+// Ignore Spelling: Npi
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -110,16 +110,16 @@ public class NpiAlgorithmTests
    [Theory]
    [InlineData("0000000I05")]     // Value 0000000505 would have check digit = 5. I is 20 positions later in ASCII table than 5 and would also calculate check digit 5 unless code explicitly checks for non-digit
    [InlineData("0000000+05")]     // + is 10 positions earlier in ASCII table than 5 and would also calculate check digit 5 unless code explicitly checks for non-digit
-   [InlineData("!234567893")]          // ! - symbol preceding digit block        
-   [InlineData("1?34567893")]          // ? - symbol preceding uppercase letter block  
-   [InlineData("12A4567893")]          // A - uppercase letter 
-   [InlineData("123]567893")]          // ] - symbol preceding lowercase letter block  
-   [InlineData("1234a67893")]          // a - lowercase letter             
-   [InlineData("12345~7893")]          // ~ - symbol following lowercase letter block  
-   [InlineData("123456\u2153893")]     // Unicode fraction 1/3            
-   [InlineData("1234567\u0BE693")]     // Unicode Tamil digit 0        
-   [InlineData("12345678\u00D63")]     // Unicode uppercase O with umlaut        
-   [InlineData("\u00F6234567893")]     // Unicode lowercase o with umlaut           
+   [InlineData("!234567893")]          // ! - symbol preceding digit block
+   [InlineData("1?34567893")]          // ? - symbol preceding uppercase letter block
+   [InlineData("12A4567893")]          // A - uppercase letter
+   [InlineData("123]567893")]          // ] - symbol preceding lowercase letter block
+   [InlineData("1234a67893")]          // a - lowercase letter
+   [InlineData("12345~7893")]          // ~ - symbol following lowercase letter block
+   [InlineData("123456\u2153893")]     // Unicode fraction 1/3
+   [InlineData("1234567\u0BE693")]     // Unicode Tamil digit 0
+   [InlineData("12345678\u00D63")]     // Unicode uppercase O with umlaut
+   [InlineData("\u00F6234567893")]     // Unicode lowercase o with umlaut
    public void NpiAlgorithm_Validate_ShouldReturnFalse_WhenInputContainsInvalidCharacter(String value)
       => _sut.Validate(value).Should().BeFalse();
 

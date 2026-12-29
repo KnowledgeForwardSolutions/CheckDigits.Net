@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Isin
+// Ignore Spelling: Isin
 
 namespace CheckDigits.Net.Tests.Unit.ValueSpecificAlgorithms;
 
@@ -146,32 +146,32 @@ public class IsinAlgorithmTests
    }
 
    [Theory]
-   [InlineData("0000000000A", '9')]  //10 = 1 + (2 * 0) => 9
-   [InlineData("0000000000B", '7')]  //11 = 1 + (2 * 1) => 7
-   [InlineData("0000000000C", '5')]  //12 = 1 + (2 * 2) => 5
-   [InlineData("0000000000D", '3')]  //13 = 1 + (2 * 3) => 3
-   [InlineData("0000000000E", '1')]  //14 = 1 + (2 * 4) => 1
-   [InlineData("0000000000F", '8')]  //15 = 1 + (2 * 5) => 8
-   [InlineData("0000000000G", '6')]  //16 = 1 + (2 * 6) => 6
-   [InlineData("0000000000H", '4')]  //17 = 1 + (2 * 7) => 4
-   [InlineData("0000000000I", '2')]  //18 = 1 + (2 * 8) => 2
-   [InlineData("0000000000J", '0')]  //19 = 1 + (2 * 9) => 0
-   [InlineData("0000000000K", '8')]  //20 = 2 + (2 * 0) => 8
-   [InlineData("0000000000L", '6')]  //21 = 2 + (2 * 1) => 6
-   [InlineData("0000000000M", '4')]  //22 = 2 + (2 * 2) => 4
-   [InlineData("0000000000N", '2')]  //23 = 2 + (2 * 3) => 2
-   [InlineData("0000000000O", '0')]  //24 = 2 + (2 * 4) => 0
-   [InlineData("0000000000P", '7')]  //25 = 2 + (2 * 5) => 7
-   [InlineData("0000000000Q", '5')]  //26 = 2 + (2 * 6) => 5
-   [InlineData("0000000000R", '3')]  //27 = 2 + (2 * 7) => 3
-   [InlineData("0000000000S", '1')]  //28 = 2 + (2 * 8) => 1
-   [InlineData("0000000000T", '9')]  //29 = 2 + (2 * 9) => 9
-   [InlineData("0000000000U", '7')]  //30 = 3 + (2 * 0) => 7
-   [InlineData("0000000000V", '5')]  //31 = 3 + (2 * 1) => 5
-   [InlineData("0000000000W", '3')]  //32 = 3 + (2 * 2) => 3
-   [InlineData("0000000000X", '1')]  //33 = 3 + (2 * 3) => 1
-   [InlineData("0000000000Y", '9')]  //34 = 3 + (2 * 4) => 9
-   [InlineData("0000000000Z", '6')]  //35 = 3 + (2 * 5) => 6
+   [InlineData("0000000000A", '9')]  // 10 = 1 + (2 * 0) => 9
+   [InlineData("0000000000B", '7')]  // 11 = 1 + (2 * 1) => 7
+   [InlineData("0000000000C", '5')]  // 12 = 1 + (2 * 2) => 5
+   [InlineData("0000000000D", '3')]  // 13 = 1 + (2 * 3) => 3
+   [InlineData("0000000000E", '1')]  // 14 = 1 + (2 * 4) => 1
+   [InlineData("0000000000F", '8')]  // 15 = 1 + (2 * 5) => 8
+   [InlineData("0000000000G", '6')]  // 16 = 1 + (2 * 6) => 6
+   [InlineData("0000000000H", '4')]  // 17 = 1 + (2 * 7) => 4
+   [InlineData("0000000000I", '2')]  // 18 = 1 + (2 * 8) => 2
+   [InlineData("0000000000J", '0')]  // 19 = 1 + (2 * 9) => 0
+   [InlineData("0000000000K", '8')]  // 20 = 2 + (2 * 0) => 8
+   [InlineData("0000000000L", '6')]  // 21 = 2 + (2 * 1) => 6
+   [InlineData("0000000000M", '4')]  // 22 = 2 + (2 * 2) => 4
+   [InlineData("0000000000N", '2')]  // 23 = 2 + (2 * 3) => 2
+   [InlineData("0000000000O", '0')]  // 24 = 2 + (2 * 4) => 0
+   [InlineData("0000000000P", '7')]  // 25 = 2 + (2 * 5) => 7
+   [InlineData("0000000000Q", '5')]  // 26 = 2 + (2 * 6) => 5
+   [InlineData("0000000000R", '3')]  // 27 = 2 + (2 * 7) => 3
+   [InlineData("0000000000S", '1')]  // 28 = 2 + (2 * 8) => 1
+   [InlineData("0000000000T", '9')]  // 29 = 2 + (2 * 9) => 9
+   [InlineData("0000000000U", '7')]  // 30 = 3 + (2 * 0) => 7
+   [InlineData("0000000000V", '5')]  // 31 = 3 + (2 * 1) => 5
+   [InlineData("0000000000W", '3')]  // 32 = 3 + (2 * 2) => 3
+   [InlineData("0000000000X", '1')]  // 33 = 3 + (2 * 3) => 1
+   [InlineData("0000000000Y", '9')]  // 34 = 3 + (2 * 4) => 9
+   [InlineData("0000000000Z", '6')]  // 35 = 3 + (2 * 5) => 6
    public void IsinAlgorithm_TryCalculateCheckDigit_ShouldCorrectlyCalculateOddPositionLetterValues(
       String value,
       Char expectedCheckDigit)
@@ -182,32 +182,32 @@ public class IsinAlgorithmTests
    }
 
    [Theory]
-   [InlineData("000000000A0", '8')]  //10 = (2 * 1) + 0 => 8
-   [InlineData("000000000B0", '7')]  //11 = (2 * 1) + 1 => 7
-   [InlineData("000000000C0", '6')]  //12 = (2 * 1) + 2 => 6
-   [InlineData("000000000D0", '5')]  //13 = (2 * 1) + 3 => 5
-   [InlineData("000000000E0", '4')]  //14 = (2 * 1) + 4 => 4
-   [InlineData("000000000F0", '3')]  //15 = (2 * 1) + 5 => 3
-   [InlineData("000000000G0", '2')]  //16 = (2 * 1) + 6 => 2
-   [InlineData("000000000H0", '1')]  //17 = (2 * 1) + 7 => 1
-   [InlineData("000000000I0", '0')]  //18 = (2 * 1) + 8 => 0
-   [InlineData("000000000J0", '9')]  //19 = (2 * 1) + 9 => 9
-   [InlineData("000000000K0", '6')]  //20 = (2 * 2) + 0 => 6
-   [InlineData("000000000L0", '5')]  //21 = (2 * 2) + 1 => 5
-   [InlineData("000000000M0", '4')]  //22 = (2 * 2) + 2 => 4
-   [InlineData("000000000N0", '3')]  //23 = (2 * 2) + 3 => 3
-   [InlineData("000000000O0", '2')]  //24 = (2 * 2) + 4 => 2
-   [InlineData("000000000P0", '1')]  //25 = (2 * 2) + 5 => 1
-   [InlineData("000000000Q0", '0')]  //26 = (2 * 2) + 6 => 0
-   [InlineData("000000000R0", '9')]  //27 = (2 * 2) + 7 => 9
-   [InlineData("000000000S0", '8')]  //28 = (2 * 2) + 8 => 8
-   [InlineData("000000000T0", '7')]  //29 = (2 * 2) + 9 => 7
-   [InlineData("000000000U0", '4')]  //30 = (2 * 3) + 0 => 4
-   [InlineData("000000000V0", '3')]  //31 = (2 * 3) + 1 => 3
-   [InlineData("000000000W0", '2')]  //32 = (2 * 3) + 2 => 2
-   [InlineData("000000000X0", '1')]  //33 = (2 * 3) + 3 => 1
-   [InlineData("000000000Y0", '0')]  //34 = (2 * 3) + 4 => 0
-   [InlineData("000000000Z0", '9')]  //35 = (2 * 3) + 5 => 9
+   [InlineData("000000000A0", '8')]  // 10 = (2 * 1) + 0 => 8
+   [InlineData("000000000B0", '7')]  // 11 = (2 * 1) + 1 => 7
+   [InlineData("000000000C0", '6')]  // 12 = (2 * 1) + 2 => 6
+   [InlineData("000000000D0", '5')]  // 13 = (2 * 1) + 3 => 5
+   [InlineData("000000000E0", '4')]  // 14 = (2 * 1) + 4 => 4
+   [InlineData("000000000F0", '3')]  // 15 = (2 * 1) + 5 => 3
+   [InlineData("000000000G0", '2')]  // 16 = (2 * 1) + 6 => 2
+   [InlineData("000000000H0", '1')]  // 17 = (2 * 1) + 7 => 1
+   [InlineData("000000000I0", '0')]  // 18 = (2 * 1) + 8 => 0
+   [InlineData("000000000J0", '9')]  // 19 = (2 * 1) + 9 => 9
+   [InlineData("000000000K0", '6')]  // 20 = (2 * 2) + 0 => 6
+   [InlineData("000000000L0", '5')]  // 21 = (2 * 2) + 1 => 5
+   [InlineData("000000000M0", '4')]  // 22 = (2 * 2) + 2 => 4
+   [InlineData("000000000N0", '3')]  // 23 = (2 * 2) + 3 => 3
+   [InlineData("000000000O0", '2')]  // 24 = (2 * 2) + 4 => 2
+   [InlineData("000000000P0", '1')]  // 25 = (2 * 2) + 5 => 1
+   [InlineData("000000000Q0", '0')]  // 26 = (2 * 2) + 6 => 0
+   [InlineData("000000000R0", '9')]  // 27 = (2 * 2) + 7 => 9
+   [InlineData("000000000S0", '8')]  // 28 = (2 * 2) + 8 => 8
+   [InlineData("000000000T0", '7')]  // 29 = (2 * 2) + 9 => 7
+   [InlineData("000000000U0", '4')]  // 30 = (2 * 3) + 0 => 4
+   [InlineData("000000000V0", '3')]  // 31 = (2 * 3) + 1 => 3
+   [InlineData("000000000W0", '2')]  // 32 = (2 * 3) + 2 => 2
+   [InlineData("000000000X0", '1')]  // 33 = (2 * 3) + 3 => 1
+   [InlineData("000000000Y0", '0')]  // 34 = (2 * 3) + 4 => 0
+   [InlineData("000000000Z0", '9')]  // 35 = (2 * 3) + 5 => 9
    public void IsinAlgorithm_TryCalculateCheckDigit_ShouldCorrectlyCalculateEvenPositionLetterValues(
       String value,
       Char expectedCheckDigit)
@@ -347,62 +347,62 @@ public class IsinAlgorithmTests
       => _sut.Validate(value).Should().BeTrue();
 
    [Theory]
-   [InlineData("0000000000A9")]  //10 = 1 + (2 * 0) => 9
-   [InlineData("0000000000B7")]  //11 = 1 + (2 * 1) => 7
-   [InlineData("0000000000C5")]  //12 = 1 + (2 * 2) => 5
-   [InlineData("0000000000D3")]  //13 = 1 + (2 * 3) => 3
-   [InlineData("0000000000E1")]  //14 = 1 + (2 * 4) => 1
-   [InlineData("0000000000F8")]  //15 = 1 + (2 * 5 = 10 => 1 + 0 = 1) => 8
-   [InlineData("0000000000G6")]  //16 = 1 + (2 * 6 = 12 => 1 + 2 = 3) => 6
-   [InlineData("0000000000H4")]  //17 = 1 + (2 * 7 = 13 => 1 + 3 = 4) => 4
-   [InlineData("0000000000I2")]  //18 = 1 + (2 * 8 = 16 => 1 + 6 = 7) => 2
-   [InlineData("0000000000J0")]  //19 = 1 + (2 * 9 = 18 => 1 + 8 = 9) => 0
-   [InlineData("0000000000K8")]  //20 = 2 + (2 * 0) => 8
-   [InlineData("0000000000L6")]  //21 = 2 + (2 * 1) => 6
-   [InlineData("0000000000M4")]  //22 = 2 + (2 * 2) => 4
-   [InlineData("0000000000N2")]  //23 = 2 + (2 * 3) => 2
-   [InlineData("0000000000O0")]  //24 = 2 + (2 * 4) => 0
-   [InlineData("0000000000P7")]  //25 = 2 + (2 * 5 = 10 => 1 + 0 = 1) => 7
-   [InlineData("0000000000Q5")]  //26 = 2 + (2 * 6 = 12 => 1 + 2 = 3) => 5
-   [InlineData("0000000000R3")]  //27 = 2 + (2 * 7 = 13 => 1 + 3 = 4) => 3
-   [InlineData("0000000000S1")]  //28 = 2 + (2 * 8 = 16 => 1 + 6 = 7) => 1
-   [InlineData("0000000000T9")]  //29 = 2 + (2 * 9 = 18 => 1 + 8 = 9) => 9
-   [InlineData("0000000000U7")]  //30 = 3 + (2 * 0) => 7
-   [InlineData("0000000000V5")]  //31 = 3 + (2 * 1) => 5
-   [InlineData("0000000000W3")]  //32 = 3 + (2 * 2) => 3
-   [InlineData("0000000000X1")]  //33 = 3 + (2 * 3) => 1
-   [InlineData("0000000000Y9")]  //34 = 3 + (2 * 4) => 9
-   [InlineData("0000000000Z6")]  //35 = 3 + (2 * 5 = 10 => 1 + 0 = 1) => 6
+   [InlineData("0000000000A9")]  // 10 = 1 + (2 * 0) => 9
+   [InlineData("0000000000B7")]  // 11 = 1 + (2 * 1) => 7
+   [InlineData("0000000000C5")]  // 12 = 1 + (2 * 2) => 5
+   [InlineData("0000000000D3")]  // 13 = 1 + (2 * 3) => 3
+   [InlineData("0000000000E1")]  // 14 = 1 + (2 * 4) => 1
+   [InlineData("0000000000F8")]  // 15 = 1 + (2 * 5 = 10 => 1 + 0 = 1) => 8
+   [InlineData("0000000000G6")]  // 16 = 1 + (2 * 6 = 12 => 1 + 2 = 3) => 6
+   [InlineData("0000000000H4")]  // 17 = 1 + (2 * 7 = 13 => 1 + 3 = 4) => 4
+   [InlineData("0000000000I2")]  // 18 = 1 + (2 * 8 = 16 => 1 + 6 = 7) => 2
+   [InlineData("0000000000J0")]  // 19 = 1 + (2 * 9 = 18 => 1 + 8 = 9) => 0
+   [InlineData("0000000000K8")]  // 20 = 2 + (2 * 0) => 8
+   [InlineData("0000000000L6")]  // 21 = 2 + (2 * 1) => 6
+   [InlineData("0000000000M4")]  // 22 = 2 + (2 * 2) => 4
+   [InlineData("0000000000N2")]  // 23 = 2 + (2 * 3) => 2
+   [InlineData("0000000000O0")]  // 24 = 2 + (2 * 4) => 0
+   [InlineData("0000000000P7")]  // 25 = 2 + (2 * 5 = 10 => 1 + 0 = 1) => 7
+   [InlineData("0000000000Q5")]  // 26 = 2 + (2 * 6 = 12 => 1 + 2 = 3) => 5
+   [InlineData("0000000000R3")]  // 27 = 2 + (2 * 7 = 13 => 1 + 3 = 4) => 3
+   [InlineData("0000000000S1")]  // 28 = 2 + (2 * 8 = 16 => 1 + 6 = 7) => 1
+   [InlineData("0000000000T9")]  // 29 = 2 + (2 * 9 = 18 => 1 + 8 = 9) => 9
+   [InlineData("0000000000U7")]  // 30 = 3 + (2 * 0) => 7
+   [InlineData("0000000000V5")]  // 31 = 3 + (2 * 1) => 5
+   [InlineData("0000000000W3")]  // 32 = 3 + (2 * 2) => 3
+   [InlineData("0000000000X1")]  // 33 = 3 + (2 * 3) => 1
+   [InlineData("0000000000Y9")]  // 34 = 3 + (2 * 4) => 9
+   [InlineData("0000000000Z6")]  // 35 = 3 + (2 * 5 = 10 => 1 + 0 = 1) => 6
    public void IsinAlgorithm_Validate_ShouldCorrectlyCalculateOddPositionLetterValues(String value)
       => _sut.Validate(value).Should().BeTrue();
 
    [Theory]
-   [InlineData("000000000A08")]  //10 = (2 * 1) + 0 => 8
-   [InlineData("000000000B07")]  //11 = (2 * 1) + 1 => 7
-   [InlineData("000000000C06")]  //12 = (2 * 1) + 2 => 6
-   [InlineData("000000000D05")]  //13 = (2 * 1) + 3 => 5
-   [InlineData("000000000E04")]  //14 = (2 * 1) + 4 => 4
-   [InlineData("000000000F03")]  //15 = (2 * 1) + 5 => 3
-   [InlineData("000000000G02")]  //16 = (2 * 1) + 6 => 2
-   [InlineData("000000000H01")]  //17 = (2 * 1) + 7 => 1
-   [InlineData("000000000I00")]  //18 = (2 * 1) + 8 => 0
-   [InlineData("000000000J09")]  //19 = (2 * 1) + 9 => 9
-   [InlineData("000000000K06")]  //20 = (2 * 2) + 0 => 6
-   [InlineData("000000000L05")]  //21 = (2 * 2) + 1 => 5
-   [InlineData("000000000M04")]  //22 = (2 * 2) + 2 => 4
-   [InlineData("000000000N03")]  //23 = (2 * 2) + 3 => 3
-   [InlineData("000000000O02")]  //24 = (2 * 2) + 4 => 2
-   [InlineData("000000000P01")]  //25 = (2 * 2) + 5 => 1
-   [InlineData("000000000Q00")]  //26 = (2 * 2) + 6 => 0
-   [InlineData("000000000R09")]  //27 = (2 * 2) + 7 => 9
-   [InlineData("000000000S08")]  //28 = (2 * 2) + 8 => 8
-   [InlineData("000000000T07")]  //29 = (2 * 2) + 9 => 7
-   [InlineData("000000000U04")]  //30 = (2 * 3) + 0 => 4
-   [InlineData("000000000V03")]  //31 = (2 * 3) + 1 => 3
-   [InlineData("000000000W02")]  //32 = (2 * 3) + 2 => 2
-   [InlineData("000000000X01")]  //33 = (2 * 3) + 3 => 1
-   [InlineData("000000000Y00")]  //34 = (2 * 3) + 4 => 0
-   [InlineData("000000000Z09")]  //35 = (2 * 3) + 5 => 9
+   [InlineData("000000000A08")]  // 10 = (2 * 1) + 0 => 8
+   [InlineData("000000000B07")]  // 11 = (2 * 1) + 1 => 7
+   [InlineData("000000000C06")]  // 12 = (2 * 1) + 2 => 6
+   [InlineData("000000000D05")]  // 13 = (2 * 1) + 3 => 5
+   [InlineData("000000000E04")]  // 14 = (2 * 1) + 4 => 4
+   [InlineData("000000000F03")]  // 15 = (2 * 1) + 5 => 3
+   [InlineData("000000000G02")]  // 16 = (2 * 1) + 6 => 2
+   [InlineData("000000000H01")]  // 17 = (2 * 1) + 7 => 1
+   [InlineData("000000000I00")]  // 18 = (2 * 1) + 8 => 0
+   [InlineData("000000000J09")]  // 19 = (2 * 1) + 9 => 9
+   [InlineData("000000000K06")]  // 20 = (2 * 2) + 0 => 6
+   [InlineData("000000000L05")]  // 21 = (2 * 2) + 1 => 5
+   [InlineData("000000000M04")]  // 22 = (2 * 2) + 2 => 4
+   [InlineData("000000000N03")]  // 23 = (2 * 2) + 3 => 3
+   [InlineData("000000000O02")]  // 24 = (2 * 2) + 4 => 2
+   [InlineData("000000000P01")]  // 25 = (2 * 2) + 5 => 1
+   [InlineData("000000000Q00")]  // 26 = (2 * 2) + 6 => 0
+   [InlineData("000000000R09")]  // 27 = (2 * 2) + 7 => 9
+   [InlineData("000000000S08")]  // 28 = (2 * 2) + 8 => 8
+   [InlineData("000000000T07")]  // 29 = (2 * 2) + 9 => 7
+   [InlineData("000000000U04")]  // 30 = (2 * 3) + 0 => 4
+   [InlineData("000000000V03")]  // 31 = (2 * 3) + 1 => 3
+   [InlineData("000000000W02")]  // 32 = (2 * 3) + 2 => 2
+   [InlineData("000000000X01")]  // 33 = (2 * 3) + 3 => 1
+   [InlineData("000000000Y00")]  // 34 = (2 * 3) + 4 => 0
+   [InlineData("000000000Z09")]  // 35 = (2 * 3) + 5 => 9
    public void IsinAlgorithm_Validate_ShouldCorrectlyCalculateEvenPositionLetterValues(String value)
       => _sut.Validate(value).Should().BeTrue();
 
@@ -436,7 +436,7 @@ public class IsinAlgorithmTests
    [InlineData("US30703M1027")]     // US30303M1027 with single digit transcription error 3 -> 7
    [InlineData("US02079J1079")]     // US02079K1079 with single character transcription error K -> J
    [InlineData("GB0031338658")]     // GB0031348658 with single digit transcription error 4 -> 3
-   [InlineData("US0387331005")]     // US0378331005 with two digit transposition error 78 -> 87 
+   [InlineData("US0387331005")]     // US0378331005 with two digit transposition error 78 -> 87
    [InlineData("US020791K079")]     // US02079K1079 with two character transposition error K1 -> 1K
    [InlineData("US99160R1014")]     // US88160R1014 with two digit twin error 88 -> 99
    [InlineData("GB0112634946")]     // GB0002634946 with two digit twin error 00 -> 11

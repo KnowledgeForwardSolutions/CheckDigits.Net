@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class Modulus11_27ExtendedAlgorithmTests
 {
@@ -93,7 +93,7 @@ public class Modulus11_27ExtendedAlgorithmTests
    [InlineData("13739", '1')]        // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("198932145", '1')]    // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("10172232", '5')]     // ""
-   [InlineData("036532", '7')]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("036532", '7')]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("111111111111111111", '7')]    // Weights 2-7 repeated 3x
    [InlineData("000040", 'X')]
    [InlineData("0068", 'X')]
@@ -195,7 +195,7 @@ public class Modulus11_27ExtendedAlgorithmTests
    [InlineData("137391")]        // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("1989321451")]    // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("101722325")]     // ""
-   [InlineData("0365327")]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("0365327")]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("1111111111111111117")]    // Weights 2-7 repeated 3x
    [InlineData("40X")]           // 4 with weight 3 = 12, 12 % 11 = 1, 11 - 1 = 10
    [InlineData("0068X")]
@@ -314,7 +314,7 @@ public class Modulus11_27ExtendedAlgorithmTests
    [InlineData("137 391")]         // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("198 932 145 1")]   // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("101 722 325")]     // ""
-   [InlineData("036 532 7")]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("036 532 7")]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("111 111 111 111 111 111 7")]    // Weights 2-7 repeated 3x
    [InlineData("40X")]             // 4 with weight 3 = 12, 12 % 11 = 1, 11 - 1 = 10
    [InlineData("006 8X")]
@@ -328,7 +328,7 @@ public class Modulus11_27ExtendedAlgorithmTests
    [InlineData("137391")]        // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("1989321451")]    // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("101722325")]     // ""
-   [InlineData("0365327")]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("0365327")]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("1111111111111111117")]    // Weights 2-7 repeated 3x
    [InlineData("40X")]           // 4 with weight 3 = 12, 12 % 11 = 1, 11 - 1 = 10
    [InlineData("0068X")]

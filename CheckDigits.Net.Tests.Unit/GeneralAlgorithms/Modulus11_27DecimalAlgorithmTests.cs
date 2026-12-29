@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class Modulus11_27DecimalAlgorithmTests
 {
@@ -54,7 +54,7 @@ public class Modulus11_27DecimalAlgorithmTests
    [InlineData("3", '5')]        // Sum = 6, mod = (11-(6%11))%11=5
    [InlineData("4", '3')]        // Sum = 8, mod = (11-(8%11))%11=3
    [InlineData("5", '1')]        // Sum = 10, mod = (11-(10%11))%11=1
-   //[InlineData("6", 'X')]        // Sum = 12, mod = (11-(12%11))%11=X, X is not a valid check digit for this algorithm so test case commented out and would be expected to return false if included
+   // [InlineData("6", 'X')]        // Sum = 12, mod = (11-(12%11))%11=X, X is not a valid check digit for this algorithm so test case commented out and would be expected to return false if included
    [InlineData("7", '8')]        // Sum = 14, mod = (11-(14%11))%11=8
    [InlineData("8", '6')]        // Sum = 16, mod = (11-(16%11))%11=6
    [InlineData("9", '4')]        // Sum = 18, mod = (11-(18%11))%11=4
@@ -93,7 +93,7 @@ public class Modulus11_27DecimalAlgorithmTests
    [InlineData("13739", '1')]        // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("198932145", '1')]    // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("10172232", '5')]     // ""
-   [InlineData("036532", '7')]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("036532", '7')]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("111111111111111111", '7')]    // Weights 2-7 repeated 3x
    public void Modulus11_27DecimalAlgorithm_TryCalculateCheckDigit_ShouldCalculateExpectedCheckDigit(
       String value,
@@ -190,7 +190,7 @@ public class Modulus11_27DecimalAlgorithmTests
    [InlineData("137391")]        // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("1989321451")]    // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("101722325")]     // ""
-   [InlineData("0365327")]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("0365327")]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("1111111111111111117")]    // Weights 2-7 repeated 3x
    public void Modulus11_27DecimalAlgorithm_Validate_ShouldReturnTrue_WhenValueContainsValidCheckDigit(String value)
       => _sut.Validate(value).Should().BeTrue();
@@ -299,7 +299,7 @@ public class Modulus11_27DecimalAlgorithmTests
    [InlineData("137 391")]         // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("198 932 145 1")]   // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("101 722 325")]     // ""
-   [InlineData("036 532 7")]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("036 532 7")]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("111 111 111 111 111 111 7")]    // Weights 2-7 repeated 3x
    public void Modulus11_27DecimalAlgorithm_ValidateMasked_ShouldReturnTrue_WhenValueContainsValidCheckDigit(String value)
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeTrue();
@@ -310,7 +310,7 @@ public class Modulus11_27DecimalAlgorithmTests
    [InlineData("137391")]        // https://studylib.net/doc/5880755/ibm-mod-10-and-11-check-digits
    [InlineData("1989321451")]    // https://secure.fidelityifs.com/bookshelf/beta/doc/11080.htm
    [InlineData("101722325")]     // ""
-   [InlineData("0365327")]       //http://www.pgrocer.net/Cis51/mod11.html
+   [InlineData("0365327")]       // http://www.pgrocer.net/Cis51/mod11.html
    [InlineData("1111111111111111117")]    // Weights 2-7 repeated 3x
    public void Modulus11_27DecimalAlgorithm_ValidateMasked_ShouldReturnTrue_WhenValueContainsValidCheckDigitAndMaskAcceptsAllCharacters(String value)
       => _sut.Validate(value, _acceptAllMask).Should().BeTrue();

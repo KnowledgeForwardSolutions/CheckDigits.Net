@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Nhs
+// Ignore Spelling: Nhs
 
 namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
@@ -64,7 +64,7 @@ public class Modulus11DecimalAlgorithmTests
    [InlineData("3", '5')]        // Sum = 6, mod = (11-(6%11))%11=5
    [InlineData("4", '3')]        // Sum = 8, mod = (11-(8%11))%11=3
    [InlineData("5", '1')]        // Sum = 10, mod = (11-(10%11))%11=1
-   //[InlineData("6", 'X')]        // Sum = 12, mod = (11-(12%11))%11=X, X is not a valid check digit for this algorithm so test case commented out and would be expected to return false if included
+   // [InlineData("6", 'X')]        // Sum = 12, mod = (11-(12%11))%11=X, X is not a valid check digit for this algorithm so test case commented out and would be expected to return false if included
    [InlineData("7", '8')]        // Sum = 14, mod = (11-(14%11))%11=8
    [InlineData("8", '6')]        // Sum = 16, mod = (11-(16%11))%11=6
    [InlineData("9", '4')]        // Sum = 18, mod = (11-(18%11))%11=4
@@ -102,11 +102,11 @@ public class Modulus11DecimalAlgorithmTests
    [InlineData("156865652", '1')]   // ISBN-10 Island in the Stream of Time, S. M. Sterling
    [InlineData("044100560", '8')]   // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("071410544", '9')]   // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
-   //
+
    [InlineData("030640615", '2')]   // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("0378595", '5')]     // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("0317847", '1')]     // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
-   //
+
    [InlineData("530119491", '7')]   // Random NHS number from http://danielbayley.uk/nhs-number/
    [InlineData("851446824", '3')]   // "
    [InlineData("396748788", '1')]   // "
@@ -148,7 +148,7 @@ public class Modulus11DecimalAlgorithmTests
    [Theory]
    // ISBN and ISSN test cases that would result in a check digit = 'X'
    [InlineData("050027293")]        // ISBN-10 Roman London, Peter Marsden
-   //
+
    [InlineData("2434561")]          // Example ISSN from Wikipedia
    [InlineData("1050124")]          // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    public void Modulus11DecimalAlgorithm_TryCalculateCheckDigit_ShouldReturnFalse_WhenModulus11HasRemainderOf10(String value)
@@ -205,11 +205,11 @@ public class Modulus11DecimalAlgorithmTests
    [InlineData("1568656521")]    // ISBN-10 Island in the Stream of Time, S. M. Sterling
    [InlineData("0441005608")]    // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("0714105449")]    // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
-   //
+
    [InlineData("0306406152")]    // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("03785955")]      // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("03178471")]      // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
-   //
+
    [InlineData("9434765919")]    // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("4505577104")]    // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("5301194917")]    // Random NHS number from http://danielbayley.uk/nhs-number/
@@ -231,7 +231,7 @@ public class Modulus11DecimalAlgorithmTests
    [Theory]
    // ISBN and ISSN test cases that would result in a check digit = 'X', replaced with '0'
    [InlineData("0500272930")]        // 50027293X, ISBN-10 Roman London, Peter Marsden
-   //
+
    [InlineData("24345610")]          // 2434561X, Example ISSN from Wikipedia
    [InlineData("10501240")]          // 1050124X, Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    public void Modulus11DecimalAlgorithm_Validate_ShouldReturnFalse_WhenModulus11HasRemainderOf10(String value)
@@ -270,7 +270,7 @@ public class Modulus11DecimalAlgorithmTests
    [InlineData("9434765919")]    // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("4505577104")]    // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("5301194917")]    // Random NHS number from http://danielbayley.uk/nhs-number/
-   //
+
    [InlineData("9434764919")]    // Valid NHS number (9434765919) with single digit transcription error 5 -> 4
    [InlineData("4550577104")]    // Valid NHS number (4505577104) with two digit transposition error 05 -> 50
    [InlineData("3946787881")]    // Valid NHS number (9876544321) with jump transposition 674 -> 467
@@ -345,11 +345,11 @@ public class Modulus11DecimalAlgorithmTests
    [InlineData("156 865 652 1")]    // ISBN-10 Island in the Stream of Time, S. M. Sterling
    [InlineData("044 100 560 8")]    // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("071 410 544 9")]    // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
-   //
+
    [InlineData("030 640 615 2")]    // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("037 859 55")]       // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("031 784 71")]       // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
-   //
+
    [InlineData("943 476 591 9")]    // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("450 557 710 4")]    // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("530 119 491 7")]    // Random NHS number from http://danielbayley.uk/nhs-number/
@@ -360,11 +360,11 @@ public class Modulus11DecimalAlgorithmTests
    [InlineData("1568656521")]    // ISBN-10 Island in the Stream of Time, S. M. Sterling
    [InlineData("0441005608")]    // ISBN-10 The Warlock in Spite of Himself, Christopher Stasheff
    [InlineData("0714105449")]    // ISBN-10 The Sutton Hoo Ship Burial, Angela Care Evans
-   //
+
    [InlineData("0306406152")]    // Worked example of ISBN-10 from Wikipedia https://en.wikipedia.org/wiki/ISBN#ISBN-10_check_digits
    [InlineData("03785955")]      // Worked example of ISSN from Wikipedia https://en.wikipedia.org/wiki/ISSN
    [InlineData("03178471")]      // Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
-   //
+
    [InlineData("9434765919")]    // Worked example from Wikipedia https://en.wikipedia.org/wiki/NHS_number#Format,_number_ranges,_and_check_characters
    [InlineData("4505577104")]    // Example from https://www.clatterbridgecc.nhs.uk/patients/general-information/nhs-number#:~:text=Your%20NHS%20Number%20is%20printed,is%20an%20example%20number%20only).
    [InlineData("5301194917")]    // Random NHS number from http://danielbayley.uk/nhs-number/
@@ -386,7 +386,7 @@ public class Modulus11DecimalAlgorithmTests
    [Theory]
    // ISBN and ISSN test cases that would result in a check digit = 'X', replaced with '0'
    [InlineData("050 027 293 0")]        // 50027293X, ISBN-10 Roman London, Peter Marsden
-   //
+
    [InlineData("243 456 10")]          // 2434561X, Example ISSN from Wikipedia
    [InlineData("105 012 40")]          // 1050124X, Example ISSN from https://www.issn.org/understanding-the-issn/what-is-an-issn/
    public void Modulus11DecimalAlgorithm_ValidateMasked_ShouldReturnFalse_WhenModulus11HasRemainderOf10(String value)

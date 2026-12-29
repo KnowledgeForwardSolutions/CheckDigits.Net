@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: Damm Quasigroup
+// Ignore Spelling: Damm Quasigroup
 
 namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
@@ -17,7 +17,7 @@ public class DammCustomQuasigroupAlgorithmTests
       {
          10 => _sutOrder10,
          16 => _sutOrder16,
-         _ => throw new ArgumentOutOfRangeException(nameof(order), $"No Damm quasigroup of order {order} is available.")
+         _ => throw new ArgumentOutOfRangeException(nameof(order), $"No Damm quasigroup of order {order} is available."),
       };
 
    #region Constructor Tests
@@ -108,10 +108,10 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "12345678901", '8')]              // Value calculated by https://jackanderson.me/2020/09/damm-algorithm-check-digit-tool/
    [InlineData(10, "123456789012345", '0')]          // "
    [InlineData(10, "11223344556677889900", '6')]     // "
-   [InlineData(16, "2ED", '1')]            
-   [InlineData(16, "2EDC15", 'F')]         
-   [InlineData(16, "2EDC15B3C", '5')]      
-   [InlineData(16, "2EDC15B3C1C3", '3')]   
+   [InlineData(16, "2ED", '1')]
+   [InlineData(16, "2EDC15", 'F')]
+   [InlineData(16, "2EDC15B3C", '5')]
+   [InlineData(16, "2EDC15B3C1C3", '3')]
    [InlineData(16, "2EDC15B3C1C34F4", '6')]
    [InlineData(16, "2EDC15B3C1C34F4DA5", '2')]
    [InlineData(16, "2EDC15B3C1C34F4DA55F3", '7')]
@@ -171,17 +171,17 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "140662538042551")]
    [InlineData(10, "140662538042551028")]
    [InlineData(10, "140662538042551028265")]
-   [InlineData(16, "2ED1")]            
-   [InlineData(16, "2EDC15F")]         
-   [InlineData(16, "2EDC15B3C5")]      
-   [InlineData(16, "2EDC15B3C1C33")]   
+   [InlineData(16, "2ED1")]
+   [InlineData(16, "2EDC15F")]
+   [InlineData(16, "2EDC15B3C5")]
+   [InlineData(16, "2EDC15B3C1C33")]
    [InlineData(16, "2EDC15B3C1C34F46")]
    [InlineData(16, "2EDC15B3C1C34F4DA52")]
    [InlineData(16, "2EDC15B3C1C34F4DA55F37")]
    [InlineData(16, "22446688AACCEE1155FF00")]
    [InlineData(16, "123456789ABCDEF012345B")]
    public void DammCustomQuasigroupAlgorithm_TryCalculateCheckDigit_ShouldReturnTrue_ForBenchmarkValues(
-      Int32 order, 
+      Int32 order,
       String value)
    {
       // Arrange.
@@ -243,10 +243,10 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "123456789018")]              // Value calculated by https://jackanderson.me/2020/09/damm-algorithm-check-digit-tool/
    [InlineData(10, "1234567890123450")]          // "
    [InlineData(10, "112233445566778899006")]     // "
-   [InlineData(16, "2ED1")]            
-   [InlineData(16, "2EDC15F")]         
-   [InlineData(16, "2EDC15B3C5")]      
-   [InlineData(16, "2EDC15B3C1C33")]   
+   [InlineData(16, "2ED1")]
+   [InlineData(16, "2EDC15F")]
+   [InlineData(16, "2EDC15B3C5")]
+   [InlineData(16, "2EDC15B3C1C33")]
    [InlineData(16, "2EDC15B3C1C34F46")]
    [InlineData(16, "2EDC15B3C1C34F4DA52")]
    [InlineData(16, "2EDC15B3C1C34F4DA55F37")]
@@ -297,7 +297,7 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "112233445566778890906")]    // "
    [InlineData(10, "1236547890123450")]         // Jump transposition error using "1234567890123450" as a valid value (456 -> 654)
    [InlineData(10, "112255445566778899006")]    // Twin error using "112233445566778899006" as a valid value (33 -> 55)
-   [InlineData(16, "2EBC15B3C1C34F4DA55F37")]   // Single character errors (using "2EDC15B3C1C34F4DA55F37" as a valid value) ("ED" -> "EB") 
+   [InlineData(16, "2EBC15B3C1C34F4DA55F37")]   // Single character errors (using "2EDC15B3C1C34F4DA55F37" as a valid value) ("ED" -> "EB")
    [InlineData(16, "2EDC16B3C1C34F4DA55F37")]   // " ("15" -> "16")
    [InlineData(16, "2EDC15B3C1C34E4DA55F37")]   // " ("F3" -> "E4")
    [InlineData(16, "2EDC15B3C1C34F4D055F37")]   // " ("A5" -> "05")
@@ -334,8 +334,8 @@ public class DammCustomQuasigroupAlgorithmTests
    [Theory]
    [InlineData(10, "140662538G")]
    [InlineData(10, "140662538)")]
-   [InlineData(16, "2EDC15B3CG")]      
-   [InlineData(16, "2EDC15B3C)")]      
+   [InlineData(16, "2EDC15B3CG")]
+   [InlineData(16, "2EDC15B3C)")]
    public void DammCustomQuasigroupAlgorithm_Validate_ShouldReturnFalse_WhenCheckCharacterIsInvalidCharacter(
       Int32 order,
       String value)
@@ -355,15 +355,15 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "1406625380425518")]
    [InlineData(10, "1406625380425510280")]
    [InlineData(10, "1406625380425510282654")]
-   [InlineData(16, "2ED1")]            
-   [InlineData(16, "2EDC15F")]         
-   [InlineData(16, "2EDC15B3C5")]      
-   [InlineData(16, "2EDC15B3C1C33")]   
+   [InlineData(16, "2ED1")]
+   [InlineData(16, "2EDC15F")]
+   [InlineData(16, "2EDC15B3C5")]
+   [InlineData(16, "2EDC15B3C1C33")]
    [InlineData(16, "2EDC15B3C1C34F46")]
    [InlineData(16, "2EDC15B3C1C34F4DA52")]
    [InlineData(16, "2EDC15B3C1C34F4DA55F37")]
    public void DammCustomQuasigroupAlgorithm_Validate_ShouldReturnTrue_ForBenchmarkValues(
-      Int32 order, 
+      Int32 order,
       String value)
    {
       // Arrange.
@@ -453,10 +453,10 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "123 456 789 018")]                // Value calculated by https://jackanderson.me/2020/09/damm-algorithm-check-digit-tool/
    [InlineData(10, "123 456 789 012 345 0")]          // "
    [InlineData(10, "112 233 445 566 778 899 006")]    // "
-   [InlineData(16, "2ED 1")]            
-   [InlineData(16, "2ED C15 F")]         
-   [InlineData(16, "2ED C15 B3C 5")]      
-   [InlineData(16, "2ED C15 B3C 1C3 3")]   
+   [InlineData(16, "2ED 1")]
+   [InlineData(16, "2ED C15 F")]
+   [InlineData(16, "2ED C15 B3C 5")]
+   [InlineData(16, "2ED C15 B3C 1C3 3")]
    [InlineData(16, "2ED C15 B3C 1C3 4F4 6")]
    [InlineData(16, "2ED C15 B3C 1C3 4F4 DA5 2")]
    [InlineData(16, "2ED C15 B3C 1C3 4F4 DA5 5F3 7")]
@@ -507,7 +507,7 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "112 233 445 566 778 890 906")]    // "
    [InlineData(10, "123 654 789 012 345 0")]          // Jump transposition error using "1234567890123450" as a valid value (456 -> 654)
    [InlineData(10, "112 255 445 566 778 899 006")]    // Twin error using "112233445566778899006" as a valid value (33 -> 55)
-   [InlineData(16, "2EB C15 B3C 1C3 4F4 DA5 5F3 7")]   // Single character errors (using "2EDC15B3C1C34F4DA55F37" as a valid value) ("ED" -> "EB") 
+   [InlineData(16, "2EB C15 B3C 1C3 4F4 DA5 5F3 7")]   // Single character errors (using "2EDC15B3C1C34F4DA55F37" as a valid value) ("ED" -> "EB")
    [InlineData(16, "2ED C16 B3C 1C3 4F4 DA5 5F3 7")]   // " ("15" -> "16")
    [InlineData(16, "2ED C15 B3C 1C3 4E4 DA5 5F3 7")]   // " ("F3" -> "E4")
    [InlineData(16, "2ED C15 B3C 1C3 4F4 D05 5F3 7")]   // " ("A5" -> "05")
@@ -544,8 +544,8 @@ public class DammCustomQuasigroupAlgorithmTests
    [Theory]
    [InlineData(10, "140 662 538 G")]
    [InlineData(10, "140 662 538 )")]
-   [InlineData(16, "2ED C15 B3C G")]      
-   [InlineData(16, "2ED C15 B3C )")]      
+   [InlineData(16, "2ED C15 B3C G")]
+   [InlineData(16, "2ED C15 B3C )")]
    public void DammCustomQuasigroupAlgorithm_ValidateMasked_ShouldReturnFalse_WhenCheckCharacterIsInvalidCharacter(
       Int32 order,
       String value)
@@ -565,15 +565,15 @@ public class DammCustomQuasigroupAlgorithmTests
    [InlineData(10, "140 662 538 042 551 8")]
    [InlineData(10, "140 662 538 042 551 028 0")]
    [InlineData(10, "140 662 538 042 551 028 265 4")]
-   [InlineData(16, "2ED 1")]            
-   [InlineData(16, "2ED C15 F")]         
-   [InlineData(16, "2ED C15 B3C 5")]      
-   [InlineData(16, "2ED C15 B3C 1C3 3")]   
+   [InlineData(16, "2ED 1")]
+   [InlineData(16, "2ED C15 F")]
+   [InlineData(16, "2ED C15 B3C 5")]
+   [InlineData(16, "2ED C15 B3C 1C3 3")]
    [InlineData(16, "2ED C15 B3C 1C3 4F4 6")]
    [InlineData(16, "2ED C15 B3C 1C3 4F4 DA5 2")]
    [InlineData(16, "2ED C15 B3C 1C3 4F4 DA5 5F3 7")]
    public void DammCustomQuasigroupAlgorithm_ValidateMasked_ShouldReturnTrue_ForBenchmarkValues(
-      Int32 order, 
+      Int32 order,
       String value)
    {
       // Arrange.

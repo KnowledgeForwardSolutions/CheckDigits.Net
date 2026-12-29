@@ -1,4 +1,4 @@
-﻿// Ignore Spelling: sut
+// Ignore Spelling: sut
 
 namespace CheckDigits.Net.Tests.Unit.Iso7064;
 
@@ -12,8 +12,10 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
 
    private static readonly Iso7064PureSystemDoubleCharacterAlgorithm _alphabeticAlgorithm =
       new("Alphabetic", "Alphabetic, modulus = 661, radix = 26", 661, 26, new LettersAlphabet());
+
    private static readonly Iso7064PureSystemDoubleCharacterAlgorithm _alphanumericAlgorithm =
       new("Alphanumeric", "Alphanumeric, modulus = 1271, radix = 36", 1271, 36, new AlphanumericAlphabet());
+
    private static readonly Iso7064PureSystemDoubleCharacterAlgorithm _numericAlgorithm =
       new("Numeric", "Numeric, modulus = 97, radix = 10", 97, 10, new DigitsAlphabet());
 
@@ -257,7 +259,7 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
       { _numericAlgorithm, "10113393912554329261011442299914333", '3', '8' },
       { _alphabeticAlgorithm, "ISOHJ", 'T', 'C' },
       { _alphanumericAlgorithm, "XS868977863229", 'A', 'U' },
-      { _danishAlgorithm, "S\u00D8STER", 'D', 'A' }
+      { _danishAlgorithm, "S\u00D8STER", 'D', 'A' },
    };
 
    [Theory]
@@ -318,9 +320,9 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
    }
 
    [Theory]
-   [InlineData("0")]    
-   [InlineData("1")]    
-   [InlineData("00")]    
+   [InlineData("0")]
+   [InlineData("1")]
+   [InlineData("00")]
    [InlineData("01")]
    public void Iso7064PureSystemDoubleCharacterAlgorithm_Validate_ShouldReturnFalse_WhenInputIsLessThanThreeCharactersInLength(String value)
    {
@@ -337,7 +339,7 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
       { _numericAlgorithm, "1011339391255432926101144229991433338" },
       { _alphabeticAlgorithm, "ISOHJTC" },
       { _alphanumericAlgorithm, "XS868977863229AU" },
-      { _danishAlgorithm, "S\u00D8STERDA" }
+      { _danishAlgorithm, "S\u00D8STERDA" },
    };
 
    [Theory]
@@ -351,7 +353,7 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
    {
       { _numericAlgorithm, "163217541835191038" },          // 163217581835191038 with single char transcription error 8 -> 4
       { _numericAlgorithm, "163217581835191138" },          // 163217581835191038 with single char transcription error 0 -> 1
-      { _numericAlgorithm, "12455676" },                    // 12345676 with two char transposition error 34 -> 45 
+      { _numericAlgorithm, "12455676" },                    // 12345676 with two char transposition error 34 -> 45
       { _alphabeticAlgorithm, "AAAEEEIIIOPPUUUBCDEFJY" },   // AAAEEEIIIOOOUUUBCDEFJY with two char twin error OO -> PP
       { _alphabeticAlgorithm, "ABCFEDGHIJKLMNJF" },         // ABCDEFGHIJKLMNJF with jump transposition error DEF -> FED
       { _alphanumericAlgorithm, "123456789ADCBEH2" },       // 123456789ABCDEH2 with jump transposition error BCD -> DCB
@@ -462,9 +464,9 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
    }
 
    [Theory]
-   [InlineData("0")]    
-   [InlineData("1")]    
-   [InlineData("00")]    
+   [InlineData("0")]
+   [InlineData("1")]
+   [InlineData("00")]
    [InlineData("01")]
    public void Iso7064PureSystemDoubleCharacterAlgorithm_ValidateMasked_ShouldReturnFalse_WhenInsufficientUnmaskedCharactersToCalculateCheckDigit(String value)
    {
@@ -491,7 +493,7 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
       { _numericAlgorithm, "101 133 939 125 543 292 610 114 422 999 143 3338" },
       { _alphabeticAlgorithm, "ISO HJTC" },
       { _alphanumericAlgorithm, "XS8 689 778 632 29AU" },
-      { _danishAlgorithm, "S\u00D8S TER DA" }
+      { _danishAlgorithm, "S\u00D8S TER DA" },
    };
 
    [Theory]
@@ -512,7 +514,7 @@ public class Iso7064PureSystemDoubleCharacterAlgorithmTests
    {
       { _numericAlgorithm, "163 217 541 835 191 038" },           // 163217581835191038 with single char transcription error 8 -> 4
       { _numericAlgorithm, "163 217 581 835 191 138" },           // 163217581835191038 with single char transcription error 0 -> 1
-      { _numericAlgorithm, "124 556 76" },                        // 12345676 with two char transposition error 34 -> 45 
+      { _numericAlgorithm, "124 556 76" },                        // 12345676 with two char transposition error 34 -> 45
       { _alphabeticAlgorithm, "AAA EEE III OPP UUU BCD EFJY" },   // AAAEEEIIIOOOUUUBCDEFJY with two char twin error OO -> PP
       { _alphabeticAlgorithm, "ABC FED GHI JKL MNJF" },           // ABCDEFGHIJKLMNJF with jump transposition error DEF -> FED
       { _alphanumericAlgorithm, "123 456 789 ADC BEH2" },         // 123456789ABCDEH2 with jump transposition error BCD -> DCB

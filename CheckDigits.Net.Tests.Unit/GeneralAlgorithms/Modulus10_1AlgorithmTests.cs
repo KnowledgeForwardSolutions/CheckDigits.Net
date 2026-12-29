@@ -1,4 +1,4 @@
-﻿namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
+namespace CheckDigits.Net.Tests.Unit.GeneralAlgorithms;
 
 public class Modulus10_1AlgorithmTests
 {
@@ -250,27 +250,21 @@ public class Modulus10_1AlgorithmTests
    [InlineData("0")]       // Zero would return true unless length is explicitly checked.
    [InlineData("1")]
    public void Modulus10_1Algorithm_ValidateMasked_ShouldReturnFalse_WhenInsufficientUnmaskedCharactersToCalculateCheckDigit(String value)
-   {
       // Requires at least one unmasked character plus the check digit character.
       // This should be rejected even if check digit would otherwise be valid.
-      _sut.Validate(value, _acceptAllMask).Should().BeFalse();
-   }
+      => _sut.Validate(value, _acceptAllMask).Should().BeFalse();
 
    [Fact]
    public void Modulus10_1Algorithm_ValidateMasked_ShouldReturnTrue_WhenInputHasExactly9UnmaskedDigits()
-   {
       // Nine unmasked digits plus check digit = 10 total, which is the maximum
       // allowed for this algorithm. This should be accepted if check digit is valid.
-      _sut.Validate("0000000011", _acceptAllMask).Should().BeTrue();
-   }
+      => _sut.Validate("0000000011", _acceptAllMask).Should().BeTrue();
 
    [Fact]
    public void Modulus10_1Algorithm_ValidateMasked_ShouldReturnFalse_WhenInputHasMoreThan9UnmaskedDigits()
-   {
       // Exceeds maximum: 10 unmasked digits + check digit = 11 total
       // This should be rejected even if check digit would otherwise be valid
-      _sut.Validate("00000000011", _acceptAllMask).Should().BeFalse();
-   }
+      => _sut.Validate("00000000011", _acceptAllMask).Should().BeFalse();
 
    [Theory]
    [InlineData("000 000 001 1")]
@@ -326,7 +320,7 @@ public class Modulus10_1AlgorithmTests
    [InlineData("58\u0BE6 82")]   // Unicode Tamil digit 0
    [InlineData("58\u00D6 82")]   // Unicode uppercase O with umlaut
    [InlineData("58\u00F6 82")]   // Unicode lowercase o with umlaut
-   
+
    public void Modulus10_1Algorithm_ValidateMasked_ShouldReturnFalse_WhenInputContainsNonDigitCharacter(String value)
       => _sut.Validate(value, _groupsOfThreeMask).Should().BeFalse();
 
